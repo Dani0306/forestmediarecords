@@ -1,0 +1,8 @@
+{
+  "file": "final-vs.webp",
+  "size": [720, 900],
+  "made": "2026-11-29",
+  "from": ["public/tiraderas/participants/soyjosema.avif", "public/tiraderas/participants/coptero.webp"],
+  "how": "ffmpeg: soyjosema scaled to 720 wide, crop 720x450 at y=20; coptero scaled to 720x720, crop 720x450 at y=150; stacked with a 4px forge-black (#0b0b0d) seam; cwebp -q 82",
+  "used_by": "data/events.ts → tiraderas-final (hero takeover and agenda)"
+}

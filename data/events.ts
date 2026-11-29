@@ -164,7 +164,9 @@ export const events: ForgeEvent[] = [
   {
     id: "tiraderas-final",
     type: "stream",
-    main: false,
+    // main since 2026-11-29 (team's request): the final takes over the hero, ahead of the F.M.R
+    // release, until it ends (start + 2h); then the release takeover comes back on its own
+    main: true,
     title: {
       es: "Gran final de Tiraderas · Soyjosema vs Coptero",
       en: "Tiraderas grand final · Soyjosema vs Coptero",
@@ -173,7 +175,9 @@ export const events: ForgeEvent[] = [
     // moved by the team on 2026-11-26 (was Sat 28 Nov, 7:30 PM): Sunday 29 Nov, 7 PM Bogotá
     start: "2026-11-29T19:00:00-05:00",
     place: { es: "Kick · todos los canales", en: "Kick · all channels" },
-    image: "/tiraderas/participants/soyjosema.avif",
+    // both finalists on one print (soyjosema above, Coptero below), cut from their photos in
+    // public/tiraderas/participants/ (2026-11-29; recipe in the .webp.json sidecar)
+    image: "/tiraderas/final-vs.webp",
     section: "#tiraderas",
   },
 ];

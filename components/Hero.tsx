@@ -233,7 +233,7 @@ function EventTakeover({
         <div className={`flex justify-center lg:col-span-5 ${e.gallery?.length ? "" : "lg:justify-start"}`}>
           {photo && (
             <div
-              className={`takeover-poster relative rounded-[3px] bg-forge-3 shadow-[0_40px_90px_-30px_rgb(0_0_0/0.95)] ${e.poster ? "" : "iron-photo overflow-hidden"} ${e.gallery?.length ? "takeover-fan isolate" : ""}`}
+              className={`takeover-poster relative rounded-[3px] bg-forge-3 shadow-[0_40px_90px_-30px_rgb(0_0_0/0.95)] ${e.gallery?.length ? "takeover-fan isolate" : "overflow-hidden"}`}
               style={
                 {
                   "--ratio": ratio,
@@ -253,7 +253,8 @@ function EventTakeover({
                   <Image src={src} alt="" fill sizes="(max-width: 1024px) 60vw, 30vw" className="object-cover" />
                 </div>
               ))}
-              <div className="absolute inset-0 z-10 overflow-hidden rounded-[3px]">
+              {/* a plain photo is graded on this inner frame: the grade clips, the fan must not */}
+              <div className={`absolute inset-0 z-10 overflow-hidden rounded-[3px] ${e.poster ? "" : "iron-photo"}`}>
                 <Image
                   src={photo.src}
                   alt={photo.alt[lang]}
@@ -303,7 +304,10 @@ function EventTakeover({
             )}
           </div>
 
-          <h2 className="stencil drop mt-3 text-balance text-[clamp(3rem,6.6vw,7.25rem)] leading-[0.84] text-iron [--wdth:64]">
+          {/* long titles ("Gran final de Tiraderas · A vs B") step down on phones so the countdown stays on the first screen */}
+          <h2
+            className={`stencil drop mt-3 text-balance leading-[0.84] text-iron [--wdth:64] ${title.length > 30 ? "text-[2.35rem] sm:text-[clamp(3rem,6.6vw,7.25rem)]" : "text-[clamp(3rem,6.6vw,7.25rem)]"}`}
+          >
             {split ? (
               <>
                 {split[1]} <span style={{ color: "var(--h)" }}>{split[2]}</span>
