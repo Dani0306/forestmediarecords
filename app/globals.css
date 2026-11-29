@@ -1147,6 +1147,15 @@ a {
     width: min(100%, calc((100svh - 18rem) * var(--ratio)));
   }
 }
+/* `posterLead` events: the poster is the priority, nearly the whole first screen on phones */
+.takeover-poster.takeover-poster-lead {
+  width: min(100%, calc(70svh * var(--ratio)));
+}
+@media (min-width: 1024px) {
+  .takeover-poster.takeover-poster-lead {
+    width: min(100%, calc((100svh - 10rem) * var(--ratio)));
+  }
+}
 /* winner takeover: the winner's print is set down slightly askew, a "Ganador"
    stamp is pressed across it, the name lands like struck metal */
 .win-poster {

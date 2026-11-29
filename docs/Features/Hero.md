@@ -59,3 +59,4 @@ So visitors find the key actions without covering the loop (`components/Hero.tsx
 - 2026-11-22: the release takeover counts down to the F.M.R video premiere (`videoAt`), then flips to "Ya disponible" with a link (`videoUrl`, else the YouTube channel).
 
 - 2026-11-22: release takeover background can be a video loop (`heroVideo` on the release); F.M.R uses a 9.8 s cut of the official video.
+- 2026-11-29: `posterLead: true` on an event makes its poster the priority of the takeover (`.takeover-poster-lead`: 70svh tall on phones, `100svh - 10rem` on desktop). First used by the Tiraderas grand final's 9:16 story. See [[2026-11-29]].

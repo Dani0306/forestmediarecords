@@ -233,7 +233,7 @@ function EventTakeover({
         <div className={`flex justify-center lg:col-span-5 ${e.gallery?.length ? "" : "lg:justify-start"}`}>
           {photo && (
             <div
-              className={`takeover-poster relative rounded-[3px] bg-forge-3 shadow-[0_40px_90px_-30px_rgb(0_0_0/0.95)] ${e.gallery?.length ? "takeover-fan isolate" : "overflow-hidden"}`}
+              className={`takeover-poster ${e.poster && e.posterLead ? "takeover-poster-lead" : ""} relative rounded-[3px] bg-forge-3 shadow-[0_40px_90px_-30px_rgb(0_0_0/0.95)] ${e.gallery?.length ? "takeover-fan isolate" : "overflow-hidden"}`}
               style={
                 {
                   "--ratio": ratio,

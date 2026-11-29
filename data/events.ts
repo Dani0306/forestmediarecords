@@ -37,6 +37,11 @@ export type ForgeEvent = {
    * shows it whole, in full colour, in its own shape (the panel sizes around it).
    */
   poster?: { width: number; height: number };
+  /**
+   * The poster is the priority of the takeover: it's shown large (most of the first screen on
+   * phones), even if that pushes the countdown below the fold. Needs `poster`.
+   */
+  posterLead?: boolean;
   /** More posters of the same event (same shape as `image`), fanned behind it in the takeover. */
   gallery?: string[];
   /** In-page section that covers the event in depth (e.g. "#tiraderas"): the hero strip links to it. */
@@ -175,9 +180,11 @@ export const events: ForgeEvent[] = [
     // moved by the team on 2026-11-26 (was Sat 28 Nov, 7:30 PM): Sunday 29 Nov, 7 PM Bogotá
     start: "2026-11-29T19:00:00-05:00",
     place: { es: "Kick · todos los canales", en: "Kick · all channels" },
-    // both finalists on one print (soyjosema above, Coptero below), cut from their photos in
-    // public/tiraderas/participants/ (2026-11-29; recipe in the .webp.json sidecar)
-    image: "/tiraderas/final-vs.webp",
+    // the official 9:16 story for the final (2026-11-29; source in marketing/tiraderas-gran-final/),
+    // led large in the takeover at the team's request. The earlier print was /tiraderas/final-vs.webp.
+    image: "/tiraderas/final-story-v2.webp",
+    poster: { width: 1080, height: 1920 },
+    posterLead: true,
     section: "#tiraderas",
   },
 ];

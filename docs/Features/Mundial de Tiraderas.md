@@ -71,3 +71,4 @@ Open the site with `/?admin` (that browser stays in admin mode; `?admin=off` lea
 - 2026-11-22: rebuilt around the **grand final** (soyjosema vs Coptero, Sat 28 Nov, 7:30 PM): face-off, countdown, judges, prize, road to the final; placed right after "Lo nuevo". See [[2026-11-22]].
 - 2026-11-26: the team moved the grand final from Sat 28 Nov, 7:30 PM to **Sun 29 Nov, 7:00 PM** (Colombia time): `tiraderas-final` in `data/events.ts`, the intro in `data/tiraderas.ts` and the chat assistant. See [[2026-11-26]].
 - 2026-11-29: the grand final is the main event: it takes over the [[Hero]] (countdown) on the day, with a VS print of both finalists (`public/tiraderas/final-vs.webp`).
+- 2026-11-29 (later): the takeover's picture is now the official story `public/tiraderas/final-story-v2.webp` (replaces `final-vs.webp`), shown large with `posterLead`. See [[2026-11-29]].
