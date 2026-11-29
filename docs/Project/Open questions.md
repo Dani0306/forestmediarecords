@@ -35,7 +35,6 @@ Things the code can't answer. Move answers into the relevant note, then tick the
 - [ ] Support: who reads the label's WhatsApp, where receipts arrive ([[Support]])
 - [ ] Support: Vercel plan before taking money (Hobby is personal or non-commercial use only) ([[Support]])
 - [ ] Team: the rest of the staff (name, position, bio) ([[Team]])
-- [ ] Team: Daniel Colorado's bio for the team list ([[Team]])
 - [ ] Team: who else co-founded Forest besides Leonardo Lugo, if anyone? ([[Team]])
 
 ## Answered (2026-10-06)

@@ -42,7 +42,7 @@ tags:
 
 - [ ] Leo's corrected bio, if it differs from the current one
 - [x] **Team section** "Nuestro equipo" at the end of the page (2026-11-29, [[Team]])
-- [ ] Team: co-founders and the rest of the staff, and Daniel Colorado's bio ([[Team]])
+- [ ] Team: the rest of the staff ([[Team]]); Daniel Colorado's bio done 2026-11-29
 
 ## Next features (ideas, not committed)
 - [ ] [[Support]] goes live: Bre-B key, holder and QR are in `data/support.ts` (2026-11-26, branch `feat/donation-system`); left: a test transfer, the refund wording, the merge, and later the PayPal button and the spending list

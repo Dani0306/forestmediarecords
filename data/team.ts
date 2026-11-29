@@ -27,7 +27,7 @@ import { streamers } from "./streamers";
 export const TEAM_GROUPS = ["direccion", "artistas", "produccion", "streaming", "desarrollo"] as const;
 export type TeamGroup = (typeof TEAM_GROUPS)[number];
 export type TeamTag = "founder" | "cofounder";
-export type TeamFactKey = "born" | "origin" | "raised" | "base" | "city" | "genres" | "areas";
+export type TeamFactKey = "born" | "origin" | "raised" | "base" | "city" | "genres" | "areas" | "joined";
 
 type Text = { es: string; en: string };
 type Paragraphs = { es: string[]; en: string[] };
@@ -57,7 +57,13 @@ type Entry =
       /** Overrides their role on the team list only. */
       role?: Text;
     })
-  | (Common & { from: "developer" });
+  | (Common & {
+      /** The site's builder: name and initials come from `site.credits` (the footer credit). */
+      from: "developer";
+      role: Text;
+      bio?: Paragraphs;
+      facts?: Partial<Record<TeamFactKey, Text>>;
+    });
 
 const same = (v: string): Text => ({ es: v, en: v });
 
@@ -109,7 +115,38 @@ const entries: Entry[] = [
   { from: "artist", slug: "lowkey", fullName: "Ian Martínez", mark: "LW", group: "artistas" },
   { from: "artist", slug: "nikosan", fullName: "Nicolás Lozano", mark: "NK", group: "produccion" },
   { from: "streamer", slug: "trianiss", mark: "TR", group: "streaming" },
-  { from: "developer", mark: site.credits.initials, group: "desarrollo" },
+  {
+    from: "developer",
+    mark: site.credits.initials,
+    group: "desarrollo",
+    role: {
+      es: "Director de Producto Digital y Operaciones · Desarrollador de software",
+      en: "Digital Product & Operations Director · Software developer",
+    },
+    facts: {
+      born: same("2005"),
+      origin: same("Medellín"),
+      raised: same("Bello"),
+      base: same("Bello"),
+      joined: { es: "Septiembre de 2026", en: "September 2026" },
+      areas: {
+        es: "Producto digital · Operaciones · Desarrollo de software",
+        en: "Digital product · Operations · Software development",
+      },
+    },
+    bio: {
+      es: [
+        "Daniel Colorado nació en Medellín en 2005 y creció en Bello, donde vive hoy. Estudia Ingeniería Informática en la Institución Universitaria de Envigado desde 2022 y lleva unos cinco años construyendo software y productos digitales, desde una plataforma académica hasta microaplicaciones como Papertrail, que lee facturas y las exporta a hojas de Excel.",
+        "Su fuerte es el desarrollo con inteligencia artificial: la programación agéntica, la arquitectura de software y el trabajo con herramientas como Claude Code. Construir con IA y código no es solo su oficio: es su pasión.",
+        "Desde septiembre de 2026 es el Director de Producto Digital y Operaciones y el desarrollador de software oficial de Forest Media Récords, y diseñó y desarrolló todo este sitio web. La música no era su mundo, pero trabajar con los artistas del sello lo ha conectado con ella, y hoy pone la tecnología al servicio de su crecimiento.",
+      ],
+      en: [
+        "Daniel Colorado was born in Medellín in 2005 and grew up in Bello, where he still lives. He has been studying Computer Engineering at the Institución Universitaria de Envigado since 2022 and has spent about five years building software and digital products, from an academic platform to micro apps such as Papertrail, which reads invoices and exports them to Excel spreadsheets.",
+        "His strength is AI-driven development: agentic programming, software architecture and working with tools like Claude Code. Building with AI and code isn't just his trade: it's his passion.",
+        "Since September 2026 he has been Forest Media Récords' Digital Product & Operations Director and official software developer, and he designed and built this entire website. Music wasn't his world at first, but working with the label's artists has drawn him into it, and today he puts technology to work for their growth.",
+      ],
+    },
+  },
 ];
 
 /** One shape for every member, whatever file their details come from. */
@@ -131,7 +168,7 @@ export type TeamMember = {
   link?: { kind: "roster" | "channel"; href: string };
 };
 
-const ORDER: TeamFactKey[] = ["born", "origin", "raised", "base", "city", "genres", "areas"];
+const ORDER: TeamFactKey[] = ["born", "origin", "raised", "base", "city", "genres", "joined", "areas"];
 const factList = (f: Partial<Record<TeamFactKey, Text>>) =>
   ORDER.filter((k) => f[k] && f[k]!.es).map((k) => ({ key: k, value: f[k]! }));
 
@@ -179,14 +216,14 @@ function resolve(e: Entry): TeamMember | null {
       link: { kind: "channel", href: s.url },
     };
   }
-  const c = site.credits;
+  if (e.from !== "developer") return null;
   return {
     ...base,
     key: "developer",
-    name: c.name,
-    role: same(c.role),
-    bio: null,
-    facts: factList({ areas: same(c.unit) }),
+    name: site.credits.name,
+    role: e.role,
+    bio: e.bio ?? null,
+    facts: factList(e.facts ?? {}),
   };
 }
 
