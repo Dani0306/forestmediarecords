@@ -91,21 +91,6 @@ export const trending: Trend[] = [
     focus: "50% 40%",
     href: FMR.videoUrl,
   },
-  // La Cantina de Trianiss (data/cantina.ts): number 2 at the team's request (2026-11-26).
-  // The section `#cantina` covers it; the card goes straight to the Kick channel.
-  {
-    id: "cantina-de-trianiss",
-    kind: "event",
-    title: { es: "La Cantina de Trianiss", en: "La Cantina de Trianiss" },
-    meta: {
-      es: "Viernes 27 de noviembre · 9:00 p. m. · En vivo en Kick",
-      en: "Friday 27 November · 9:00 PM · Live on Kick",
-    },
-    media: { kind: "image", src: cantina.picture.src, width: cantina.picture.width, height: cantina.picture.height },
-    alt: cantina.picture.alt,
-    focus: "50% 36%",
-    href: cantina.channel,
-  },
   // "F.M.R", the label's official song (2026-11-20), same cover and link as the hero
   {
     id: "fmr-oficial",
@@ -142,6 +127,22 @@ export const trending: Trend[] = [
       en: "Leykan in profile in black and white, cap on backwards and a hand on his face, under the title “F.M.R × Por Deporte”",
     },
     focus: "60% 35%",
+  },
+  // La Cantina de Trianiss (data/cantina.ts): it was on 2026-11-27. Number 2 while it was
+  // coming up; number 4 since its own section came off the page (2026-11-29, team's request).
+  // The card goes to the Kick channel.
+  {
+    id: "cantina-de-trianiss",
+    kind: "event",
+    title: { es: "La Cantina de Trianiss", en: "La Cantina de Trianiss" },
+    meta: {
+      es: "Fue el 27 de noviembre · Kick",
+      en: "27 November · Streamed on Kick",
+    },
+    media: { kind: "image", src: cantina.picture.src, width: cantina.picture.width, height: cantina.picture.height },
+    alt: cantina.picture.alt,
+    focus: "50% 36%",
+    href: cantina.channel,
   },
   // Leykan joins (2026-11-14); photo from the team (2026-11-15)
   {

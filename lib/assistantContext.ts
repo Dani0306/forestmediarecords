@@ -263,10 +263,10 @@ function tiraderasInfo() {
 
 function cantinaInfo() {
   const [y, m, d] = cantina.date.split("-");
-  return section("La Cantina de Trianiss (evento en Kick)", [
-    `- Qué es: toda la FMR Gang reunida en la cantina de ${cantina.host}: charla, temas y tragos, en vivo por Kick en ${cantina.channel}.`,
-    `- Fecha: viernes ${Number(d)} de noviembre de ${y} (${d}/${m}/${y}). Hora: ${cantinaStart !== null ? `${fmtTime(cantinaStart)} (hora de Colombia), en vivo por Kick` : "por confirmar; no inventes una hora"}.`,
-    "- En la página: sección «La Cantina de Trianiss» (#cantina), justo después de los lanzamientos, y en «En tendencia».",
+  return section("La Cantina de Trianiss (evento en Kick, ya pasó)", [
+    `- Qué fue: toda la FMR Gang reunida en la cantina de ${cantina.host}: charla, temas y tragos, en vivo por Kick en ${cantina.channel}.`,
+    `- Fue el viernes ${Number(d)} de noviembre de ${y} (${d}/${m}/${y})${cantinaStart !== null ? `, desde las ${fmtTime(cantinaStart)} (hora de Colombia)` : ""}. Ya terminó: no la presentes como un evento próximo.`,
+    "- En la página: aparece en «En tendencia». Ya no tiene sección propia.",
   ]);
 }
 
