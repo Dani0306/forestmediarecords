@@ -716,10 +716,10 @@ a {
   box-shadow: 0 6px 18px -8px rgb(255 90 17 / 0.7);
 }
 
-/* ── Team ("Nuestro equipo"): touchmarks and the roll ─────────────────
+/* ── Team ("Nuestro equipo"): touchmarks, the tab rail and the plate ──
    A touchmark is the smith's mark: initials in a square die with an inner
    bevel, cold at rest. It heats (ember edge, glow letters, a low ember glow)
-   while its row is hovered, focused or open. Rows open their bio inline. */
+   on the selected tab, on hover or focus, and on the plate. */
 .touchmark {
   --wdth: 70;
   position: relative;
@@ -738,14 +738,9 @@ a {
     color 0.35s var(--ease-hammer),
     box-shadow 0.35s var(--ease-hammer);
 }
-.touchmark-lg {
-  box-shadow:
-    inset 0 0 0 7px var(--color-forge),
-    inset 0 0 0 8px rgb(236 230 218 / 0.08);
-}
-.team-head:is(:hover, :focus-visible) .touchmark,
-.team-row.is-open .touchmark,
-.team-lead:is(:hover, :focus-within) .touchmark {
+.team-tab:is(:hover, :focus-visible) .touchmark,
+.team-tab[aria-selected="true"] .touchmark,
+.touchmark.is-hot {
   border-color: var(--color-ember);
   color: var(--color-glow);
   box-shadow:
@@ -753,72 +748,104 @@ a {
     inset 0 0 0 4px rgb(255 90 17 / 0.25),
     0 6px 18px -8px rgb(255 90 17 / 0.7);
 }
-.team-lead:is(:hover, :focus-within) .touchmark-lg {
+.touchmark-lg,
+.touchmark-lg.is-hot {
   box-shadow:
-    inset 0 0 0 7px var(--color-forge),
-    inset 0 0 0 8px rgb(255 90 17 / 0.25),
+    inset 0 0 0 6px var(--color-forge),
+    inset 0 0 0 7px rgb(255 90 17 / 0.25),
     0 10px 30px -12px rgb(255 90 17 / 0.7);
 }
-.team-head {
-  transition: background-color 0.25s var(--ease-hammer);
+.team-cluster + .team-cluster {
+  margin-left: 1.5rem;
 }
-.team-head:hover {
-  background-color: var(--color-forge-2);
+@media (min-width: 1024px) {
+  .team-cluster + .team-cluster {
+    margin-left: 2rem;
+  }
 }
-.team-name {
-  color: var(--color-iron);
+.team-tab {
+  cursor: pointer;
+}
+.team-tab-name {
+  color: var(--color-steel);
   transition: color 0.25s var(--ease-hammer);
 }
-.team-row.is-open .team-name {
+.team-tab:is(:hover, :focus-visible) .team-tab-name,
+.team-tab[aria-selected="true"] .team-tab-name {
+  color: var(--color-iron);
+}
+/* the heat rule under the chosen tab, like the roster index */
+.team-tab-heat {
+  position: absolute;
+  left: 0;
+  right: 1rem;
+  bottom: -1px;
+  height: 3px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--color-cherry), var(--color-ember), var(--color-glow));
+  box-shadow: 0 3px 10px -3px rgb(255 90 17 / 0.7);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.team-tab[aria-selected="true"] .team-tab-heat {
+  transform: scaleX(1);
+}
+/* the rail fades at an edge only while there is more to scroll that way */
+.team-rail[data-r] [role="tablist"] {
+  mask-image: linear-gradient(90deg, black calc(100% - 4rem), transparent);
+}
+.team-rail[data-l] [role="tablist"] {
+  mask-image: linear-gradient(90deg, transparent, black 4rem);
+}
+.team-rail[data-l][data-r] [role="tablist"] {
+  mask-image: linear-gradient(90deg, transparent, black 4rem, black calc(100% - 4rem), transparent);
+}
+.team-step {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid rgb(236 230 218 / 0.28);
+  border-radius: 3px;
+  color: var(--color-ember);
+  background: rgb(19 19 22 / 0.6);
+  cursor: pointer;
+  transition:
+    border-color 0.25s var(--ease-hammer),
+    background-color 0.25s var(--ease-hammer),
+    color 0.25s var(--ease-hammer),
+    transform 0.12s var(--ease-hammer);
+}
+.team-step:hover {
+  border-color: var(--color-ember);
+  background: var(--color-forge-3);
   color: var(--color-white-heat);
 }
-.team-toggle {
-  border-color: rgb(236 230 218 / 0.28);
-  color: var(--color-ember);
-  transition: border-color 0.25s var(--ease-hammer);
-}
-.team-head:is(:hover, :focus-visible) .team-toggle,
-.team-row.is-open .team-toggle {
-  border-color: var(--color-ember);
-}
-.team-row.is-open .team-toggle svg {
-  rotate: 45deg;
-}
-.team-panel {
-  display: grid;
-  grid-template-rows: 0fr;
-}
-.team-panel.is-open {
-  grid-template-rows: 1fr;
-}
-.team-bio {
-  opacity: 0;
-}
-.team-panel.is-open .team-bio {
-  opacity: 1;
+.team-step:active {
+  transform: translateY(1px) scale(0.97);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .team-panel {
-    transition: grid-template-rows 0.45s var(--ease-hammer);
+  .team-tab-heat {
+    transition: transform 0.5s var(--ease-hammer);
   }
-  .team-bio {
-    transition: opacity 0.25s var(--ease-hammer);
+  /* a newly chosen person: the plate's mark is struck, the copy wipes in from the top */
+  .touchmark.team-strike {
+    animation: strike 0.45s var(--ease-hammer) both;
   }
-  .team-panel.is-open .team-bio {
-    transition: opacity 0.35s var(--ease-hammer) 0.08s;
+  .team-swap > * {
+    animation: team-wipe 0.5s var(--ease-hammer) both;
   }
-  .team-toggle svg {
-    transition: rotate 0.35s var(--ease-hammer);
+  .team-swap > :nth-child(n + 3) {
+    animation-delay: 60ms;
   }
-  /* each mark is struck as it enters: it lands from 1.35 with a small rebound
-     while its edge flashes glow and cools back to anvil */
+  /* the rail's marks are struck as it scrolls into view */
   @supports (animation-timeline: view()) {
-    .touchmark {
+    .team-tab .touchmark {
       animation: strike linear both;
       animation-timeline: view();
       animation-range: entry 20% entry 90%;
     }
-    .touchmark::after {
+    .team-tab .touchmark::after {
       content: "";
       position: absolute;
       inset: -1px;
@@ -859,6 +886,16 @@ a {
   }
   100% {
     opacity: 0;
+  }
+}
+@keyframes team-wipe {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(-10px);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0);
   }
 }
 
