@@ -8,6 +8,7 @@ import { streamers } from "@/data/streamers";
 import { cantina, cantinaStart } from "@/data/cantina";
 import { formatCOP, services, slots, slotsSample } from "@/data/studio";
 import { hasBreb, hasPaypal, hasSupport, support } from "@/data/support";
+import { teamMembers } from "@/data/team";
 import { tiraderas as T } from "@/data/tiraderas";
 import { dictionaries } from "@/lib/dictionary";
 import { rankSupporters } from "@/lib/support";
@@ -194,6 +195,24 @@ function streamersInfo() {
         .join("\n"),
     ),
   );
+}
+
+function teamInfo() {
+  const members = teamMembers();
+  const leads = members.filter((m) => m.lead && m.bio);
+  return section("Equipo (sección \"Nuestro equipo\", al final del sitio)", [
+    ...members.map(
+      (m) =>
+        `- ${m.name}${m.fullName ? ` (${m.fullName})` : ""}${m.knownAs ? `, conocido como ${m.knownAs}` : ""}: ${m.role.es}. Área: ${es.team.groups[m.group]}.`,
+    ),
+    ...leads.flatMap((m) => [
+      `### ${m.name}: ${m.role.es}`,
+      m.facts?.born && `- Nació el ${m.facts.born.es}${m.facts.origin ? ` en ${m.facts.origin}` : ""}${m.facts.raised ? `; creció en ${m.facts.raised}` : ""}.`,
+      m.facts?.areas && `- Lidera: ${m.facts.areas.es.join(", ")}.`,
+      `- Biografía: ${m.bio!.es.join(" ")}`,
+    ]),
+    "- Si preguntan por alguien del equipo que no está en esta lista (por ejemplo cofundadores u otros cargos), di que esa información aún no está publicada en el sitio.",
+  ]);
 }
 
 function kick() {
@@ -384,6 +403,7 @@ export function buildAssistantContext(now: Date = new Date()) {
     studio(),
     supportInfo(),
     demos(),
+    teamInfo(),
     developer(),
     contact(),
     // changes on every request: keep it last so the part above can be cached
