@@ -4,41 +4,38 @@ import { streamers } from "./streamers";
 
 /**
  * "Nuestro equipo": everyone on the Forest Media Récords team, the last section
- * of the page. Name, position and bio; no photos.
+ * of the page. Each person is a tab (monogram and name); the chosen one's role,
+ * facts and bio fill the plate below. No photos.
  *
  * How to edit:
  * - Someone who is already an artist or a streamer on the site: add
  *   `{ from: "artist", slug: "…" }` or `{ from: "streamer", slug: "…" }`.
- *   Their role and bio come from `data/artists.ts` / `data/streamers.ts`, so
- *   editing the bio there updates this section too.
- * - Anyone else (founders, co-founders, managers, staff): add a
- *   `{ from: "own", … }` entry with their own role and bio, in ES and EN.
- * - `group` puts the person in an area; areas show in the order of `TEAM_GROUPS`
- *   and an area with nobody in it is not shown.
- * - `lead: true` gives the person a full plate above the list (founders).
- * - `mark` is the two-letter monogram stamped beside the name.
+ *   Their role, facts and bio come from `data/artists.ts` / `data/streamers.ts`,
+ *   so editing the bio there updates this section too. `role` here overrides the
+ *   role only on the team list (e.g. a streamer who is also a co-founder).
+ * - Anyone else (founders, managers, staff): add a `{ from: "own", … }` entry
+ *   with their own role and bio, in ES and EN.
+ * - Order: tabs follow this list; people of the same area should sit together.
+ *   The first person is the one selected when the page loads.
+ * - `group` is the area label above their tab (`TEAM_GROUPS`).
+ * - `tag` adds a small "Fundador" / "Cofundador" tag.
+ * - `mark` is the two-letter monogram.
  * - A person with no bio shows "Biografía muy pronto". Never write a bio for
  *   someone: ask the team for it.
  */
 
 export const TEAM_GROUPS = ["direccion", "artistas", "produccion", "streaming", "desarrollo"] as const;
 export type TeamGroup = (typeof TEAM_GROUPS)[number];
+export type TeamTag = "founder" | "cofounder";
+export type TeamFactKey = "born" | "origin" | "raised" | "base" | "city" | "genres" | "areas";
 
 type Text = { es: string; en: string };
 type Paragraphs = { es: string[]; en: string[] };
 
-/** Extra facts, shown on lead plates only. */
-export type TeamFacts = {
-  born?: Text;
-  origin?: string;
-  raised?: string;
-  areas?: { es: string[]; en: string[] };
-};
-
 type Common = {
   mark: string;
   group: TeamGroup;
-  lead?: boolean;
+  tag?: TeamTag;
 };
 
 type Entry =
@@ -46,19 +43,23 @@ type Entry =
       from: "own";
       key: string;
       name: string;
-      /** Artistic or stage name, shown as "Conocido como …". */
+      /** Artistic or stage name. */
       knownAs?: string;
       role: Text;
       bio?: Paragraphs;
-      facts?: TeamFacts;
+      facts?: Partial<Record<TeamFactKey, Text>>;
     })
   | (Common & {
       from: "artist" | "streamer";
       slug: string;
       /** The person's full name, as it appears in their bio. */
       fullName?: string;
+      /** Overrides their role on the team list only. */
+      role?: Text;
     })
   | (Common & { from: "developer" });
+
+const same = (v: string): Text => ({ es: v, en: v });
 
 const entries: Entry[] = [
   {
@@ -68,15 +69,15 @@ const entries: Entry[] = [
     knownAs: "Forest",
     mark: "JM",
     group: "direccion",
-    lead: true,
+    tag: "founder",
     role: { es: "Fundador y CEO", en: "Founder and CEO" },
     facts: {
       born: { es: "20 de abril de 2005", en: "20 April 2005" },
-      origin: "Barranquilla, Colombia",
-      raised: "Medellín",
+      origin: same("Barranquilla, Colombia"),
+      raised: same("Medellín"),
       areas: {
-        es: ["Dirección ejecutiva", "Marketing", "Desarrollo estratégico"],
-        en: ["Executive leadership", "Marketing", "Strategic development"],
+        es: "Dirección ejecutiva · Marketing · Desarrollo estratégico",
+        en: "Executive leadership · Marketing · Strategic development",
       },
     },
     bio: {
@@ -94,12 +95,19 @@ const entries: Entry[] = [
       ],
     },
   },
+  {
+    from: "streamer",
+    slug: "leolugo",
+    mark: "LL",
+    group: "direccion",
+    tag: "cofounder",
+    role: { es: "Cofundador y streamer", en: "Co-founder and streamer" },
+  },
   { from: "artist", slug: "lentino", fullName: "Luis Lentino", mark: "LT", group: "artistas" },
   { from: "artist", slug: "renzo", fullName: "Renzo Scoppettone", mark: "RS", group: "artistas" },
   { from: "artist", slug: "leykan", fullName: "Juan Sebastian Gallego Perea", mark: "LK", group: "artistas" },
   { from: "artist", slug: "lowkey", fullName: "Ian Martínez", mark: "LW", group: "artistas" },
   { from: "artist", slug: "nikosan", fullName: "Nicolás Lozano", mark: "NK", group: "produccion" },
-  { from: "streamer", slug: "leolugo", mark: "LL", group: "streaming" },
   { from: "streamer", slug: "trianiss", mark: "TR", group: "streaming" },
   { from: "developer", mark: site.credits.initials, group: "desarrollo" },
 ];
@@ -109,23 +117,36 @@ export type TeamMember = {
   key: string;
   mark: string;
   group: TeamGroup;
-  lead: boolean;
-  /** The public name: the big stencil line. */
+  tag?: TeamTag;
+  /** The public name: the tab and the big stencil line. */
   name: string;
   /** The full name under it, when it differs from the public name. */
   fullName?: string;
   knownAs?: string;
   role: Text;
   bio: Paragraphs | null;
-  facts?: TeamFacts;
+  /** Facts in display order; only the ones on file. */
+  facts: { key: TeamFactKey; value: Text }[];
   /** Where to see more: the roster section or their channel. */
   link?: { kind: "roster" | "channel"; href: string };
 };
 
+const ORDER: TeamFactKey[] = ["born", "origin", "raised", "base", "city", "genres", "areas"];
+const factList = (f: Partial<Record<TeamFactKey, Text>>) =>
+  ORDER.filter((k) => f[k] && f[k]!.es).map((k) => ({ key: k, value: f[k]! }));
+
 function resolve(e: Entry): TeamMember | null {
-  const base = { mark: e.mark, group: e.group, lead: Boolean(e.lead) };
+  const base = { mark: e.mark, group: e.group, tag: e.tag };
   if (e.from === "own") {
-    return { ...base, key: e.key, name: e.name, knownAs: e.knownAs, role: e.role, bio: e.bio ?? null, facts: e.facts };
+    return {
+      ...base,
+      key: e.key,
+      name: e.name,
+      knownAs: e.knownAs,
+      role: e.role,
+      bio: e.bio ?? null,
+      facts: factList(e.facts ?? {}),
+    };
   }
   if (e.from === "artist") {
     const a = artists.find((x) => x.slug === e.slug);
@@ -137,36 +158,49 @@ function resolve(e: Entry): TeamMember | null {
       key: `artist-${a.slug}`,
       name: a.name,
       fullName: e.fullName,
-      role: p.role,
+      role: e.role ?? p.role,
       bio: hidden ? null : p.bio,
+      facts: hidden ? [] : factList({ city: same(p.city), genres: same(p.genres.join(" · ")) }),
       link: { kind: "roster", href: "#artistas" },
     };
   }
   if (e.from === "streamer") {
     const s = streamers.find((x) => x.slug === e.slug);
     if (!s) return null;
+    const p = s.profile;
     return {
       ...base,
       key: `streamer-${s.slug}`,
       name: s.handle,
       fullName: e.fullName ?? s.name,
-      role: s.profile.role,
-      bio: s.profile.sample ? null : s.profile.bio,
+      role: e.role ?? p.role,
+      bio: p.sample ? null : p.bio,
+      facts: p.sample ? [] : factList({ origin: same(p.origin ?? ""), base: same(p.base ?? "") }),
       link: { kind: "channel", href: s.url },
     };
   }
   const c = site.credits;
-  const role = `${c.role} · ${c.unit}`;
-  return { ...base, key: "developer", name: c.name, role: { es: role, en: role }, bio: null };
+  return {
+    ...base,
+    key: "developer",
+    name: c.name,
+    role: same(c.role),
+    bio: null,
+    facts: factList({ areas: same(c.unit) }),
+  };
 }
 
 export function teamMembers(): TeamMember[] {
   return entries.map(resolve).filter((m): m is TeamMember => m !== null);
 }
 
-/** Members grouped by area, in `TEAM_GROUPS` order, skipping empty areas. */
-export function teamGroups(members: TeamMember[]) {
-  return TEAM_GROUPS.map((group) => ({ group, members: members.filter((m) => m.group === group) })).filter(
-    (g) => g.members.length > 0,
-  );
+/** Consecutive runs of the same area, for the labels over the tab rail. */
+export function teamClusters(members: TeamMember[]) {
+  const out: { group: TeamGroup; members: TeamMember[] }[] = [];
+  for (const m of members) {
+    const last = out[out.length - 1];
+    if (last && last.group === m.group) last.members.push(m);
+    else out.push({ group: m.group, members: [m] });
+  }
+  return out;
 }

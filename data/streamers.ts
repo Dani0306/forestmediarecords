@@ -82,8 +82,8 @@ export const streamers: Streamer[] = [
     },
     profile: {
       role: {
-        es: "Canal que apoya a Forest Media Récords",
-        en: "The channel supporting Forest Media Récords",
+        es: "Cofundador de Forest Media Récords y streamer",
+        en: "Co-founder of Forest Media Récords and streamer",
       },
       content: {
         es: ["Streaming", "Entretenimiento", "Música", "Colaboraciones"],

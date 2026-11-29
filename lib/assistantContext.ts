@@ -199,19 +199,19 @@ function streamersInfo() {
 
 function teamInfo() {
   const members = teamMembers();
-  const leads = members.filter((m) => m.lead && m.bio);
+  // people whose bio lives only in the team file (artists and streamers already have theirs above)
+  const owned = members.filter((m) => !m.link && m.bio);
   return section("Equipo (sección \"Nuestro equipo\", al final del sitio)", [
     ...members.map(
       (m) =>
-        `- ${m.name}${m.fullName ? ` (${m.fullName})` : ""}${m.knownAs ? `, conocido como ${m.knownAs}` : ""}: ${m.role.es}. Área: ${es.team.groups[m.group]}.`,
+        `- ${m.name}${m.fullName ? ` (${m.fullName})` : ""}${m.knownAs ? `, conocido como ${m.knownAs}` : ""}: ${m.role.es}. Área: ${es.team.groups[m.group]}.${m.tag ? ` ${es.team.tags[m.tag]} de ${site.name}.` : ""}`,
     ),
-    ...leads.flatMap((m) => [
+    ...owned.flatMap((m): (string | false)[] => [
       `### ${m.name}: ${m.role.es}`,
-      m.facts?.born && `- Nació el ${m.facts.born.es}${m.facts.origin ? ` en ${m.facts.origin}` : ""}${m.facts.raised ? `; creció en ${m.facts.raised}` : ""}.`,
-      m.facts?.areas && `- Lidera: ${m.facts.areas.es.join(", ")}.`,
-      `- Biografía: ${m.bio!.es.join(" ")}`,
+      ...m.facts.map((f) => `- ${es.team.facts[f.key]}: ${f.value.es}.`),
+      m.bio ? `- Biografía: ${m.bio.es.join(" ")}` : false,
     ]),
-    "- Si preguntan por alguien del equipo que no está en esta lista (por ejemplo cofundadores u otros cargos), di que esa información aún no está publicada en el sitio.",
+    "- Si preguntan por alguien del equipo que no está en esta lista, di que esa información aún no está publicada en el sitio.",
   ]);
 }
 
