@@ -139,7 +139,7 @@ export default function Team() {
 
         {/* the rail: one tab per person, the same size for everyone */}
         <div
-          className="team-rail mt-12 lg:mt-16 px-16 md:px-0"
+          className="team-rail mt-12 lg:mt-16 px-8 md:px-0"
           data-l={edges.l || undefined}
           data-r={edges.r || undefined}
         >
