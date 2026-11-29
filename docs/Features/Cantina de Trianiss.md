@@ -2,7 +2,7 @@
 type: feature
 status: built
 date: 2026-11-26
-code: "components/Cantina.tsx"
+code: "data/cantina.ts"
 tags:
   - feature
 related:
@@ -12,7 +12,10 @@ related:
 
 # Cantina de Trianiss
 
-**Code:** `components/Cantina.tsx`, `data/cantina.ts`, `app/globals.css` (`cantina-*`), `lib/dictionary.ts` (`cantina`)
+> [!note] Retired 2026-11-29
+> The event took place on Friday 27 November 2026. Its own section (the Cantina component, `#cantina`, its CSS, its `cantina` dictionary block and the `?cantina=` previews) was removed at the team's request. It lives on as the **number 4** card in [[Trending]] ("Fue el 27 de noviembre · Kick"), which reads the flyer and channel from `data/cantina.ts`. The chat assistant treats it as past. The component is in git history (before commit on `chore/remove-cantina-section`) if a new edition needs it.
+
+**Code:** `data/cantina.ts` (facts), `data/trending.ts` (the card). Before 2026-11-29 also the Cantina component, its `cantina-*` CSS and the `cantina` dictionary block (in git history).
 
 ## What it does
 - Section `#cantina`, right after [[Releases]]: "La Cantina de Trianiss", the FMR Gang's night at Trianiss's bar (charla · temas · tragos), **viernes 27 de noviembre de 2026, 9:00 p. m. (hora de Colombia)**, live on kick.com/trianiss. Facts from the team's flyers (`marketing/cantina-de-trianiss*`) and Daniel.
