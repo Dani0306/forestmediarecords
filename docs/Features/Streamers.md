@@ -18,7 +18,7 @@ related:
 ## What it does
 "Nuestros streamers" / "Our streamers", right after [[Artists]], anchor `#streamers` (desktop nav from 1280px; always in the menu and footer).
 - The big display name is the **Kick nickname**; the full name shows in the "Nombre" row, the bio and the closed panel.
-- **LeoLugoLive** (Leonardo Lugo), `kick.com/leolugolive`: the channel that supports Forest; highlight: Futuras Promesas #2 streamed there → [[Kick section]].
+- **LeoLugoLive** (Leonardo Lugo), `kick.com/leolugolive`: the channel that supports Forest, and Leo is a **co-founder** of Forest Media Récords (role "Cofundador de Forest Media Récords y streamer" since 2026-11-29, also on [[Team]]); highlight: Futuras Promesas #2 streamed there → [[Kick section]].
 - **Trianiss** (Daniel Triana), `kick.com/trianiss`.
 - Desktop: split screen, one channel open, the other narrow (grayscale, vertical name). Hover or click opens a channel. The open channel shows its portrait at true size on the right over a blurred wash, with the details in one left column (so low-resolution photos are never upscaled). Mobile: both stacked and open.
 - Details differ from the artists: channel number (CH 01), Kick handle, content chips, schedule, next stream (from `data/events.ts` streams whose `url` is the channel; streams with no `url` count as leolugolive), "En su canal" highlight.
