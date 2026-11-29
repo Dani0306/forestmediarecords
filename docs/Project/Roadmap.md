@@ -51,3 +51,4 @@ tags:
 - [ ] Artist detail pages (bio, releases, gallery) as the roster grows
 - [ ] Live Kick status (only if Kick exposes a reliable API)
 - [ ] Vercel project + custom domain ([[Deploy on Vercel]])
+- [ ] Put the Tiraderas grand final back on the hero (`main: true` on `tiraderas-final` in `data/events.ts`) as Sat 5 Dec 2026 gets close.
