@@ -26,7 +26,10 @@ export default function Team() {
   const measure = useCallback(() => {
     const el = rail.current;
     if (!el) return;
-    setEdges({ l: el.scrollLeft > 4, r: el.scrollLeft + el.clientWidth < el.scrollWidth - 4 });
+    setEdges({
+      l: el.scrollLeft > 4,
+      r: el.scrollLeft + el.clientWidth < el.scrollWidth - 4,
+    });
   }, []);
 
   useEffect(() => {
@@ -44,8 +47,13 @@ export default function Team() {
     const el = rail.current;
     const tab = tabs.current[active];
     if (!el || !tab) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollTo({ left: tab.offsetLeft - (el.clientWidth - tab.offsetWidth) / 2, behavior: reduce ? "auto" : "smooth" });
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    el.scrollTo({
+      left: tab.offsetLeft - (el.clientWidth - tab.offsetWidth) / 2,
+      behavior: reduce ? "auto" : "smooth",
+    });
   }, [active]);
 
   if (members.length === 0) return null;
@@ -69,10 +77,20 @@ export default function Team() {
         <span className="text-iron">{pad(active + 1)}</span> / {pad(n)}
       </p>
       <div className="flex gap-2">
-        <button type="button" aria-label={t.team.prev} onClick={() => pick(active - 1)} className="team-step">
+        <button
+          type="button"
+          aria-label={t.team.prev}
+          onClick={() => pick(active - 1)}
+          className="team-step"
+        >
           <ArrowLeft className="size-5" />
         </button>
-        <button type="button" aria-label={t.team.next} onClick={() => pick(active + 1)} className="team-step">
+        <button
+          type="button"
+          aria-label={t.team.next}
+          onClick={() => pick(active + 1)}
+          className="team-step"
+        >
           <ArrowRight className="size-5" />
         </button>
       </div>
@@ -95,11 +113,18 @@ export default function Team() {
   );
 
   return (
-    <section id="equipo" aria-labelledby="team-title" className="border-t border-anvil">
+    <section
+      id="equipo"
+      aria-labelledby="team-title"
+      className="border-t border-anvil"
+    >
       <div className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <h2 id="team-title" className="stencil drop text-[clamp(3.5rem,11vw,6rem)] [--wdth:68]">
+            <h2
+              id="team-title"
+              className="stencil drop text-[clamp(3.5rem,11vw,6rem)] [--wdth:68]"
+            >
               {t.team.title}
             </h2>
             <p className="readout mt-5 flex items-center gap-3 text-[0.72rem] text-iron/80">
@@ -107,18 +132,29 @@ export default function Team() {
               {pad(n)} {t.team.people} · {pad(areas)} {t.team.areas}
             </p>
           </div>
-          <p className="max-w-[32rem] text-[1.0625rem] leading-relaxed text-iron/80 lg:col-span-5">{t.team.intro}</p>
+          <p className="max-w-[32rem] text-[1.0625rem] leading-relaxed text-iron/80 lg:col-span-5">
+            {t.team.intro}
+          </p>
         </div>
 
         {/* the rail: one tab per person, the same size for everyone */}
-        <div className="team-rail mt-12 lg:mt-16" data-l={edges.l || undefined} data-r={edges.r || undefined}>
+        <div
+          className="team-rail mt-12 lg:mt-16 px-16 md:px-0"
+          data-l={edges.l || undefined}
+          data-r={edges.r || undefined}
+        >
           <div
             ref={rail}
             role="tablist"
             aria-label={t.team.list}
             onScroll={measure}
             onKeyDown={(e) => {
-              const keys: Record<string, number> = { ArrowRight: active + 1, ArrowLeft: active - 1, Home: 0, End: n - 1 };
+              const keys: Record<string, number> = {
+                ArrowRight: active + 1,
+                ArrowLeft: active - 1,
+                Home: 0,
+                End: n - 1,
+              };
               if (!(e.key in keys)) return;
               e.preventDefault();
               pick(keys[e.key], true);
@@ -126,8 +162,15 @@ export default function Team() {
             className="relative -mx-4 flex snap-x snap-mandatory overflow-x-auto border-b border-anvil px-4 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden"
           >
             {clusters.map((c) => (
-              <div role="presentation" key={`${c.group}-${c.members[0].key}`} className="team-cluster flex shrink-0 flex-col">
-                <p aria-hidden="true" className="stamp flex items-center gap-3 pr-6 pb-4 text-[0.6rem]">
+              <div
+                role="presentation"
+                key={`${c.group}-${c.members[0].key}`}
+                className="team-cluster flex shrink-0 flex-col"
+              >
+                <p
+                  aria-hidden="true"
+                  className="stamp flex items-center gap-3 pr-6 pb-4 text-[0.6rem]"
+                >
                   {t.team.groups[c.group]}
                   <span className="h-px min-w-4 flex-1 bg-anvil" />
                 </p>
@@ -158,7 +201,9 @@ export default function Team() {
                         </span>
                         <span className="team-tab-name stencil block text-[1.05rem] leading-[0.95] text-balance [--wdth:80] lg:text-[1.15rem]">
                           {p.name}
-                          <span className="sr-only">, {t.team.groups[p.group]}</span>
+                          <span className="sr-only">
+                            , {t.team.groups[p.group]}
+                          </span>
                         </span>
                         <span aria-hidden="true" className="team-tab-heat" />
                       </button>
@@ -196,14 +241,20 @@ export default function Team() {
               </div>
             </div>
             {m.facts.length > 0 && (
-              <div key={m.key} className="team-swap hidden lg:-mt-2 lg:block lg:flex-1">
+              <div
+                key={m.key}
+                className="team-swap hidden lg:-mt-2 lg:block lg:flex-1"
+              >
                 {facts}
               </div>
             )}
             <div className="hidden lg:block">{counter}</div>
           </div>
 
-          <div key={m.key} className="team-swap min-w-0 p-5 sm:p-8 lg:col-span-8 lg:p-10">
+          <div
+            key={m.key}
+            className="team-swap min-w-0 p-5 sm:p-8 lg:col-span-8 lg:p-10"
+          >
             <p className="readout text-[0.68rem] text-glow">{m.role[lang]}</p>
             <h3 className="stencil mt-3 text-[clamp(2.5rem,5vw,4rem)] break-words text-balance text-iron [--wdth:74]">
               {m.name}
@@ -214,7 +265,9 @@ export default function Team() {
               </p>
             )}
 
-            {m.facts.length > 0 && <div className="mt-7 lg:hidden">{facts}</div>}
+            {m.facts.length > 0 && (
+              <div className="mt-7 lg:hidden">{facts}</div>
+            )}
 
             {bio.length > 0 ? (
               <div className="team-swap-bio mt-6 max-w-[68ch] space-y-4 text-[1rem] leading-relaxed text-iron/80">
@@ -233,7 +286,9 @@ export default function Team() {
             {m.link && (
               <a
                 href={m.link.href}
-                {...(m.link.kind === "channel" ? { target: "_blank", rel: "noreferrer" } : {})}
+                {...(m.link.kind === "channel"
+                  ? { target: "_blank", rel: "noreferrer" }
+                  : {})}
                 className="readout mt-5 inline-flex min-h-11 items-center gap-2 text-xs text-ember hover:text-white-heat"
               >
                 {m.link.kind === "channel" ? t.team.toChannel : t.team.toRoster}
@@ -242,7 +297,9 @@ export default function Team() {
             )}
           </div>
 
-          <div className="border-t border-anvil p-5 sm:px-8 lg:hidden">{counter}</div>
+          <div className="border-t border-anvil p-5 sm:px-8 lg:hidden">
+            {counter}
+          </div>
         </div>
       </div>
     </section>
