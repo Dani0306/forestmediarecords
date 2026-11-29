@@ -13,6 +13,7 @@ import SiteFooter from "@/components/SiteFooter";
 import SiteNav from "@/components/SiteNav";
 import Studio from "@/components/Studio";
 import Support from "@/components/Support";
+import Team from "@/components/Team";
 import Streamers from "@/components/Streamers";
 import TopSongs from "@/components/TopSongs";
 import Trending from "@/components/Trending";
@@ -38,6 +39,7 @@ export default function Home() {
         <Studio />
         <DemoForm />
         <FollowUs />
+        <Team />
       </main>
       <SiteFooter />
     </>

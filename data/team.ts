@@ -1,0 +1,243 @@
+import { artists } from "./artists";
+import { site } from "./site";
+import { streamers } from "./streamers";
+
+/**
+ * "Nuestro equipo": everyone on the Forest Media Récords team, the last section
+ * of the page. Each person is a tab (monogram and name); the chosen one's role,
+ * facts and bio fill the plate below. No photos.
+ *
+ * How to edit:
+ * - Someone who is already an artist or a streamer on the site: add
+ *   `{ from: "artist", slug: "…" }` or `{ from: "streamer", slug: "…" }`.
+ *   Their role, facts and bio come from `data/artists.ts` / `data/streamers.ts`,
+ *   so editing the bio there updates this section too. `role` here overrides the
+ *   role only on the team list (e.g. a streamer who is also a co-founder).
+ * - Anyone else (founders, managers, staff): add a `{ from: "own", … }` entry
+ *   with their own role and bio, in ES and EN.
+ * - Order: tabs follow this list; people of the same area should sit together.
+ *   The first person is the one selected when the page loads.
+ * - `group` is the area label above their tab (`TEAM_GROUPS`).
+ * - `tag` adds a small "Fundador" / "Cofundador" tag.
+ * - `mark` is the two-letter monogram.
+ * - A person with no bio shows "Biografía muy pronto". Never write a bio for
+ *   someone: ask the team for it.
+ */
+
+export const TEAM_GROUPS = ["direccion", "artistas", "produccion", "streaming", "desarrollo"] as const;
+export type TeamGroup = (typeof TEAM_GROUPS)[number];
+export type TeamTag = "founder" | "cofounder";
+export type TeamFactKey = "born" | "origin" | "raised" | "base" | "city" | "genres" | "areas" | "joined";
+
+type Text = { es: string; en: string };
+type Paragraphs = { es: string[]; en: string[] };
+
+type Common = {
+  mark: string;
+  group: TeamGroup;
+  tag?: TeamTag;
+};
+
+type Entry =
+  | (Common & {
+      from: "own";
+      key: string;
+      name: string;
+      /** Artistic or stage name. */
+      knownAs?: string;
+      role: Text;
+      bio?: Paragraphs;
+      facts?: Partial<Record<TeamFactKey, Text>>;
+    })
+  | (Common & {
+      from: "artist" | "streamer";
+      slug: string;
+      /** The person's full name, as it appears in their bio. */
+      fullName?: string;
+      /** Overrides their role on the team list only. */
+      role?: Text;
+    })
+  | (Common & {
+      /** The site's builder: name and initials come from `site.credits` (the footer credit). */
+      from: "developer";
+      role: Text;
+      bio?: Paragraphs;
+      facts?: Partial<Record<TeamFactKey, Text>>;
+    });
+
+const same = (v: string): Text => ({ es: v, en: v });
+
+const entries: Entry[] = [
+  {
+    from: "own",
+    key: "juan-maldonado",
+    name: "Juan Maldonado López",
+    knownAs: "Forest",
+    mark: "JM",
+    group: "direccion",
+    tag: "founder",
+    role: { es: "Fundador y CEO", en: "Founder and CEO" },
+    facts: {
+      born: { es: "20 de abril de 2005", en: "20 April 2005" },
+      origin: same("Barranquilla, Colombia"),
+      raised: same("Medellín"),
+      areas: {
+        es: "Dirección ejecutiva · Marketing · Desarrollo estratégico",
+        en: "Executive leadership · Marketing · Strategic development",
+      },
+    },
+    bio: {
+      es: [
+        "Juan Maldonado López, nacido el 20 de abril de 2005 en Barranquilla, Colombia, y criado en Medellín, es un empresario, creativo y gestor de la industria musical conocido artísticamente como Forest.",
+        "A lo largo de su trayectoria ha participado en diferentes procesos creativos dentro de la industria musical, desempeñándose como compositor y colaborador en proyectos de artistas a nivel nacional. Su visión artística y estratégica le ha permitido desarrollar una perspectiva integral del negocio musical, combinando creatividad, desarrollo de talento y estrategias de posicionamiento.",
+        "Actualmente es fundador y CEO de Forest Media Récords, donde lidera la dirección ejecutiva, la dirección de marketing y el desarrollo estratégico de la compañía. Desde su posición, trabaja en la construcción de proyectos musicales, el fortalecimiento de marcas artísticas y la creación de oportunidades para nuevos talentos.",
+        "Su propósito es consolidar una estructura empresarial dentro de la industria musical que conecte el talento, la creatividad y la estrategia, impulsando el crecimiento de artistas y contribuyendo al desarrollo de la escena musical colombiana.",
+      ],
+      en: [
+        "Juan Maldonado López, born on 20 April 2005 in Barranquilla, Colombia, and raised in Medellín, is an entrepreneur, creative and music-industry manager known by the artist name Forest.",
+        "Over his career he has taken part in different creative processes in the music industry, working as a songwriter and collaborator on projects by artists across Colombia. His artistic and strategic vision has given him a complete view of the music business, combining creativity, talent development and positioning strategy.",
+        "Today he is the founder and CEO of Forest Media Récords, where he leads the company's executive direction, marketing and strategic development. From that role he builds musical projects, strengthens artist brands and creates opportunities for new talent.",
+        "His aim is to build a business structure in the music industry that connects talent, creativity and strategy, driving the growth of artists and contributing to the development of the Colombian music scene.",
+      ],
+    },
+  },
+  {
+    from: "streamer",
+    slug: "leolugo",
+    mark: "LL",
+    group: "direccion",
+    tag: "cofounder",
+    role: { es: "Cofundador y streamer", en: "Co-founder and streamer" },
+  },
+  { from: "artist", slug: "lentino", fullName: "Luis Lentino", mark: "LT", group: "artistas" },
+  { from: "artist", slug: "renzo", fullName: "Renzo Scoppettone", mark: "RS", group: "artistas" },
+  { from: "artist", slug: "leykan", fullName: "Juan Sebastian Gallego Perea", mark: "LK", group: "artistas" },
+  { from: "artist", slug: "lowkey", fullName: "Ian Martínez", mark: "LW", group: "artistas" },
+  { from: "artist", slug: "nikosan", fullName: "Nicolás Lozano", mark: "NK", group: "produccion" },
+  { from: "streamer", slug: "trianiss", mark: "TR", group: "streaming" },
+  {
+    from: "developer",
+    mark: site.credits.initials,
+    group: "desarrollo",
+    role: {
+      es: "Director de Producto Digital y Operaciones · Desarrollador de software",
+      en: "Digital Product & Operations Director · Software developer",
+    },
+    facts: {
+      born: same("2005"),
+      origin: same("Medellín"),
+      raised: same("Bello"),
+      base: same("Bello"),
+      joined: { es: "Septiembre de 2026", en: "September 2026" },
+      areas: {
+        es: "Producto digital · Operaciones · Desarrollo de software",
+        en: "Digital product · Operations · Software development",
+      },
+    },
+    bio: {
+      es: [
+        "Daniel Colorado nació en Medellín en 2005 y creció en Bello, donde vive hoy. Estudia Ingeniería Informática en la Institución Universitaria de Envigado desde 2022 y lleva unos cinco años construyendo software y productos digitales, desde una plataforma académica hasta microaplicaciones como Papertrail, que lee facturas y las exporta a hojas de Excel.",
+        "Su fuerte es el desarrollo con inteligencia artificial: la programación agéntica, la arquitectura de software y el trabajo con herramientas como Claude Code. Construir con IA y código no es solo su oficio: es su pasión.",
+        "Desde septiembre de 2026 es el Director de Producto Digital y Operaciones y el desarrollador de software oficial de Forest Media Récords, y diseñó y desarrolló todo este sitio web. La música no era su mundo, pero trabajar con los artistas del sello lo ha conectado con ella, y hoy pone la tecnología al servicio de su crecimiento.",
+      ],
+      en: [
+        "Daniel Colorado was born in Medellín in 2005 and grew up in Bello, where he still lives. He has been studying Computer Engineering at the Institución Universitaria de Envigado since 2022 and has spent about five years building software and digital products, from an academic platform to micro apps such as Papertrail, which reads invoices and exports them to Excel spreadsheets.",
+        "His strength is AI-driven development: agentic programming, software architecture and working with tools like Claude Code. Building with AI and code isn't just his trade: it's his passion.",
+        "Since September 2026 he has been Forest Media Récords' Digital Product & Operations Director and official software developer, and he designed and built this entire website. Music wasn't his world at first, but working with the label's artists has drawn him into it, and today he puts technology to work for their growth.",
+      ],
+    },
+  },
+];
+
+/** One shape for every member, whatever file their details come from. */
+export type TeamMember = {
+  key: string;
+  mark: string;
+  group: TeamGroup;
+  tag?: TeamTag;
+  /** The public name: the tab and the big stencil line. */
+  name: string;
+  /** The full name under it, when it differs from the public name. */
+  fullName?: string;
+  knownAs?: string;
+  role: Text;
+  bio: Paragraphs | null;
+  /** Facts in display order; only the ones on file. */
+  facts: { key: TeamFactKey; value: Text }[];
+  /** Where to see more: the roster section or their channel. */
+  link?: { kind: "roster" | "channel"; href: string };
+};
+
+const ORDER: TeamFactKey[] = ["born", "origin", "raised", "base", "city", "genres", "joined", "areas"];
+const factList = (f: Partial<Record<TeamFactKey, Text>>) =>
+  ORDER.filter((k) => f[k] && f[k]!.es).map((k) => ({ key: k, value: f[k]! }));
+
+function resolve(e: Entry): TeamMember | null {
+  const base = { mark: e.mark, group: e.group, tag: e.tag };
+  if (e.from === "own") {
+    return {
+      ...base,
+      key: e.key,
+      name: e.name,
+      knownAs: e.knownAs,
+      role: e.role,
+      bio: e.bio ?? null,
+      facts: factList(e.facts ?? {}),
+    };
+  }
+  if (e.from === "artist") {
+    const a = artists.find((x) => x.slug === e.slug);
+    if (!a) return null;
+    const p = a.profile;
+    const hidden = p.soon || p.sample;
+    return {
+      ...base,
+      key: `artist-${a.slug}`,
+      name: a.name,
+      fullName: e.fullName,
+      role: e.role ?? p.role,
+      bio: hidden ? null : p.bio,
+      facts: hidden ? [] : factList({ city: same(p.city), genres: same(p.genres.join(" · ")) }),
+      link: { kind: "roster", href: "#artistas" },
+    };
+  }
+  if (e.from === "streamer") {
+    const s = streamers.find((x) => x.slug === e.slug);
+    if (!s) return null;
+    const p = s.profile;
+    return {
+      ...base,
+      key: `streamer-${s.slug}`,
+      name: s.handle,
+      fullName: e.fullName ?? s.name,
+      role: e.role ?? p.role,
+      bio: p.sample ? null : p.bio,
+      facts: p.sample ? [] : factList({ origin: same(p.origin ?? ""), base: same(p.base ?? "") }),
+      link: { kind: "channel", href: s.url },
+    };
+  }
+  if (e.from !== "developer") return null;
+  return {
+    ...base,
+    key: "developer",
+    name: site.credits.name,
+    role: e.role,
+    bio: e.bio ?? null,
+    facts: factList(e.facts ?? {}),
+  };
+}
+
+export function teamMembers(): TeamMember[] {
+  return entries.map(resolve).filter((m): m is TeamMember => m !== null);
+}
+
+/** Consecutive runs of the same area, for the labels over the tab rail. */
+export function teamClusters(members: TeamMember[]) {
+  const out: { group: TeamGroup; members: TeamMember[] }[] = [];
+  for (const m of members) {
+    const last = out[out.length - 1];
+    if (last && last.group === m.group) last.members.push(m);
+    else out.push({ group: m.group, members: [m] });
+  }
+  return out;
+}

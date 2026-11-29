@@ -34,6 +34,8 @@ Things the code can't answer. Move answers into the relevant note, then tick the
 - [ ] Support: refund wording for the terms ([[Legal pages]])
 - [ ] Support: who reads the label's WhatsApp, where receipts arrive ([[Support]])
 - [ ] Support: Vercel plan before taking money (Hobby is personal or non-commercial use only) ([[Support]])
+- [ ] Team: the rest of the staff (name, position, bio) ([[Team]])
+- [ ] Team: who else co-founded Forest besides Leonardo Lugo, if anyone? ([[Team]])
 
 ## Answered (2026-10-06)
 - [x] Artist Kick channels: the artists have none (2026-10-10); the field was removed from the stage

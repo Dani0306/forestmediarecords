@@ -42,6 +42,7 @@ Working vault for the **Forest Media Récords** website: a bilingual (ES/EN) lab
 14. [[Studio]]
 15. [[Demo form]]
 16. [[Follow us]]
+17. [[Team]] ("Nuestro equipo": everyone at the label, name, position and bio)
 
 Around the page: [[Navigation and footer]], [[Chat assistant]], [[Legal pages]] (`/privacidad`, `/terminos`, cookie notice), [[Bilingual copy]].
 
