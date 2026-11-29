@@ -24,6 +24,7 @@ export default function SiteFooter() {
     { href: "/#demos", label: t.nav.demos },
     ...(hasSupport ? [{ href: "/#apoyar", label: t.nav.support }] : []),
     { href: "/#siguenos", label: t.follow.title },
+    { href: "/#equipo", label: t.nav.team },
   ];
   return (
     <footer className="relative overflow-hidden border-t border-anvil bg-scale">
