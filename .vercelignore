@@ -10,3 +10,6 @@ marketing/
 
 # implementation prompts for agents (not part of the site)
 prompts/
+
+# the weekly gem inbox (media is processed into public/joya/)
+joya-semana/

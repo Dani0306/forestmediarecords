@@ -18,6 +18,8 @@ A weekly section, second on the page (right after the hero), that puts one lesse
 
 - **One song a week (team, 2026-12-04, after the first build):** not one per artist. The user chose "one record, pulled out" over "this week plus past gems". The crate of sleeves (tabs, arrows, swipe) became a single stage: the week's sleeve is pulled up out of the crate as the section scrolls in (view timeline), with its details beside it. `songs` became `song`. Lowkey and Nikosan are out until they release with Forest.
 
+- **Every Friday (user, 2026-12-04):** the header stamps "Cada viernes, una joya nueva" with a countdown to the next Friday (live on Fridays), and weeks run Friday to Thursday. The team drops files in a new inbox, `joya-semana/` (README tracked, media ignored by git and Vercel).
+
 ## Docs read
 - `AGENTS.md`, `CLAUDE.md`, `DESIGN.md` (Sleeve Bands, Listen Button, Scroll Choreography), `data/topSongs.ts` (the `preview` field and its 15–30 s MP3 convention).
 - To check before coding: MDN `HTMLMediaElement` (`preload="none"`, `play()` promise), and Next.js `next/image` in `node_modules/next/dist/docs/`.

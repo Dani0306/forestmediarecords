@@ -536,7 +536,13 @@ const es = {
   joya: {
     title: "La joya oculta de esta semana",
     intro:
-      "Cada semana, una canción de nuestros artistas que quizá no conocías y merece tu tiempo. Escucha un fragmento aquí y la completa en Spotify.",
+      "Cada viernes destapamos una canción de nuestros artistas que quizá no conocías y merece tu tiempo. Escucha un fragmento aquí y la completa en Spotify.",
+    fridays: "Cada viernes, una joya nueva",
+    next: "Próxima joya",
+    friday: "viernes",
+    out: "Hoy sale la joya de la semana",
+    tomorrow: "mañana",
+    inDays: "en {n} días",
     of: "de",
     play: "Escuchar fragmento",
     pause: "Pausar",
@@ -1148,7 +1154,13 @@ const en: Dict = {
   joya: {
     title: "This week's hidden gem",
     intro:
-      "Every week, one song from our artists you may have missed, and it deserves your time. Hear a piece here and the whole song on Spotify.",
+      "Every Friday we uncover one song from our artists you may have missed, and it deserves your time. Hear a piece here and the whole song on Spotify.",
+    fridays: "A new gem every Friday",
+    next: "Next gem",
+    friday: "Friday",
+    out: "This week's gem is out today",
+    tomorrow: "tomorrow",
+    inDays: "in {n} days",
     of: "by",
     play: "Play preview",
     pause: "Pause",

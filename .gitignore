@@ -51,3 +51,7 @@ docs/.trash/
 
 # dev-only test tone for /preview/joya-oculta
 public/joya/_sample/
+
+# Joya de la semana inbox: media stays local, only the README is tracked
+joya-semana/*
+!joya-semana/README.md

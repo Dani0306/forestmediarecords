@@ -5,8 +5,11 @@
  * the record is pulled out of the crate, visitors hear ~30 s of it here, and Spotify and
  * YouTube have the whole song.
  *
- * Every week:
- * 1. Set `from` and `to` (YYYY-MM-DD, Medellín) to the week's first and last day.
+ * A new gem comes out every Friday: the section says so and counts down to the next one.
+ *
+ * Every week (drop the cover and the fragment in `joya-semana/` and ask Claude to process
+ * them, or by hand):
+ * 1. Set `from` to the Friday it comes out and `to` to the Thursday after (YYYY-MM-DD).
  * 2. Replace `song`:
  *    - `artist`: the slug in `data/artists.ts` ("lentino", "renzo" or "leykan").
  *    - `title`: as Spotify lists it.
@@ -65,4 +68,22 @@ export function weekLabel(week: JoyaWeek, lang: "es" | "en") {
   return same
     ? `Week of ${day(week.from)}–${day(week.to)} ${month(week.to)}`
     : `Week of ${day(week.from)} ${month(week.from)} – ${day(week.to)} ${month(week.to)}`;
+}
+
+/**
+ * The gem changes every Friday (Medellín time). Days until the next one (0 on a Friday:
+ * it's out today) and that Friday's date as "11 de diciembre" / "11 December".
+ */
+export function nextFriday(now: number, lang: "es" | "en") {
+  const tz = "America/Bogota";
+  const weekday = new Intl.DateTimeFormat("en-US", { timeZone: tz, weekday: "short" }).format(now);
+  const dow = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(weekday);
+  const days = (5 - dow + 7) % 7;
+  const at = now + days * 24 * 3600_000;
+  const date = new Intl.DateTimeFormat(lang === "es" ? "es-CO" : "en-GB", {
+    timeZone: tz,
+    day: "numeric",
+    month: "long",
+  }).format(at);
+  return { days, date };
 }

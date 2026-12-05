@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import { artists } from "@/data/artists";
-import { joyaOculta, weekLabel, type JoyaSong, type JoyaWeek } from "@/data/joyaOculta";
-import { useLang } from "@/lib/i18n";
+import type { Heat } from "@/data/events";
+import { joyaOculta, nextFriday, weekLabel, type JoyaSong, type JoyaWeek } from "@/data/joyaOculta";
+import { useLang, useNow } from "@/lib/i18n";
 import { usePreviewPlayer } from "@/lib/usePreviewPlayer";
 import { ArrowUpRight, Pause, Play, Spotify, YouTube } from "./icons";
 
@@ -31,7 +32,41 @@ function Record({ song }: { song: JoyaSong }) {
 }
 
 /**
- * "La joya oculta de esta semana": one lesser-known song a week. Its sleeve is pulled up
+ * "Cada viernes, una joya nueva": the release rhythm, stamped under the title, with the next
+ * Friday counting down. Its heat is the countdown's: live on the day, white hot from three
+ * days out, hot before that. A slow clock (it only changes once a day); before mount it uses
+ * the build time so server and client agree.
+ */
+function Fridays() {
+  const { t, lang } = useLang();
+  const now = useNow(60_000) ?? Number(process.env.BUILD_TIME);
+  const { days, date } = nextFriday(now, lang);
+  const heat: Heat = days === 0 ? "live" : days <= 3 ? "white" : "hot";
+  const when = days === 0 ? null : days === 1 ? t.joya.tomorrow : t.joya.inDays.replace("{n}", String(days));
+  return (
+    <div data-heat={heat} className="mt-6">
+      <p className="stencil text-[clamp(1.6rem,3vw,2.35rem)] leading-[0.95] text-iron [--wdth:80]">{t.joya.fridays}</p>
+      <p className="readout mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.7rem] text-iron/85">
+        <span aria-hidden="true" className={`heat-bar inline-block h-1.5 w-8 rounded-full ${days === 0 ? "joya-live" : ""}`} />
+        {days === 0 ? (
+          <span style={{ color: "var(--h)" }}>{t.joya.out}</span>
+        ) : (
+          <>
+            <span>
+              {t.joya.next} · {t.joya.friday} {date}
+            </span>
+            <span className="rounded-[2px] px-1.5 py-0.5 text-scale" style={{ background: "var(--h)" }}>
+              {when}
+            </span>
+          </>
+        )}
+      </p>
+    </div>
+  );
+}
+
+/**
+ * "La joya oculta de esta semana": one lesser-known song a week, a new one every Friday. Its sleeve is pulled up
  * out of a steel crate as the section scrolls in, the record rising out of the top; the
  * details sit beside it with a ~30 s preview (our own clip, one player for the whole page),
  * Spotify and YouTube. While it plays the record turns and the rail fills. Hidden while
@@ -70,6 +105,7 @@ export default function JoyaOculta({
                 {label}
               </p>
             )}
+            <Fridays />
           </div>
           <p className="max-w-[32rem] text-[1.0625rem] leading-relaxed text-iron/80 lg:col-span-5">{t.joya.intro}</p>
         </div>

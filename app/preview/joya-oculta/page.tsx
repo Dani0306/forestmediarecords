@@ -20,8 +20,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<Sea
   const forced = q.joya === "playing" || q.joya === "error" ? q.joya : undefined;
 
   const week: JoyaWeek = {
-    from: "2026-12-07",
-    to: "2026-12-13",
+    // a week runs Friday to Thursday
+    from: "2026-12-04",
+    to: "2026-12-10",
     song: {
       artist: "lentino",
       title: "Canción de ejemplo",

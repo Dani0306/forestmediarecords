@@ -882,6 +882,10 @@ a {
   .joya-stage[data-playing] .joya-spin {
     animation-play-state: running;
   }
+  /* Friday: the new gem is out, the heat bar flickers like a live event */
+  .joya-live {
+    animation: hw-flicker 2.4s steps(1) infinite;
+  }
   /* pulled out as the section scrolls in: the sleeve rises from inside the crate,
      then the record slides up out of it */
   @supports (animation-timeline: view()) {
