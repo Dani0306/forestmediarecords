@@ -6,8 +6,10 @@
  *
  * Every week:
  * 1. Set `from` and `to` (YYYY-MM-DD, Medellín) to the week's first and last day.
- * 2. Replace `songs`: one entry per artist, in the order they should stand in the crate.
- *    - `artist`: the slug in `data/artists.ts` ("lentino", "renzo", "leykan", "lowkey", "nikosan").
+ * 2. Replace `songs`: one entry per artist who has songs with the label, in the order they
+ *    should stand in the crate. Today that is Lentino, RS el Italiano and Leykan; Lowkey and
+ *    Nikosan join once they release with Forest (from the team, 2026-12-04).
+ *    - `artist`: the slug in `data/artists.ts` ("lentino", "renzo", "leykan").
  *    - `title`: as Spotify lists it.
  *    - `cover`: square artwork in `public/joya/<from>/` (WebP, ~640 px). Without one, the
  *      sleeve is printed with the title.

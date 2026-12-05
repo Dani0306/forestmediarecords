@@ -33,29 +33,13 @@ const sample: JoyaWeek = {
     },
     {
       artist: "renzo",
-      title: "Otra de ejemplo",
+      title: "Sin fragmento aún",
       cover: { src: "/top/RS/nalguita.webp", width: 640, height: 640 },
-      clip: tone,
       spotify,
       year: "2025",
       sample: true,
     },
-    {
-      artist: "leykan",
-      title: "Ejemplo de Leykan",
-      cover: { src: "/artists/leykan/leykan-2.avif", width: 1400, height: 2100 },
-      clip: tone,
-      spotify,
-      sample: true,
-    },
-    { artist: "lowkey", title: "Sin portada aún", clip: tone, spotify, sample: true },
-    {
-      artist: "nikosan",
-      title: "Sin fragmento aún",
-      cover: { src: "/artists/nikosan/nikosan-1.avif", width: 3024, height: 4032 },
-      spotify,
-      sample: true,
-    },
+    { artist: "leykan", title: "Sin portada aún", clip: tone, spotify, sample: true },
   ],
 };
 
