@@ -16,6 +16,8 @@ A weekly section, second on the page (right after the hero), that puts one lesse
 - No mouse drag: the crate fits on desktop; arrows and keys cover more than five songs.
 - The crate's front wall is stamped "Forest Media Récords".
 
+- **One song a week (team, 2026-12-04, after the first build):** not one per artist. The user chose "one record, pulled out" over "this week plus past gems". The crate of sleeves (tabs, arrows, swipe) became a single stage: the week's sleeve is pulled up out of the crate as the section scrolls in (view timeline), with its details beside it. `songs` became `song`. Lowkey and Nikosan are out until they release with Forest.
+
 ## Docs read
 - `AGENTS.md`, `CLAUDE.md`, `DESIGN.md` (Sleeve Bands, Listen Button, Scroll Choreography), `data/topSongs.ts` (the `preview` field and its 15–30 s MP3 convention).
 - To check before coding: MDN `HTMLMediaElement` (`preload="none"`, `play()` promise), and Next.js `next/image` in `node_modules/next/dist/docs/`.

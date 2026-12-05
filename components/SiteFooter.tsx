@@ -14,7 +14,7 @@ export default function SiteFooter() {
   const { t } = useLang();
   const c = site.credits;
   const links = [
-    ...(joyaOculta.songs.length > 0 ? [{ href: "/#joya", label: t.nav.joya }] : []),
+    ...(joyaOculta.song ? [{ href: "/#joya", label: t.nav.joya }] : []),
     ...(releases.length > 0 ? [{ href: "/#lanzamientos", label: t.nav.releases }] : []),
     { href: "/#agenda", label: t.nav.agenda },
     { href: "/#tendencia", label: t.nav.trending },

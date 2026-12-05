@@ -200,14 +200,12 @@ function streamersInfo() {
 
 function joyaInfo() {
   const w = joyaOculta;
-  if (w.songs.length === 0) return "";
-  const name = (slug: string) => artists.find((a) => a.slug === slug)?.name ?? slug;
+  const s = w.song;
+  if (!s) return "";
+  const name = artists.find((a) => a.slug === s.artist)?.name ?? s.artist;
   return section(`La joya oculta de esta semana (${weekLabel(w, "es")})`, [
-    "- Una canción poco conocida de cada artista, elegida por el equipo. En la segunda sección del sitio (#joya) se escucha un fragmento y la completa en Spotify.",
-    ...w.songs.map(
-      (s) =>
-        `- ${name(s.artist)}: «${s.title}»${s.year ? ` (${s.year})` : ""}.${s.spotify ? ` Spotify: ${s.spotify}` : ""}${s.note ? ` Por qué: ${s.note.es}` : ""}`,
-    ),
+    "- Una sola canción poco conocida por semana, elegida por el equipo entre Lentino, RS el Italiano y Leykan. En la segunda sección del sitio (#joya) se escucha un fragmento y la completa en Spotify.",
+    `- Esta semana: ${name}, «${s.title}»${s.year ? ` (${s.year})` : ""}.${s.spotify ? ` Spotify: ${s.spotify}` : ""}${s.youtube ? ` YouTube: ${s.youtube}` : ""}${s.note ? ` Por qué: ${s.note.es}` : ""}`,
   ]);
 }
 

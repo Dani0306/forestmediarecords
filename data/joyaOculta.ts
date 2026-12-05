@@ -1,27 +1,26 @@
 /**
- * "La joya oculta de esta semana": one lesser-known song per artist, picked by
- * the team every week. It is the second section of the page, right after the hero.
- * Visitors flip through the crate, pull a record out and hear ~30 s of it here;
- * Spotify and YouTube have the whole song.
+ * "La joya oculta de esta semana": ONE lesser-known song a week, picked by the team from
+ * Lentino, RS el Italiano or Leykan (Lowkey and Nikosan join once they release with Forest;
+ * from the team, 2026-12-04). It is the second section of the page, right after the hero:
+ * the record is pulled out of the crate, visitors hear ~30 s of it here, and Spotify and
+ * YouTube have the whole song.
  *
  * Every week:
  * 1. Set `from` and `to` (YYYY-MM-DD, Medellín) to the week's first and last day.
- * 2. Replace `songs`: one entry per artist who has songs with the label, in the order they
- *    should stand in the crate. Today that is Lentino, RS el Italiano and Leykan; Lowkey and
- *    Nikosan join once they release with Forest (from the team, 2026-12-04).
- *    - `artist`: the slug in `data/artists.ts` ("lentino", "renzo", "leykan").
+ * 2. Replace `song`:
+ *    - `artist`: the slug in `data/artists.ts` ("lentino", "renzo" or "leykan").
  *    - `title`: as Spotify lists it.
- *    - `cover`: square artwork in `public/joya/<from>/` (WebP, ~640 px). Without one, the
- *      sleeve is printed with the title.
- *    - `clip`: the ~30 s MP3 in `public/joya/<from>/` (1 s fade in, 2 s fade out, 128 kbps).
+ *    - `cover`: square artwork in a folder named after `from` inside `public/joya/` (WebP,
+ *      ~640 px). Without one, the sleeve is printed with the title.
+ *    - `clip`: the ~30 s MP3 in the same folder (1 s fade in, 2 s fade out, 128 kbps).
  *      Without one, the song shows only its links.
  *    - `spotify`, `youtube`: links to the whole song.
  *    - `note`: optional, the team's own line on why it's the gem (ES and EN). Never write one
  *      for them.
  * 3. Delete last week's folder in `public/joya/`.
  *
- * With no songs the section is hidden. Never put placeholder songs here: the design
- * can be reviewed with sample data at /preview/joya-oculta (`npm run dev`).
+ * With `song: null` the section is hidden. Never put a placeholder song here: the design
+ * can be reviewed with a sample song at /preview/joya-oculta (`npm run dev`).
  */
 export type JoyaSong = {
   artist: string;
@@ -40,13 +39,13 @@ export type JoyaSong = {
 export type JoyaWeek = {
   from: string;
   to: string;
-  songs: JoyaSong[];
+  song: JoyaSong | null;
 };
 
 export const joyaOculta: JoyaWeek = {
   from: "",
   to: "",
-  songs: [],
+  song: null,
 };
 
 /** "Semana del 1 al 7 de diciembre" / "Week of 1–7 December" (months only when they differ). */
