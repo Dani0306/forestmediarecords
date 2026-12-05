@@ -48,3 +48,6 @@ docs/.trash/
 
 # ad videos (large; kept locally, not part of the site)
 /marketing/
+
+# dev-only test tone for /preview/joya-oculta
+public/joya/_sample/

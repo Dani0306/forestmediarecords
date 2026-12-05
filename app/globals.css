@@ -816,6 +816,141 @@ a {
   box-shadow: 0 6px 18px -8px rgb(255 90 17 / 0.7);
 }
 
+/* ── La joya oculta: the record crate ──────────────────────────────────
+   Sleeves stand in a steel crate, leaning back. The chosen one stands up and is
+   pulled out (the lift), its record rises out of the top and turns while its clip
+   plays. The crate's front wall (the lip) hides the lower part of every sleeve. */
+.joya-crate {
+  --sleeve: min(62vw, 17rem);
+  position: relative;
+}
+@media (min-width: 640px) {
+  .joya-crate {
+    --sleeve: 15rem;
+  }
+}
+.joya-strip {
+  /* room above the sleeves for the dividers, the lift and the rising record */
+  padding-top: calc(var(--sleeve) * 0.3 + 3.5rem);
+  /* phones: the first and last records can reach the middle (the strip spans the
+     viewport here; a % would resolve against the narrower parent) */
+  padding-inline: calc(50vw - var(--sleeve) / 2);
+}
+@media (min-width: 640px) {
+  .joya-strip {
+    padding-inline: 0.5rem;
+  }
+  /* centred while it fits, still scrollable from the start when it doesn't */
+  .joya-strip > :first-child {
+    margin-left: auto;
+  }
+  .joya-strip > :last-child {
+    margin-right: auto;
+  }
+}
+.joya-sleeve {
+  flex: none;
+  width: var(--sleeve);
+  perspective: 900px;
+  scroll-snap-align: center;
+}
+.joya-lift {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  transform-origin: 50% 100%;
+  transform: rotateX(16deg);
+  filter: brightness(0.5) saturate(0.85);
+}
+.joya-sleeve[aria-selected="true"] .joya-lift {
+  transform: translateY(-1.5rem);
+  filter: none;
+}
+.joya-cover {
+  box-shadow:
+    0 0 0 1px rgb(236 230 218 / 0.1),
+    0 26px 50px -24px rgb(0 0 0 / 0.95);
+}
+/* only the record that's playing glows */
+.joya-sleeve[data-playing] .joya-cover {
+  box-shadow:
+    0 0 0 1px rgb(255 90 17 / 0.35),
+    0 26px 50px -20px rgb(255 90 17 / 0.6);
+}
+.joya-record {
+  translate: 0 0;
+}
+.joya-sleeve[aria-selected="true"] .joya-record {
+  translate: 0 -30%;
+}
+.joya-tab {
+  border-color: var(--color-anvil);
+  background: var(--color-forge-3);
+  color: var(--color-steel);
+}
+.joya-sleeve[aria-selected="true"] .joya-tab {
+  border-color: var(--color-ember);
+  color: var(--color-glow);
+}
+/* the crate's front wall: a steel plate over the foot of every sleeve */
+.joya-lip {
+  position: absolute;
+  inset-inline: -1rem;
+  bottom: 0;
+  z-index: 2;
+  height: calc(var(--sleeve) * 0.3);
+  border-top: 1px solid var(--color-anvil);
+  border-radius: 3px 3px 0 0;
+  box-shadow:
+    inset 0 1px 0 rgb(236 230 218 / 0.08),
+    0 -18px 30px -18px rgb(0 0 0 / 0.9);
+  pointer-events: none;
+}
+@media (min-width: 640px) {
+  .joya-lip {
+    inset-inline: 0;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .joya-sleeve[aria-selected="false"]:hover .joya-lift {
+    transform: rotateX(7deg) translateY(-0.4rem);
+    filter: brightness(0.8);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .joya-lift {
+    transition:
+      transform 0.55s var(--ease-hammer),
+      filter 0.4s var(--ease-hammer);
+  }
+  .joya-cover {
+    transition: box-shadow 0.4s var(--ease-hammer);
+  }
+  .joya-record {
+    transition: translate 0.6s var(--ease-hammer) 0.08s;
+  }
+  .joya-spin {
+    animation: spin 1.8s linear infinite paused;
+  }
+  .joya-sleeve[data-playing] .joya-spin {
+    animation-play-state: running;
+  }
+  /* a newly chosen record's details wipe in from the top */
+  .joya-swap > * {
+    animation: team-wipe 0.5s var(--ease-hammer) both;
+  }
+  .joya-swap > :nth-child(2) {
+    animation-delay: 60ms;
+  }
+}
+/* reduced motion: the sleeves stand straight; the chosen one is lit and its record shows */
+@media (prefers-reduced-motion: reduce) {
+  .joya-lift,
+  .joya-sleeve[aria-selected="true"] .joya-lift {
+    transform: none;
+  }
+}
+
 /* ── Team ("Nuestro equipo"): touchmarks, the tab rail and the plate ──
    A touchmark is the smith's mark: initials in a square die with an inner
    bevel, cold at rest. It heats (ember edge, glow letters, a low ember glow)

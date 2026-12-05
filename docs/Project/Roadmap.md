@@ -42,6 +42,8 @@ tags:
 
 - [ ] Leo's corrected bio, if it differs from the current one
 - [x] **Team section** "Nuestro equipo" at the end of the page (2026-11-29, [[Team]])
+- [x] **Joya oculta** weekly section, built and hidden until the first week (2026-12-04, [[Joya oculta]])
+- [ ] Joya oculta: the first week's songs and clips from the team ([[Joya oculta]])
 - [ ] Team: the rest of the staff ([[Team]]); Daniel Colorado's bio done 2026-11-29
 
 ## Next features (ideas, not committed)

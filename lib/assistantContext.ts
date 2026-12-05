@@ -8,6 +8,7 @@ import { streamers } from "@/data/streamers";
 import { cantina, cantinaStart } from "@/data/cantina";
 import { formatCOP, services, slots, slotsSample } from "@/data/studio";
 import { hasBreb, hasPaypal, hasSupport, support } from "@/data/support";
+import { joyaOculta, weekLabel } from "@/data/joyaOculta";
 import { teamMembers } from "@/data/team";
 import { tiraderas as T } from "@/data/tiraderas";
 import { dictionaries } from "@/lib/dictionary";
@@ -195,6 +196,19 @@ function streamersInfo() {
         .join("\n"),
     ),
   );
+}
+
+function joyaInfo() {
+  const w = joyaOculta;
+  if (w.songs.length === 0) return "";
+  const name = (slug: string) => artists.find((a) => a.slug === slug)?.name ?? slug;
+  return section(`La joya oculta de esta semana (${weekLabel(w, "es")})`, [
+    "- Una canción poco conocida de cada artista, elegida por el equipo. En la segunda sección del sitio (#joya) se escucha un fragmento y la completa en Spotify.",
+    ...w.songs.map(
+      (s) =>
+        `- ${name(s.artist)}: «${s.title}»${s.year ? ` (${s.year})` : ""}.${s.spotify ? ` Spotify: ${s.spotify}` : ""}${s.note ? ` Por qué: ${s.note.es}` : ""}`,
+    ),
+  ]);
 }
 
 function teamInfo() {
@@ -403,6 +417,7 @@ export function buildAssistantContext(now: Date = new Date()) {
     studio(),
     supportInfo(),
     demos(),
+    joyaInfo(),
     teamInfo(),
     developer(),
     contact(),

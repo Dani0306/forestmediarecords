@@ -5,6 +5,7 @@ import Image from "next/image";
 import { site } from "@/data/site";
 import { releases } from "@/data/releases";
 import { hasSupport } from "@/data/support";
+import { joyaOculta } from "@/data/joyaOculta";
 import { useLang } from "@/lib/i18n";
 import { OPEN_COOKIES } from "./CookieBanner";
 import { ArrowUpRight, Globe, Instagram, LinkedIn, Mail } from "./icons";
@@ -13,6 +14,7 @@ export default function SiteFooter() {
   const { t } = useLang();
   const c = site.credits;
   const links = [
+    ...(joyaOculta.songs.length > 0 ? [{ href: "/#joya", label: t.nav.joya }] : []),
     ...(releases.length > 0 ? [{ href: "/#lanzamientos", label: t.nav.releases }] : []),
     { href: "/#agenda", label: t.nav.agenda },
     { href: "/#tendencia", label: t.nav.trending },
