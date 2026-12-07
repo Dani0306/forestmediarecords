@@ -531,6 +531,13 @@ const es = {
       why: "Tu voto nos ayuda a elegir y mejorar.",
       bands: { low: "No me llega", mid: "Buena", high: "Palo" },
       average: "promedio",
+      // the leading band as one line; {band} is drawn in its heat colour
+      verdict: {
+        high: "El {pct}% de quienes votaron dice que es {band}",
+        mid: "El {pct}% de quienes votaron dice que está {band}",
+        low: "Al {pct}% de quienes votaron {band}",
+      },
+      verdictBand: { low: "no le llega", mid: "buena", high: "palo" },
       votes: "{n} votos",
       yours: "Tu voto",
       thanks: "Gracias por votar.",
@@ -1159,6 +1166,12 @@ const en: Dict = {
       why: "Your vote helps us pick and improve.",
       bands: { low: "Not feeling it", mid: "Good", high: "Banger" },
       average: "average",
+      verdict: {
+        high: "{pct}% of voters say it's a {band}",
+        mid: "{pct}% of voters say it's {band}",
+        low: "{pct}% of voters {band}",
+      },
+      verdictBand: { low: "aren't feeling it", mid: "good", high: "banger" },
       votes: "{n} votes",
       yours: "Your vote",
       thanks: "Thanks for voting.",

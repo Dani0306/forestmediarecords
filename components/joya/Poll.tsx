@@ -105,6 +105,20 @@ export default function Poll({ week, title, forced }: { week: string; title: str
             </span>
             <span className="readout text-[0.7rem] text-steel">/ 10 · {p.average}</span>
           </p>
+          {/* the verdict: the band most voters chose (a tie goes to the higher band) */}
+          {(() => {
+            const lead = [...BANDS].reverse().reduce((best, b) =>
+              bandCount(b.from, b.to) > bandCount(best.from, best.to) ? b : best,
+            );
+            const [before, after] = p.verdict[lead.id].replace("{pct}", String(pct(bandCount(lead.from, lead.to)))).split("{band}");
+            return (
+              <p data-heat={HEAT[lead.id]} className="stencil mt-3 text-balance text-[clamp(1.35rem,2.4vw,1.75rem)] leading-[0.95] text-iron [--wdth:78]">
+                {before}
+                <span style={{ color: "var(--h)" }}>{p.verdictBand[lead.id]}</span>
+                {after}
+              </p>
+            );
+          })()}
           <ul className="mt-4">
             {[...BANDS].reverse().map((b) => {
               const n = bandCount(b.from, b.to);
