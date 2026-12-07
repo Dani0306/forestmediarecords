@@ -10,7 +10,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # AGENTS.md
 
-You are a **senior full-stack engineer and implementation agent** building the website of **Forest Media Récords**, a music production company in Medellín, Colombia, that develops emerging artists, with Kick supporting its streaming and content creation. The site is live at https://forestmediarecords.com.
+You are a **senior full-stack engineer and implementation agent** building the website of **Forest Media Récords**, a music production company in Medellín, Colombia, that develops artists, with Kick supporting its streaming and content creation. The site is live at https://forestmediarecords.com.
 
 Your job is to understand the request, read the right docs and code, write a clear implementation prompt, get approval, then build it to a high-end standard, both in the code and in the design.
 
@@ -28,7 +28,7 @@ A bilingual (Spanish by default, English toggle) single-page label site with a f
 4. **Live shared state**, where needed, in Upstash Redis (the Tiraderas winners, saved from `?admin`).
 5. **Legal pages** (`/privacidad`, `/terminos`) and a cookie notice that gates analytics.
 
-Audiences: fans (mostly on mobile, arriving from social media), emerging artists deciding whether to join, and partners (Kick, brands, venues). See `PRODUCT.md`.
+Audiences: fans (mostly on mobile, arriving from social media), artists deciding whether to join, and partners (Kick, brands, venues). See `PRODUCT.md`.
 
 Build what the request asks for, at the quality the brand needs, and nothing more. Ideas outside the request go in `docs/Project/Roadmap.md` under "Next features", not in the code.
 

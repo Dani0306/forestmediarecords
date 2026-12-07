@@ -8,7 +8,7 @@ tags:
 
 # Forest Media Récords
 
-Working vault for the **Forest Media Récords** website: a bilingual (ES/EN) label site for a Medellín music company that develops emerging artists, supported by Kick for streaming and content.
+Working vault for the **Forest Media Récords** website: a bilingual (ES/EN) label site for a Medellín music company that develops artists, supported by Kick for streaming and content.
 
 > [!tip] Start here
 > New session? Read [[Overview]], then [[Roadmap]] for what's next and [[Open questions]] for what's blocked.

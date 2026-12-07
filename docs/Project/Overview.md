@@ -10,12 +10,12 @@ related:
 
 # Overview
 
-**Forest Media Récords** is a music production company in **Medellín, Colombia**, focused on **developing emerging artists**. **Kick** supports it for streaming and content creation. This repo is its public website: a landing page (`app/page.tsx`) plus two legal pages (`/privacidad`, `/terminos`).
+**Forest Media Récords** is a music production company in **Medellín, Colombia**, focused on **developing artists**. **Kick** supports it for streaming and content creation. This repo is its public website: a landing page (`app/page.tsx`) plus two legal pages (`/privacidad`, `/terminos`).
 
 ## Who it serves
 A label hub for three audiences at once (from `PRODUCT.md`):
 - **Fans** in Medellín and LATAM: follow the roster, watch Kick streams, attend shows.
-- **Emerging artists**: decide whether to develop with Forest, then send a demo.
+- **Artists**: decide whether to develop with Forest, then send a demo.
 - **Partners** (Kick, brands, venues, promoters): judge the label as a collaborator.
 
 ## What the page must do
@@ -27,7 +27,7 @@ A label hub for three audiences at once (from `PRODUCT.md`):
 - Make the **Kick** partnership visible, led by the Futuras Promesas showcase ([[Kick section]]).
 - Explain how a music career is built with Forest ([[La forja]]).
 - Show **studio prices** and take **booking requests** ([[Studio]]).
-- Collect **demos** from emerging artists ([[Demo form]]).
+- Collect **demos** from artists ([[Demo form]]).
 
 ## Status
 - All sections, legal pages, cookie notice, bilingual copy and scroll animations: **built** (see [[2026-10-05]], [[2026-10-06]]).

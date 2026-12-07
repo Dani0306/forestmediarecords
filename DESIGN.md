@@ -1,6 +1,6 @@
 ---
 name: Forest Media Récords
-description: A forge floor for emerging artists in Medellín; every artist a workpiece, every event a heat.
+description: A forge floor for artists in Medellín; every artist a workpiece, every event a heat.
 colors:
   forge: "#0b0b0d"
   forge-2: "#131316"
