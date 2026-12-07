@@ -24,14 +24,14 @@ export default function Home() {
         <JoyaOculta />
         <Tiraderas />
         <Agenda />
-        <Trending />
         <Roster />
+        <Trending />
         <TopSongs />
-        <Streamers />
-        <KickSection />
-        <Support />
         <Studio />
+        <KickSection />
+        <Streamers />
         <DemoForm />
+        <Support />
         <FollowUs />
         <Team />
       </main>

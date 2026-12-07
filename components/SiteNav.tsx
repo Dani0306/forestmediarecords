@@ -39,11 +39,11 @@ export default function SiteNav() {
     // the tournament's grand final is the second-biggest thing on: it sits right after the song
     { href: "/#tiraderas", label: t.nav.tiraderas },
     { href: "/#agenda", label: t.nav.agenda },
-    { href: "/#tendencia", label: t.nav.trending },
     { href: "/#artistas", label: t.nav.artists },
-    { href: "/#streamers", label: t.nav.streamers },
+    { href: "/#tendencia", label: t.nav.trending },
     { href: "/#estudio", label: t.nav.studio },
     { href: "/#kick", label: t.nav.kick },
+    { href: "/#streamers", label: t.nav.streamers },
     { href: "/#demos", label: t.nav.demos },
     ...(hasSupport ? [{ href: "/#apoyar", label: t.nav.support }] : []),
   ];

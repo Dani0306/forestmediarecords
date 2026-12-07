@@ -43,10 +43,10 @@
  *
  * `showBoard`: false hides the board (the rest of the section stays).
  *
- * `photos.side`: the studio picture beside the board. Only real Forest
- * photos in `public/`. An empty `src` removes it. `focus` is the
- * object-position that keeps the subject in frame; `lift` brightens a dark
- * shot (0.9 is normal). The title carries the label's logo, not a photo.
+ * `scene`: the loop behind the section's top (since 2026-12-06, at the team's request for "one of
+ * our artists singing"): RS el Italiano recording in the studio, graded into the forge. Only our
+ * own clips: an H.264 MP4 first (iPhones) and the WebM, plus a poster frame. Remove it (null)
+ * and the section sits on plain forge black.
  */
 export type SupportUse = {
   id: string;
@@ -67,13 +67,14 @@ export type Supporter = {
   since?: string;
 };
 
-export type SupportPhoto = {
-  src: string;
-  alt: { es: string; en: string };
-  /** A short mono line under the picture. */
-  caption?: { es: string; en: string };
+export type SupportScene = {
+  mp4: string;
+  webm: string;
+  poster: string;
+  /** Who and where, as a short mono line over the scene. */
+  caption: { es: string; en: string };
+  /** CSS object-position that keeps the artist in frame. */
   focus?: string;
-  lift?: number;
 };
 
 export type Support = {
@@ -88,7 +89,7 @@ export type Support = {
   uses: SupportUse[];
   supporters: Supporter[];
   showBoard: boolean;
-  photos: { side: SupportPhoto };
+  scene: SupportScene | null;
 };
 
 export const support: Support = {
@@ -104,17 +105,14 @@ export const support: Support = {
   uses: [],
   supporters: [],
   showBoard: true,
-  photos: {
-    side: {
-      src: "/artists/lowkey/lowkey4.webp",
-      alt: {
-        es: "Lowkey trabajando en el portátil en la cabina del estudio, junto al micrófono y la consola",
-        en: "Lowkey working on the laptop in the studio booth, next to the microphone and the console",
-      },
-      caption: { es: "Lowkey en el estudio", en: "Lowkey in the studio" },
-      focus: "50% 55%",
-      lift: 1.05,
-    },
+  // RS el Italiano singing at the mic, Medellín at night through the window (the team's clip;
+  // until 2026-12-06 a trending card, public/trending/renzo-estudio-01)
+  scene: {
+    mp4: "/support/rs-estudio-loop.mp4",
+    webm: "/support/rs-estudio-loop.webm",
+    poster: "/support/rs-estudio-loop.webp",
+    caption: { es: "RS el Italiano en el estudio", en: "RS el Italiano in the studio" },
+    focus: "50% 30%",
   },
 };
 

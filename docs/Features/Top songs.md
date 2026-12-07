@@ -37,3 +37,4 @@ Rank is the order the team sent the links in.
 - [ ] Spotify links for Dragón and Stripper, if they're on Spotify
 - [ ] Larger originals of Dragón and Stripper (the ones sent are ~700 px screenshots, not quite square)
 - [ ] Optional 15–30 s MP3 previews in the same folder for the play buttons
+- 2026-12-06: compacted at the team's request (2,553 → 871 px desktop, 2,675 → 1,671 px phone): two charts side by side, number one as a sleeve with its record, two and three as rows; the name ticker and giant numerals removed. Prompt 010.

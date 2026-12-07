@@ -33,6 +33,35 @@ export default function Supporters({
   const spots = Array.from({ length: BOARD_TOP }, (_, i) => top[i] ?? null);
   const empty = top.length === 0;
 
+  // nobody listed yet: one line with the invitation instead of five empty spots (2026-12-06)
+  if (empty) {
+    return (
+      <div className="forge-in flex flex-col gap-4 rounded-[3px] border border-anvil bg-forge/85 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:px-8">
+        <div className="min-w-0">
+          <p className="stamp">
+            {b.title}
+            {sample && (
+              <span className="readout ml-3 inline-block rounded-[2px] border border-anvil px-1.5 py-0.5 align-middle text-[0.58rem] leading-none text-steel">
+                {s.sample}
+              </span>
+            )}
+          </p>
+          <p className="stencil mt-2 text-[clamp(1.5rem,2.8vw,2.25rem)] leading-[0.95] text-iron [--wdth:76]">{b.first}</p>
+        </div>
+        <a
+          href={whatsapp}
+          target="_blank"
+          rel="noreferrer"
+          className="readout inline-flex min-h-11 shrink-0 items-center gap-2 text-[0.7rem] text-iron underline decoration-iron/30 underline-offset-4 hover:text-white-heat hover:decoration-ember"
+        >
+          {b.how}
+          <ArrowUpRight aria-hidden="true" className="size-3.5 text-ember" />
+          <span className="sr-only">({s.newTab})</span>
+        </a>
+      </div>
+    );
+  }
+
   return (
     <div className="forge-in plate relative flex h-full flex-col overflow-hidden rounded-[3px] border border-anvil">
       <div className="flex flex-1 flex-col p-5 sm:p-8">

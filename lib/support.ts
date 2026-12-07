@@ -50,7 +50,7 @@ const demo: Support = {
     { id: "demo-g", name: "Ejemplo siete", total: 10_000, showAmount: true, since: "2026-04" },
   ],
   showBoard: true,
-  photos: support.photos,
+  scene: support.scene,
 };
 
 const demoLong: Support = {
@@ -65,7 +65,7 @@ const demoKeyOnly: Support = {
   uses: [],
   supporters: [],
   showBoard: true,
-  photos: support.photos,
+  scene: support.scene,
 };
 
 export type SupportView = {
