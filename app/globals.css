@@ -882,6 +882,10 @@ a {
   .joya-stage[data-playing] .joya-spin {
     animation-play-state: running;
   }
+  /* the Instagram share panel drops open like the rest of the section's details */
+  .joya-share {
+    animation: team-wipe 0.45s var(--ease-hammer) both;
+  }
   /* release day (Thursday): the new gem is out, the heat bar flickers like a live event */
   .joya-live {
     animation: hw-flicker 2.4s steps(1) infinite;

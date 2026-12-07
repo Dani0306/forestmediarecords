@@ -47,7 +47,7 @@ tags:
 - [ ] Team: the rest of the staff ([[Team]]); Daniel Colorado's bio done 2026-11-29
 
 ## Next features (ideas, not committed)
-- [ ] **Share the song of the week to Instagram stories** (planned by the team, 2026-12-06; [[Joya oculta]]): a "Compartir en Instagram" button that makes a 1080×1920 story image ("La joya de la semana en FMR", cover, title, artist) and opens the phone's share sheet. Check before building: from a website, the share sheet can pass the image to Instagram, but the Spotify link probably has to be added by the visitor as a link sticker (we can copy it for them first); confirm against Instagram's current docs. Desktop fallback: download the image.
+- [x] **Share the song of the week to Instagram stories** (built 2026-12-06 on `feat/joya-story`, [[Joya oculta]]); left: a real-phone test
 - [ ] [[Support]] goes live: Bre-B key, holder and QR are in `data/support.ts` (2026-11-26, branch `feat/donation-system`); left: a test transfer, the refund wording, the merge, and later the PayPal button and the spending list
 - [ ] Support: `?admin` form to update the supporters board without a deploy, if updates become frequent ([[Top supporters are listed by consent and edited by hand]])
 - [ ] Support payment gateway (PayPal Checkout + Wompi) once contributions justify the fees: `prompts/002-support-gateway-paypal-wompi.md` ([[Support starts with Bre-B and PayPal, gateway later]])
