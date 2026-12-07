@@ -254,8 +254,8 @@ const es = {
     highlight: "En su canal",
   },
   kick: {
-    title: "En vivo en Kick",
-    body: "Kick apoya a Forest Media Récords en streaming y creación de contenido. Las sesiones, el proceso y los estrenos de nuestros artistas salen en directo.",
+    title: "Lo más reciente en Kick",
+    body: "Kick apoya a Forest Media Récords en streaming y creación de contenido. Esto es lo último que pasó en nuestros canales.",
     channels: "Canales",
     upcoming: "Próximos streams",
     none: "No hay streams programados todavía.",
@@ -321,6 +321,7 @@ const es = {
     soonName: "Por revelar",
     soonNote: "Lo anunciamos en los próximos días.",
     soonStamp: "Muy pronto",
+    replay: "Ver la sesión completa",
   },
   halloween: { greeting: "Feliz Halloween" },
   top: {
@@ -878,8 +879,8 @@ const en: Dict = {
     highlight: "On his channel",
   },
   kick: {
-    title: "Live on Kick",
-    body: "Kick supports Forest Media Récords in streaming and content creation. Our artists' sessions, process and premieres go out live.",
+    title: "Latest on Kick",
+    body: "Kick supports Forest Media Récords in streaming and content creation. This is the latest from our channels.",
     channels: "Channels",
     upcoming: "Upcoming streams",
     none: "No streams scheduled yet.",
@@ -945,6 +946,7 @@ const en: Dict = {
     soonName: "To be revealed",
     soonNote: "Announced in the coming days.",
     soonStamp: "Coming soon",
+    replay: "Watch the full session",
   },
   halloween: { greeting: "Happy Halloween" },
   top: {

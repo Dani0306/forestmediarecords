@@ -29,18 +29,17 @@ Working vault for the **Forest Media Récords** website: a bilingual (ES/EN) lab
 1. [[Hero]]
 2. [[Joya oculta]] ("La joya oculta de esta semana", shows when `data/joyaOculta.ts` holds the week's songs)
 3. [[Mundial de Tiraderas]]
-4. [[Futuras Promesas 4]]
-5. [[Agenda]]
-6. [[Trending]]
-7. [[Artists]]
-8. [[Top songs]]
-9. [[Streamers]]
-10. [[Kick section]]
-11. [[Support]] (shows when `data/support.ts` holds a way to give; the Bre-B details are filled since 2026-11-26)
-12. [[Studio]]
-13. [[Demo form]]
-14. [[Follow us]]
-15. [[Team]] ("Nuestro equipo": everyone at the label, name, position and bio)
+4. [[Agenda]]
+5. [[Trending]]
+6. [[Artists]]
+7. [[Top songs]]
+8. [[Streamers]]
+9. [[Kick section]] ("Lo más reciente en Kick": leads with [[Futuras Promesas 4]] and its case board)
+10. [[Support]] (shows when `data/support.ts` holds a way to give; the Bre-B details are filled since 2026-11-26)
+11. [[Studio]]
+12. [[Demo form]]
+13. [[Follow us]]
+14. [[Team]] ("Nuestro equipo": everyone at the label, name, position and bio)
 
 Past sections: [[Cantina de Trianiss]] (removed 2026-11-29, now a trending card), [[Releases]] and [[La forja]] (removed 2026-12-06, see [[Lo nuevo and La forja leave the page]]).
 
