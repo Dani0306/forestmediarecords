@@ -2,11 +2,11 @@
 
 # Forest Media Récords — website
 
-Marketing and information site for **Forest Media Récords**, a music production company based in **Medellín, Colombia**. Its main focus is **developing emerging artists**. The company is also **supported by Kick** (the streaming platform) for streaming and content creation.
+Marketing and information site for **Forest Media Récords**, a music production company based in **Medellín, Colombia**. Its main focus is **developing artists**. The company is also **supported by Kick** (the streaming platform) for streaming and content creation.
 
 ## What the site must do
 
-- Introduce the company and its mission of developing emerging artists.
+- Introduce the company and its mission of developing artists.
 - Show the artist roster.
 - Give detailed, up-to-date information about **upcoming events, concerts, streams** and other activity (releases, content drops, and so on).
 - Make the Kick partnership visible, along with the streaming and content-creation side of the company.

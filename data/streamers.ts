@@ -95,12 +95,12 @@ export const streamers: Streamer[] = [
       bio: {
         es: [
           "Leonardo Lugo Gómez nació en Villavicencio en 2004 y hace dos años vive en Medellín, desde donde construye su camino en el entretenimiento digital y el streaming. Se destaca por su presencia frente a la cámara y su conexión con la audiencia.",
-          "Hace parte de los proyectos de Forest Media Récords que unen el streaming con la música, abriendo espacio a artistas y creadores emergentes. En su canal salen sesiones como Futuras Promesas.",
+          "Hace parte de los proyectos de Forest Media Récords que unen el streaming con la música, abriendo espacio a artistas y creadores. En su canal salen sesiones como Futuras Promesas.",
           "Su meta es seguir creciendo en la industria digital, fortalecer su comunidad y crear nuevos proyectos que unan streaming, música y entretenimiento.",
         ],
         en: [
           "Leonardo Lugo Gómez was born in Villavicencio in 2004 and has lived in Medellín for two years, where he's building his path in digital entertainment and streaming. He stands out for his on-camera presence and his connection with his audience.",
-          "He's part of the Forest Media Récords projects that bring streaming and music together, opening space for emerging artists and creators. Sessions like Futuras Promesas go out on his channel.",
+          "He's part of the Forest Media Récords projects that bring streaming and music together, opening space for artists and creators. Sessions like Futuras Promesas go out on his channel.",
           "His goal is to keep growing in the digital industry, strengthen his community and build new projects that join streaming, music and entertainment.",
         ],
       },

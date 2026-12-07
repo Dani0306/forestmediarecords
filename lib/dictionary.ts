@@ -23,7 +23,7 @@ const es = {
   },
   hero: {
     lines: ["Forest", "Media", "Récords"],
-    lede: "Forest Media Récords es una compañía musical de Medellín dedicada a desarrollar artistas emergentes: producción, contenido, streams y shows en vivo, con el apoyo de Kick.",
+    lede: "Forest Media Récords es una compañía musical de Medellín dedicada a desarrollar artistas: producción, contenido, streams y shows en vivo, con el apoyo de Kick.",
     ctaJoin: "Forma parte de Forest Media Récords",
     ctaYouTube: "Ver en YouTube",
     ctaDemo: "Envía tu demo",
@@ -300,7 +300,7 @@ const es = {
     kinds: { single: "Sencillo" },
   },
   fp: {
-    lede: "La cuarta edición de Futuras Promesas, la sesión de Forest Media Récords en Kick donde compiten artistas emergentes. Esta vez, con un jurado invitado.",
+    lede: "La cuarta edición de Futuras Promesas, la sesión de Forest Media Récords en Kick donde compiten artistas. Esta vez, con un jurado invitado.",
     board: "Expediente FP4",
     competitor: "Participante",
     count: "participantes",
@@ -336,7 +336,7 @@ const es = {
   },
   demo: {
     title: "¿Tienes música?",
-    body: "Si eres artista emergente, mándanos tu demo. Escuchamos todo lo que llega y te respondemos si conectamos con tu música.",
+    body: "Si eres artista, mándanos tu demo. Escuchamos todo lo que llega y te respondemos si conectamos con tu música.",
     partners: "Marcas, venues y promotores: escríbannos a",
     fields: {
       name: "Nombre artístico",
@@ -430,7 +430,7 @@ const es = {
   support: {
     title: "Apoya a Forest",
     logoAlt: "Logo de Forest Media Récords: un disco de vinilo con el monograma FR, una cabeza de venado y raíces",
-    lede: "Forest Media Récords desarrolla artistas emergentes desde Medellín. Si crees en lo que hacemos, aquí nos ayudas a hacerlo mejor.",
+    lede: "Forest Media Récords desarrolla artistas desde Medellín. Si crees en lo que hacemos, aquí nos ayudas a hacerlo mejor.",
     messages: [
       { title: "No importa el monto", body: "Todo suma, y todo termina convertido en música." },
       { title: "Todo va a la producción", body: "Cada aporte se invierte en equipos y herramientas para grabar, producir y crear contenido." },
@@ -663,7 +663,7 @@ const en: Dict = {
   },
   hero: {
     lines: ["Forest", "Media", "Récords"],
-    lede: "Forest Media Récords is a music company from Medellín devoted to developing emerging artists: production, content, streams and live shows, supported by Kick.",
+    lede: "Forest Media Récords is a music company from Medellín devoted to developing artists: production, content, streams and live shows, supported by Kick.",
     ctaJoin: "Become part of Forest Media Récords",
     ctaYouTube: "Watch on YouTube",
     ctaDemo: "Send your demo",
@@ -939,7 +939,7 @@ const en: Dict = {
     kinds: { single: "Single" },
   },
   fp: {
-    lede: "The fourth edition of Futuras Promesas, Forest Media Récords' Kick session where emerging artists compete. This time, with a guest judge.",
+    lede: "The fourth edition of Futuras Promesas, Forest Media Récords' Kick session where artists compete. This time, with a guest judge.",
     board: "Case file FP4",
     competitor: "Competitor",
     count: "competitors",
@@ -975,7 +975,7 @@ const en: Dict = {
   },
   demo: {
     title: "Got music?",
-    body: "If you're an emerging artist, send us your demo. We listen to everything that comes in and reply when your music connects with us.",
+    body: "If you're an artist, send us your demo. We listen to everything that comes in and reply when your music connects with us.",
     partners: "Brands, venues and promoters: write to",
     fields: {
       name: "Artist name",
@@ -1064,7 +1064,7 @@ const en: Dict = {
   support: {
     title: "Support Forest",
     logoAlt: "Forest Media Récords logo: a vinyl record with the FR monogram, a stag head and roots",
-    lede: "Forest Media Récords develops emerging artists from Medellín. If you believe in what we do, this is where you help us do it better.",
+    lede: "Forest Media Récords develops artists from Medellín. If you believe in what we do, this is where you help us do it better.",
     messages: [
       { title: "The amount doesn't matter", body: "It all adds up, and it all ends up as music." },
       { title: "It all goes into production", body: "Every contribution is invested in gear and tools to record, produce and create content." },

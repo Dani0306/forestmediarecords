@@ -115,7 +115,7 @@ function rules() {
 
 function company() {
   return section("La compañía", [
-    `${site.name} es una compañía musical de ${site.city}, ${site.country}, dedicada a desarrollar artistas emergentes.`,
+    `${site.name} es una compañía musical de ${site.city}, ${site.country}, dedicada a desarrollar artistas.`,
     es.hero.lede,
     `Sitio web: ${SITE_URL}`,
     `Cuenta con el apoyo de Kick (plataforma de streaming). Su canal de Kick es ${site.kick.url} (${site.kick.handle}).`,
@@ -242,7 +242,7 @@ function kick() {
   return section(
     "Futuras Promesas (concurso de talento en Kick)",
     [
-      "Futuras Promesas es una sesión de streaming en Kick, presentada por Forest Media Récords, donde compiten artistas emergentes. En el sitio está en la sección \"Lo más reciente en Kick\" (#kick), con el tablero de la última edición y la sesión completa en YouTube. Las ediciones más recientes van primero:",
+      "Futuras Promesas es una sesión de streaming en Kick, presentada por Forest Media Récords, donde compiten artistas. En el sitio está en la sección \"Lo más reciente en Kick\" (#kick), con el tablero de la última edición y la sesión completa en YouTube. Las ediciones más recientes van primero:",
       ...editions.map((e) =>
         [
           `### ${e.name} ${e.edition}`,

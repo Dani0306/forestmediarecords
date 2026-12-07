@@ -31,12 +31,12 @@ const siteUrl = "https://forestmediarecords.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Forest Media Récords — Forjamos artistas emergentes en Medellín",
+  title: "Forest Media Récords — Forjamos artistas en Medellín",
   description:
-    "Forest Media Récords es una compañía musical de Medellín dedicada a desarrollar artistas emergentes. Agenda de conciertos, streams en Kick, showcases y lanzamientos.",
+    "Forest Media Récords es una compañía musical de Medellín dedicada a desarrollar artistas. Agenda de conciertos, streams en Kick, showcases y lanzamientos.",
   openGraph: {
     title: "Forest Media Récords",
-    description: "Forjamos artistas emergentes en Medellín. Con el apoyo de Kick.",
+    description: "Forjamos artistas en Medellín. Con el apoyo de Kick.",
     images: ["/brand/logo.png"],
     locale: "es_CO",
     type: "website",

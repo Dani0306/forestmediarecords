@@ -11,16 +11,16 @@ web
 A label hub that serves several audiences at once, routing each to the right place:
 
 - **Fans and audiences** in Medellín and LATAM who follow the roster, watch Kick streams and attend concerts and events.
-- **Emerging artists** deciding whether to develop their career with Forest Media Récords.
+- **Artists** deciding whether to develop their career with Forest Media Récords.
 - **Partners**: Kick, brands, venues and promoters judging the label as a collaborator.
 
 ## Product Purpose
 
-The official site of Forest Media Récords, a music production company based in Medellín, Colombia, focused on developing emerging artists. It introduces the company, presents the artist roster, and gives detailed, current information about upcoming events, concerts, streams and other activity. Success means a visitor quickly understands who Forest is, finds what is coming up next, and takes the action that fits them: watch, attend, follow, submit or contact.
+The official site of Forest Media Récords, a music production company based in Medellín, Colombia, focused on developing artists. It introduces the company, presents the artist roster, and gives detailed, current information about upcoming events, concerts, streams and other activity. Success means a visitor quickly understands who Forest is, finds what is coming up next, and takes the action that fits them: watch, attend, follow, submit or contact.
 
 ## Positioning
 
-A Medellín label whose purpose is developing emerging artists, with streaming and content creation built into the model through support from Kick. Streams and content are a core channel for these artists, not an afterthought to releases.
+A Medellín label whose purpose is developing artists, with streaming and content creation built into the model through support from Kick. Streams and content are a core channel for these artists, not an afterthought to releases.
 
 ## Operating Context
 
