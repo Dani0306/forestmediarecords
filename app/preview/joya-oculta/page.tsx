@@ -1,16 +1,16 @@
 import { notFound } from "next/navigation";
 import JoyaOculta from "@/components/JoyaOculta";
-import type { JoyaWeek } from "@/data/joyaOculta";
+import { joyaOculta, type JoyaWeek } from "@/data/joyaOculta";
 
 /**
- * Dev-only preview of "La joya oculta de esta semana" with a SAMPLE song (tagged
- * "Ejemplo"), so the design can be reviewed before the team's first pick arrives in
- * data/joyaOculta.ts. The title is invented, the cover is an existing song cover and
- * the clip is a test tone (public/joya/_sample/, not in git). Production returns 404.
+ * Dev-only preview of "La joya oculta de esta semana", shown whatever the date.
+ * - `?real=1`: the real week from data/joyaOculta.ts, to check it before its Thursday.
+ * - Otherwise a SAMPLE song (tagged "Ejemplo"): invented title, an existing song cover and
+ *   a test tone (public/joya/_sample/, not in git).
  * States: ?joya=playing (the record turns, rail at 42%), ?joya=error,
- * ?cover=none (the printed sleeve), ?clip=none (links only).
+ * ?cover=none (the printed sleeve), ?clip=none (links only). Production returns 404.
  */
-type Search = { joya?: string; cover?: string; clip?: string };
+type Search = { joya?: string; cover?: string; clip?: string; real?: string };
 
 export const metadata = { robots: { index: false } };
 
@@ -19,10 +19,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<Sea
   const q = await searchParams;
   const forced = q.joya === "playing" || q.joya === "error" ? q.joya : undefined;
 
-  const week: JoyaWeek = {
-    // a week runs Friday to Thursday
-    from: "2026-12-04",
-    to: "2026-12-10",
+  const sample: JoyaWeek = {
+    // a week runs Thursday to Wednesday
+    from: "2026-12-10",
+    to: "2026-12-16",
     song: {
       artist: "lentino",
       title: "Canción de ejemplo",
@@ -33,8 +33,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<Sea
       year: "2024",
       explicit: true,
       note: {
-        es: "Aquí va la línea del equipo sobre por qué es la joya de la semana.",
-        en: "The team's line on why it's this week's gem goes here.",
+        es: "Aquí va la historia de la canción.",
+        en: "The song's story goes here.",
       },
       sample: true,
     },
@@ -42,7 +42,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Sea
 
   return (
     <main className="pt-16">
-      <JoyaOculta week={week} forced={forced} />
+      <JoyaOculta week={q.real ? joyaOculta : sample} forced={forced} preview />
     </main>
   );
 }

@@ -35,7 +35,7 @@ Things the code can't answer. Move answers into the relevant note, then tick the
 - [ ] Support: Vercel plan before taking money (Hobby is personal or non-commercial use only) ([[Support]])
 - [ ] Team: the rest of the staff (name, position, bio) ([[Team]])
 - [ ] Team: who else co-founded Forest besides Leonardo Lugo, if anyone? ([[Team]])
-- [ ] Joya oculta: the first week's song (artist, title, audio, where the 30 s starts, cover, links, optional "why" line, dates) and confirmation the clips are cleared ([[Joya oculta]])
+- [ ] Joya oculta: confirm the 30 s previews are cleared for the site (the artists' own songs) ([[Joya oculta]])
 
 ## Answered (2026-10-06)
 - [x] Artist Kick channels: the artists have none (2026-10-10); the field was removed from the stage

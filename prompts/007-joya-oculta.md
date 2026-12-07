@@ -20,6 +20,10 @@ A weekly section, second on the page (right after the hero), that puts one lesse
 
 - **Every Friday (user, 2026-12-04):** the header stamps "Cada viernes, una joya nueva" with a countdown to the next Friday (live on Fridays), and weeks run Friday to Thursday. The team drops files in a new inbox, `joya-semana/` (README tracked, media ignored by git and Vercel).
 
+- **Every Thursday, not Friday (team, 2026-12-06):** "Cada jueves, una joya nueva"; weeks run Thursday to Wednesday (`RELEASE_WEEKDAY = 4`). The intro now says it's a song picked by the team, by one of our artists, worth listening to, out every Thursday ("sé el primero en descubrirla").
+- **Release gate (2026-12-06):** the song appears only from 00:00 Medellín on its `from` day (`joyaLive`), so it ships early and comes out on its own; the footer link and the chat assistant follow the same rule (the assistant keeps it a surprise until then). `/preview/joya-oculta?real=1` shows the real week regardless of the date.
+- **First gem:** RS el Italiano, "Messi" (from the EP "Terranova"), out Thursday 10 December: clip 1:25–1:55, cover = Spotify's 640 px copy of the artwork the team sent, story written from the team's description.
+
 ## Docs read
 - `AGENTS.md`, `CLAUDE.md`, `DESIGN.md` (Sleeve Bands, Listen Button, Scroll Choreography), `data/topSongs.ts` (the `preview` field and its 15–30 s MP3 convention).
 - To check before coding: MDN `HTMLMediaElement` (`preload="none"`, `play()` promise), and Next.js `next/image` in `node_modules/next/dist/docs/`.

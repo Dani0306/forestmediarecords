@@ -1,6 +1,6 @@
 # Joya de la semana: carpeta de entrada
 
-Aquí van los archivos de **"La joya oculta de esta semana"**, la canción que sale cada **viernes** en la segunda sección del sitio. Nada de esta carpeta se publica tal cual: Claude la procesa y deja en `public/joya/<viernes>/` las versiones que usa la web.
+Aquí van los archivos de **"La joya oculta de esta semana"**, la canción que sale cada **jueves** en la segunda sección del sitio. Nada de esta carpeta se publica tal cual: Claude la procesa y deja en `public/joya/<viernes>/` las versiones que usa la web.
 
 ## Qué poner aquí
 
@@ -18,7 +18,7 @@ Aquí van los archivos de **"La joya oculta de esta semana"**, la canción que s
 - Enlace de Spotify y de YouTube
 - Año y si es explícita (opcional)
 - Una frase de por qué es la joya, en español e inglés (opcional; si no la das, no se inventa)
-- El viernes en que sale
+- El jueves en que sale
 
 ## Después
 

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { artists } from "@/data/artists";
 import type { Heat } from "@/data/events";
-import { joyaOculta, nextFriday, weekLabel, type JoyaSong, type JoyaWeek } from "@/data/joyaOculta";
+import { joyaLive, joyaOculta, nextRelease, weekLabel, type JoyaSong, type JoyaWeek } from "@/data/joyaOculta";
 import { useLang, useNow } from "@/lib/i18n";
 import { usePreviewPlayer } from "@/lib/usePreviewPlayer";
 import { ArrowUpRight, Pause, Play, Spotify, YouTube } from "./icons";
@@ -32,20 +32,18 @@ function Record({ song }: { song: JoyaSong }) {
 }
 
 /**
- * "Cada viernes, una joya nueva": the release rhythm, stamped under the title, with the next
- * Friday counting down. Its heat is the countdown's: live on the day, white hot from three
- * days out, hot before that. A slow clock (it only changes once a day); before mount it uses
- * the build time so server and client agree.
+ * "Cada jueves, una joya nueva": the release rhythm, stamped under the title, with the next
+ * Thursday counting down. Its heat is the countdown's: live on the day, white hot from three
+ * days out, hot before that.
  */
-function Fridays() {
+function Release({ now }: { now: number }) {
   const { t, lang } = useLang();
-  const now = useNow(60_000) ?? Number(process.env.BUILD_TIME);
-  const { days, date } = nextFriday(now, lang);
+  const { days, day, date } = nextRelease(now, lang);
   const heat: Heat = days === 0 ? "live" : days <= 3 ? "white" : "hot";
-  const when = days === 0 ? null : days === 1 ? t.joya.tomorrow : t.joya.inDays.replace("{n}", String(days));
+  const when = days === 1 ? t.joya.tomorrow : t.joya.inDays.replace("{n}", String(days));
   return (
     <div data-heat={heat} className="mt-6">
-      <p className="stencil text-[clamp(1.6rem,3vw,2.35rem)] leading-[0.95] text-iron [--wdth:80]">{t.joya.fridays}</p>
+      <p className="stencil text-[clamp(1.6rem,3vw,2.35rem)] leading-[0.95] text-iron [--wdth:80]">{t.joya.every}</p>
       <p className="readout mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.7rem] text-iron/85">
         <span aria-hidden="true" className={`heat-bar inline-block h-1.5 w-8 rounded-full ${days === 0 ? "joya-live" : ""}`} />
         {days === 0 ? (
@@ -53,7 +51,7 @@ function Fridays() {
         ) : (
           <>
             <span>
-              {t.joya.next} · {t.joya.friday} {date}
+              {t.joya.next} · {day} {date}
             </span>
             <span className="rounded-[2px] px-1.5 py-0.5 text-scale" style={{ background: "var(--h)" }}>
               {when}
@@ -66,24 +64,30 @@ function Fridays() {
 }
 
 /**
- * "La joya oculta de esta semana": one lesser-known song a week, a new one every Friday. Its sleeve is pulled up
- * out of a steel crate as the section scrolls in, the record rising out of the top; the
- * details sit beside it with a ~30 s preview (our own clip, one player for the whole page),
- * Spotify and YouTube. While it plays the record turns and the rail fills. Hidden while
- * there is no song. `forced` previews the playing and error states (/preview/joya-oculta).
+ * "La joya oculta de esta semana": a song picked by the team from one of our artists, a new
+ * one every Thursday. Its sleeve is pulled up out of a steel crate as the section scrolls in,
+ * the record rising out of the top; the details sit beside it with a ~30 s preview (our own
+ * clip, one player for the whole page), Spotify and YouTube. While it plays the record turns
+ * and the rail fills. Hidden while there is no song, and until its release day (00:00
+ * Medellín on `from`): the clock is slow (60 s) and starts from the build time, so server and
+ * client agree and the song appears on the day without a redeploy. `preview` skips the date
+ * and `forced` previews the playing and error states (/preview/joya-oculta).
  */
 export default function JoyaOculta({
   week = joyaOculta,
   forced,
+  preview = false,
 }: {
   week?: JoyaWeek;
   forced?: "playing" | "error";
+  preview?: boolean;
 }) {
   const { t, lang } = useLang();
   const { playing, failed, toggle, bar } = usePreviewPlayer();
+  const now = useNow(60_000) ?? Number(process.env.BUILD_TIME);
 
   const song = week.song;
-  if (!song) return null;
+  if (!song || (!preview && !joyaLive(week, now))) return null;
 
   const key = `joya-${song.artist}-${song.title}`;
   const artist = nameOf(song.artist);
@@ -105,7 +109,7 @@ export default function JoyaOculta({
                 {label}
               </p>
             )}
-            <Fridays />
+            <Release now={now} />
           </div>
           <p className="max-w-[32rem] text-[1.0625rem] leading-relaxed text-iron/80 lg:col-span-5">{t.joya.intro}</p>
         </div>

@@ -882,7 +882,7 @@ a {
   .joya-stage[data-playing] .joya-spin {
     animation-play-state: running;
   }
-  /* Friday: the new gem is out, the heat bar flickers like a live event */
+  /* release day (Thursday): the new gem is out, the heat bar flickers like a live event */
   .joya-live {
     animation: hw-flicker 2.4s steps(1) infinite;
   }

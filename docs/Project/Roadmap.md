@@ -43,10 +43,11 @@ tags:
 - [ ] Leo's corrected bio, if it differs from the current one
 - [x] **Team section** "Nuestro equipo" at the end of the page (2026-11-29, [[Team]])
 - [x] **Joya oculta** weekly section, built and hidden until the first week (2026-12-04, [[Joya oculta]])
-- [ ] Joya oculta: the first week's songs and clips from the team ([[Joya oculta]])
+- [x] Joya oculta: the first gem, RS el Italiano's "Messi", out Thursday 10 December (2026-12-06, [[Joya oculta]])
 - [ ] Team: the rest of the staff ([[Team]]); Daniel Colorado's bio done 2026-11-29
 
 ## Next features (ideas, not committed)
+- [ ] **Share the song of the week to Instagram stories** (planned by the team, 2026-12-06; [[Joya oculta]]): a "Compartir en Instagram" button that makes a 1080×1920 story image ("La joya de la semana en FMR", cover, title, artist) and opens the phone's share sheet. Check before building: from a website, the share sheet can pass the image to Instagram, but the Spotify link probably has to be added by the visitor as a link sticker (we can copy it for them first); confirm against Instagram's current docs. Desktop fallback: download the image.
 - [ ] [[Support]] goes live: Bre-B key, holder and QR are in `data/support.ts` (2026-11-26, branch `feat/donation-system`); left: a test transfer, the refund wording, the merge, and later the PayPal button and the spending list
 - [ ] Support: `?admin` form to update the supporters board without a deploy, if updates become frequent ([[Top supporters are listed by consent and edited by hand]])
 - [ ] Support payment gateway (PayPal Checkout + Wompi) once contributions justify the fees: `prompts/002-support-gateway-paypal-wompi.md` ([[Support starts with Bre-B and PayPal, gateway later]])

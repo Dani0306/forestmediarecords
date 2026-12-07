@@ -5,16 +5,18 @@ import Image from "next/image";
 import { site } from "@/data/site";
 import { releases } from "@/data/releases";
 import { hasSupport } from "@/data/support";
-import { joyaOculta } from "@/data/joyaOculta";
-import { useLang } from "@/lib/i18n";
+import { joyaLive, joyaOculta } from "@/data/joyaOculta";
+import { useLang, useNow } from "@/lib/i18n";
 import { OPEN_COOKIES } from "./CookieBanner";
 import { ArrowUpRight, Globe, Instagram, LinkedIn, Mail } from "./icons";
 
 export default function SiteFooter() {
   const { t } = useLang();
+  // the "Joya oculta" link shows once the week's song is out (slow clock, build time first)
+  const now = useNow(60_000) ?? Number(process.env.BUILD_TIME);
   const c = site.credits;
   const links = [
-    ...(joyaOculta.song ? [{ href: "/#joya", label: t.nav.joya }] : []),
+    ...(joyaLive(joyaOculta, now) ? [{ href: "/#joya", label: t.nav.joya }] : []),
     ...(releases.length > 0 ? [{ href: "/#lanzamientos", label: t.nav.releases }] : []),
     { href: "/#agenda", label: t.nav.agenda },
     { href: "/#tendencia", label: t.nav.trending },

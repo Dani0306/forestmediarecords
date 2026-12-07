@@ -5,11 +5,14 @@
  * the record is pulled out of the crate, visitors hear ~30 s of it here, and Spotify and
  * YouTube have the whole song.
  *
- * A new gem comes out every Friday: the section says so and counts down to the next one.
+ * A new gem comes out every THURSDAY (from the team, 2026-12-06): the section says so and
+ * counts down to the next one. The song only appears from 00:00 (Medellín) on its `from`
+ * day, so it can be shipped early and comes out by itself on the Thursday; before that the
+ * section stays hidden and the chat assistant doesn't reveal it.
  *
  * Every week (drop the cover and the fragment in `joya-semana/` and ask Claude to process
  * them, or by hand):
- * 1. Set `from` to the Friday it comes out and `to` to the Thursday after (YYYY-MM-DD).
+ * 1. Set `from` to the Thursday it comes out and `to` to the Wednesday after (YYYY-MM-DD).
  * 2. Replace `song`:
  *    - `artist`: the slug in `data/artists.ts` ("lentino", "renzo" or "leykan").
  *    - `title`: as Spotify lists it.
@@ -18,8 +21,8 @@
  *    - `clip`: the ~30 s MP3 in the same folder (1 s fade in, 2 s fade out, 128 kbps).
  *      Without one, the song shows only its links.
  *    - `spotify`, `youtube`: links to the whole song.
- *    - `note`: optional, the team's own line on why it's the gem (ES and EN). Never write one
- *      for them.
+ *    - `note`: optional, the song's story / why it's the gem (ES and EN), from the team's own
+ *      words. Never make one up.
  * 3. Delete last week's folder in `public/joya/`.
  *
  * With `song: null` the section is hidden. Never put a placeholder song here: the design
@@ -46,10 +49,36 @@ export type JoyaWeek = {
 };
 
 export const joyaOculta: JoyaWeek = {
-  from: "",
-  to: "",
-  song: null,
+  // first gem, from the team on 2026-12-06: out Thursday 10 December
+  from: "2026-12-10",
+  to: "2026-12-16",
+  song: {
+    artist: "renzo",
+    title: "Messi",
+    // the "Terranova" EP artwork (Spotify's 640 px copy of the cover the team sent)
+    cover: { src: "/joya/2026-12-10/messi-cover.webp", width: 640, height: 640 },
+    // 1:25 → 1:55 of the song, as the team asked
+    clip: "/joya/2026-12-10/messi-fragmento.mp3",
+    spotify: "https://open.spotify.com/album/5aU2lUWcACVLKiu3Pcyg6T?highlight=spotify:track:23xMCtl9GTGMmORWKgnHmd",
+    youtube: "https://www.youtube.com/watch?v=MPE1keqszjM",
+    // the cover carries the Parental Advisory label
+    explicit: true,
+    // written from the team's description (2026-12-06)
+    note: {
+      es: "RS el Italiano grabó el video oficial de «Messi» en Madrid, en busca de inspiración para su EP «Terranova», del que hace parte esta canción. Es trap y rap donde se luce como compositor: una de sus canciones favoritas y también una de las favoritas del equipo.",
+      en: "RS el Italiano shot the official video for “Messi” in Madrid, looking for inspiration for his EP “Terranova”, which this song is part of. It's trap and rap where he shows off his songwriting: one of his favourite songs, and one of the team's favourites too.",
+    },
+  },
 };
+
+/** The gem's release day: Thursday (0 = Sunday). */
+export const RELEASE_WEEKDAY = 4;
+
+/** The week's song is out: from 00:00 Medellín on its `from` day. */
+export function joyaLive(week: JoyaWeek, now: number) {
+  if (!week.song || !week.from) return false;
+  return now >= new Date(`${week.from}T00:00:00-05:00`).getTime();
+}
 
 /** "Semana del 1 al 7 de diciembre" / "Week of 1–7 December" (months only when they differ). */
 export function weekLabel(week: JoyaWeek, lang: "es" | "en") {
@@ -71,19 +100,18 @@ export function weekLabel(week: JoyaWeek, lang: "es" | "en") {
 }
 
 /**
- * The gem changes every Friday (Medellín time). Days until the next one (0 on a Friday:
- * it's out today) and that Friday's date as "11 de diciembre" / "11 December".
+ * The gem changes every Thursday (Medellín time). Days until the next one (0 on the day:
+ * it's out today), the weekday's name ("jueves" / "Thursday") and the date ("10 de
+ * diciembre" / "10 December").
  */
-export function nextFriday(now: number, lang: "es" | "en") {
+export function nextRelease(now: number, lang: "es" | "en") {
   const tz = "America/Bogota";
+  const locale = lang === "es" ? "es-CO" : "en-GB";
   const weekday = new Intl.DateTimeFormat("en-US", { timeZone: tz, weekday: "short" }).format(now);
   const dow = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(weekday);
-  const days = (5 - dow + 7) % 7;
+  const days = (RELEASE_WEEKDAY - dow + 7) % 7;
   const at = now + days * 24 * 3600_000;
-  const date = new Intl.DateTimeFormat(lang === "es" ? "es-CO" : "en-GB", {
-    timeZone: tz,
-    day: "numeric",
-    month: "long",
-  }).format(at);
-  return { days, date };
+  const day = new Intl.DateTimeFormat(locale, { timeZone: tz, weekday: "long" }).format(at);
+  const date = new Intl.DateTimeFormat(locale, { timeZone: tz, day: "numeric", month: "long" }).format(at);
+  return { days, day, date };
 }
