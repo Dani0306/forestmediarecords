@@ -6,6 +6,7 @@ import type { Heat } from "@/data/events";
 import { joyaLive, joyaOculta, nextRelease, weekLabel, type JoyaSong, type JoyaWeek } from "@/data/joyaOculta";
 import { useLang, useNow } from "@/lib/i18n";
 import { usePreviewPlayer } from "@/lib/usePreviewPlayer";
+import ShareStory, { type ShareForced } from "./joya/ShareStory";
 import { ArrowUpRight, Pause, Play, Spotify, YouTube } from "./icons";
 
 const nameOf = (slug: string) => artists.find((a) => a.slug === slug)?.name ?? slug;
@@ -76,10 +77,13 @@ function Release({ now }: { now: number }) {
 export default function JoyaOculta({
   week = joyaOculta,
   forced,
+  share,
   preview = false,
 }: {
   week?: JoyaWeek;
   forced?: "playing" | "error";
+  /** Previews a state of the Instagram share panel (/preview/joya-oculta?share=…). */
+  share?: ShareForced;
   preview?: boolean;
 }) {
   const { t, lang } = useLang();
@@ -116,7 +120,7 @@ export default function JoyaOculta({
 
         <div className="mt-6 grid grid-cols-1 items-end gap-10 lg:mt-4 lg:grid-cols-12 lg:gap-12">
           {/* the record, pulled out of the crate */}
-          <div className="joya-stage lg:col-span-5" data-playing={isPlaying || undefined}>
+          <div className="joya-stage lg:col-span-5 lg:self-start" data-playing={isPlaying || undefined}>
             <div className="joya-sleeve relative">
               <span className="joya-lift">
                 <Record song={song} />
@@ -185,45 +189,47 @@ export default function JoyaOculta({
               </span>
             )}
 
-            <div className={`flex flex-wrap items-center gap-2 ${song.clip ? "mt-5" : "mt-8"}`}>
-              {song.clip && (
-                <button
-                  type="button"
-                  onClick={() => song.clip && toggle(key, song.clip)}
-                  aria-pressed={isPlaying}
-                  aria-label={`${isPlaying ? t.joya.pause : t.joya.play}: «${song.title}» ${t.joya.of} ${artist}`}
-                  className="btn btn-steel"
-                >
-                  {isPlaying ? <Pause className="size-4" /> : <Play className="size-4 text-ember" />}
-                  <span>{isPlaying ? t.joya.pause : t.joya.play}</span>
-                  {isPlaying && (
-                    <span aria-hidden="true" className="top-eq flex h-3 items-end gap-[2px]">
-                      <span />
-                      <span />
-                      <span />
-                    </span>
-                  )}
-                </button>
-              )}
-              {song.spotify && (
-                <a href={song.spotify} target="_blank" rel="noreferrer" className="btn btn-hot">
-                  <Spotify className="size-5" />
-                  {t.joya.spotify}
-                  <ArrowUpRight className="size-4" />
-                </a>
-              )}
-              {song.youtube && (
-                <a
-                  href={song.youtube}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`${t.joya.youtube}: «${song.title}»`}
-                  title={t.joya.youtube}
-                  className="btn btn-steel size-[3.25rem] px-0"
-                >
-                  <YouTube className="size-5 text-ember" />
-                </a>
-              )}
+            <div className={song.clip ? "mt-5" : "mt-8"}>
+              <ShareStory key={lang} song={song} artist={artist} from={week.from} forced={share}>
+                {song.clip && (
+                  <button
+                    type="button"
+                    onClick={() => song.clip && toggle(key, song.clip)}
+                    aria-pressed={isPlaying}
+                    aria-label={`${isPlaying ? t.joya.pause : t.joya.play}: «${song.title}» ${t.joya.of} ${artist}`}
+                    className="btn btn-steel"
+                  >
+                    {isPlaying ? <Pause className="size-4" /> : <Play className="size-4 text-ember" />}
+                    <span>{isPlaying ? t.joya.pause : t.joya.play}</span>
+                    {isPlaying && (
+                      <span aria-hidden="true" className="top-eq flex h-3 items-end gap-[2px]">
+                        <span />
+                        <span />
+                        <span />
+                      </span>
+                    )}
+                  </button>
+                )}
+                {song.spotify && (
+                  <a href={song.spotify} target="_blank" rel="noreferrer" className="btn btn-hot">
+                    <Spotify className="size-5" />
+                    {t.joya.spotify}
+                    <ArrowUpRight className="size-4" />
+                  </a>
+                )}
+                {song.youtube && (
+                  <a
+                    href={song.youtube}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`${t.joya.youtube}: «${song.title}»`}
+                    title={t.joya.youtube}
+                    className="btn btn-steel size-[3.25rem] px-0"
+                  >
+                    <YouTube className="size-5 text-ember" />
+                  </a>
+                )}
+              </ShareStory>
             </div>
             {isFailed && (
               <p role="status" className="readout mt-4 text-[0.66rem] leading-relaxed text-steel">

@@ -18,12 +18,16 @@
  *    - `title`: as Spotify lists it.
  *    - `cover`: square artwork in a folder named after `from` inside `public/joya/` (WebP,
  *      ~640 px). Without one, the sleeve is printed with the title.
+ *      The Instagram story image (/joya/story/es|en) uses a JPEG copy of it at the fixed path
+ *      `assets/story/cover.jpg`, with this week's `from` in `assets/story/cover.json`.
  *    - `clip`: the ~30 s MP3 in the same folder (1 s fade in, 2 s fade out, 128 kbps).
  *      Without one, the song shows only its links.
  *    - `spotify`, `youtube`: links to the whole song.
  *    - `note`: optional, the song's story / why it's the gem (ES and EN), from the team's own
  *      words. Never make one up.
- * 3. Delete last week's folder in `public/joya/`.
+ * 3. Overwrite `assets/story/cover.jpg` with a JPEG of the new cover and set `from` in
+ *    `assets/story/cover.json`: the Instagram story image (/joya/story/es|en) uses them.
+ * 4. Delete last week's folder in `public/joya/`.
  *
  * With `song: null` the section is hidden. Never put a placeholder song here: the design
  * can be reviewed with a sample song at /preview/joya-oculta (`npm run dev`).

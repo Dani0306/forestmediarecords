@@ -8,9 +8,11 @@ import { joyaOculta, type JoyaWeek } from "@/data/joyaOculta";
  * - Otherwise a SAMPLE song (tagged "Ejemplo"): invented title, an existing song cover and
  *   a test tone (public/joya/_sample/, not in git).
  * States: ?joya=playing (the record turns, rail at 42%), ?joya=error,
- * ?cover=none (the printed sleeve), ?clip=none (links only). Production returns 404.
+ * ?cover=none (the printed sleeve), ?clip=none (links only).
+ * Instagram share panel: ?share=open (preparing), ready, unsupported (the fallback), error.
+ * Production returns 404.
  */
-type Search = { joya?: string; cover?: string; clip?: string; real?: string };
+type Search = { joya?: string; cover?: string; clip?: string; real?: string; share?: string };
 
 export const metadata = { robots: { index: false } };
 
@@ -18,6 +20,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Sea
   if (process.env.NODE_ENV === "production") notFound();
   const q = await searchParams;
   const forced = q.joya === "playing" || q.joya === "error" ? q.joya : undefined;
+  const share = (["open", "ready", "unsupported", "error"] as const).find((s) => s === q.share);
 
   const sample: JoyaWeek = {
     // a week runs Thursday to Wednesday
@@ -42,7 +45,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Sea
 
   return (
     <main className="pt-16">
-      <JoyaOculta week={q.real ? joyaOculta : sample} forced={forced} preview />
+      <JoyaOculta week={q.real ? joyaOculta : sample} forced={forced} share={share} preview />
     </main>
   );
 }

@@ -22,7 +22,7 @@ Aquí van los archivos de **"La joya oculta de esta semana"**, la canción que s
 
 ## Después
 
-Pídele a Claude: **"procesa la joya de la semana"**. Convierte la portada a WebP de 640 px, deja el fragmento en MP3 de ~30 s con entrada y salida suaves (128 kbps), actualiza `data/joyaOculta.ts` y te enseña cómo queda antes de publicar.
+Pídele a Claude: **"procesa la joya de la semana"**. Convierte la portada a WebP de 640 px, deja el fragmento en MP3 de ~30 s con entrada y salida suaves (128 kbps), copia la portada en JPEG a `assets/story/cover.jpg` (con su jueves en `cover.json`) para la imagen de historia de Instagram, actualiza `data/joyaOculta.ts` y te enseña cómo queda antes de publicar.
 
 Los archivos que pongas aquí no se suben a git ni a Vercel; solo este README.
 

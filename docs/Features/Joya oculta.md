@@ -28,9 +28,12 @@ related:
 - The footer links to it while there is a song. The [[Chat assistant]] knows the week's pick (`joyaInfo()`).
 - History: first built 2026-12-04 as a crate of one song per artist (the user's pick of four concepts); the same day the team made it **one song a week**, so the crate became the stage the one record is pulled out of (the user's pick over "this week plus past gems").
 
+- **Share to an Instagram story** (2026-12-06, `prompts/008-joya-instagram-story.md`, branch `feat/joya-story`): "Compartir en historia" in the action row (`components/joya/ShareStory.tsx`). Tap 1 copies the Spotify link and loads the story image; tap 2 ("Compartir imagen") opens the phone's share menu with `navigator.share({ files })`, so each tap gets its own user activation (Safari needs that). The visitor picks Instagram → Historia and pastes the link with the link sticker: websites can't attach links to stories ([[Stories are shared as an image, the visitor adds the link]]). Without file sharing (desktop, in-app browsers) the panel shows the image to press and hold, "Descargar imagen" and "Copiar enlace". The image is `/joya/story/es|en` (`app/joya/story/[lang]/route.tsx`, `next/og`, prerendered at build, ~570 KB PNG), using fonts in `assets/fonts/` (Latin subsets, OFL) and the cover at the fixed path `assets/story/cover.jpg` (its Thursday in `cover.json`; if it doesn't match the data the story prints the title). Preview states: `/preview/joya-oculta?real=1&share=open|ready|unsupported|error`.
+
 ## Open issues
 - [x] The first week's song: RS el Italiano, "Messi", out Thursday 10 December (2026-12-06)
-- [ ] Share to Instagram stories (planned by the team; see [[Roadmap]])
+- [x] Share to Instagram stories (built 2026-12-06)
+- [ ] Test the share on a real iPhone (Safari), an Android phone (Chrome) and inside Instagram's in-app browser
 - [ ] Confirm the clips are cleared for promotional use (the artists' own songs)
 - [ ] Main-nav entry, if wanted (footer only for now)
 
