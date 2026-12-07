@@ -10,9 +10,10 @@ import { joyaOculta, type JoyaWeek } from "@/data/joyaOculta";
  * States: ?joya=playing (the record turns, rail at 42%), ?joya=error,
  * ?cover=none (the printed sleeve), ?clip=none (links only).
  * Instagram share panel: ?share=open (preparing), ready, unsupported (the fallback), error.
+ * Poll (sample numbers, no store needed): ?poll=open, sending, voted, already, error, limit.
  * Production returns 404.
  */
-type Search = { joya?: string; cover?: string; clip?: string; real?: string; share?: string };
+type Search = { joya?: string; cover?: string; clip?: string; real?: string; share?: string; poll?: string };
 
 export const metadata = { robots: { index: false } };
 
@@ -21,6 +22,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Sea
   const q = await searchParams;
   const forced = q.joya === "playing" || q.joya === "error" ? q.joya : undefined;
   const share = (["open", "ready", "unsupported", "error"] as const).find((s) => s === q.share);
+  const poll = (["open", "sending", "voted", "already", "error", "limit"] as const).find((s) => s === q.poll);
 
   const sample: JoyaWeek = {
     // a week runs Thursday to Wednesday
@@ -45,7 +47,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Sea
 
   return (
     <main className="pt-16">
-      <JoyaOculta week={q.real ? joyaOculta : sample} forced={forced} share={share} preview />
+      <JoyaOculta week={q.real ? joyaOculta : sample} forced={forced} share={share} poll={poll} preview />
     </main>
   );
 }

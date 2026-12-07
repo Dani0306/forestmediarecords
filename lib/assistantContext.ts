@@ -214,6 +214,7 @@ function joyaInfo(now: number) {
   const name = artists.find((a) => a.slug === s.artist)?.name ?? s.artist;
   return section(`La joya oculta de esta semana (${weekLabel(w, "es")})`, [
     intro,
+    "- Debajo de la canción hay una encuesta (Buena, Regular o Mala) para darnos tu opinión; se vota una vez por navegador y después se ven los resultados.",
     "- Se puede compartir en una historia de Instagram con el botón «Compartir en historia»: abre el menú de compartir del celular con una imagen lista para historia; ahí se elige Instagram → Historia. Desde un computador se puede descargar la imagen.",
     `- Esta semana: ${name}, «${s.title}».${s.spotify ? ` Spotify: ${s.spotify}` : ""}${s.youtube ? ` YouTube: ${s.youtube}` : ""}${s.note ? ` La historia: ${s.note.es}` : ""}`,
   ]);

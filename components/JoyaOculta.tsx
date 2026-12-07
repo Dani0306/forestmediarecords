@@ -6,6 +6,7 @@ import type { Heat } from "@/data/events";
 import { joyaLive, joyaOculta, nextRelease, weekLabel, type JoyaSong, type JoyaWeek } from "@/data/joyaOculta";
 import { useLang, useNow } from "@/lib/i18n";
 import { usePreviewPlayer } from "@/lib/usePreviewPlayer";
+import Poll, { type PollForced } from "./joya/Poll";
 import ShareStory, { type ShareForced } from "./joya/ShareStory";
 import { ArrowUpRight, Pause, Play, Spotify, YouTube } from "./icons";
 
@@ -78,12 +79,15 @@ export default function JoyaOculta({
   week = joyaOculta,
   forced,
   share,
+  poll,
   preview = false,
 }: {
   week?: JoyaWeek;
   forced?: "playing" | "error";
   /** Previews a state of the Instagram share panel (/preview/joya-oculta?share=…). */
   share?: ShareForced;
+  /** Previews a state of the poll (/preview/joya-oculta?poll=…). */
+  poll?: PollForced;
   preview?: boolean;
 }) {
   const { t, lang } = useLang();
@@ -236,6 +240,7 @@ export default function JoyaOculta({
                 {t.joya.failed}
               </p>
             )}
+            <Poll week={week.from} title={song.title} forced={poll} />
           </div>
         </div>
       </div>
