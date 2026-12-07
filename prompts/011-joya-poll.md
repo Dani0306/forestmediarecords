@@ -96,6 +96,12 @@ Under "La joya oculta de esta semana", visitors rate the week's song with one ta
 - Keys moved to `joya:v2:<week>:…`, so the earlier test votes are ignored.
 - Setup note: the Vercel connection must have an **empty custom prefix**, or the variables get names the site doesn't read.
 
+## Redesign (2026-12-07, "Marcador")
+- The team found the poll too busy, with badly balanced type. Three directions were built on a dev-only page and compared at desktop and phone: A "Medidor" (a ten-cell ruler that turns into a histogram), B "Sello" (big keys and the winning band stamped huge) and C "Marcador" (band plates). **The team picked C.**
+- Removed: the "Tu voto nos ayuda a elegir y mejorar" line, the per-band result rows with ranges and bars, the separate thanks line. The verdict got shorter ("El 63% dice que es PALO", "63% say it's a BANGER").
+- Voting: the numbers live inside three band plates. Results: the average as a stamped numeral, the verdict and one count line beside it, and the same plates holding each band's share, the leading one lit.
+- No change to the route, the store or the rules.
+
 ## Security, privacy and money
 - Secrets stay on the server: the KV URL and token are already in `.env.example`, and nothing new goes in `NEXT_PUBLIC_`.
 - The route validates and caps everything: body size, `week` equal to the live week, `choice` in the allowed set, honeypot.

@@ -528,14 +528,13 @@ const es = {
       "Una canción elegida por nuestro equipo, de uno de nuestros artistas, que vale totalmente la pena escuchar. Sale cada jueves: sé el primero en descubrirla. Escucha un fragmento aquí y la canción completa en Spotify.",
     poll: {
       question: "¿Qué te pareció «{title}»?",
-      why: "Tu voto nos ayuda a elegir y mejorar.",
       bands: { low: "No me llega", mid: "Buena", high: "Palo" },
       average: "promedio",
       // the leading band as one line; {band} is drawn in its heat colour
       verdict: {
-        high: "El {pct}% de quienes votaron dice que es {band}",
-        mid: "El {pct}% de quienes votaron dice que está {band}",
-        low: "Al {pct}% de quienes votaron {band}",
+        high: "El {pct}% dice que es {band}",
+        mid: "El {pct}% dice que está {band}",
+        low: "Al {pct}% {band}",
       },
       verdictBand: { low: "no le llega", mid: "buena", high: "palo" },
       votes: "{n} votos",
@@ -1163,13 +1162,12 @@ const en: Dict = {
       "A song picked by our team, by one of our artists, that's absolutely worth your time. It drops every Thursday: be the first to hear it. Play a piece here and the whole song on Spotify.",
     poll: {
       question: "What did you think of “{title}”?",
-      why: "Your vote helps us pick and improve.",
       bands: { low: "Not feeling it", mid: "Good", high: "Banger" },
       average: "average",
       verdict: {
-        high: "{pct}% of voters say it's a {band}",
-        mid: "{pct}% of voters say it's {band}",
-        low: "{pct}% of voters {band}",
+        high: "{pct}% say it's a {band}",
+        mid: "{pct}% say it's {band}",
+        low: "{pct}% {band}",
       },
       verdictBand: { low: "aren't feeling it", mid: "good", high: "banger" },
       votes: "{n} votes",
