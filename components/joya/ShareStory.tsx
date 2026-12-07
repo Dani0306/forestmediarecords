@@ -1,11 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { JoyaSong } from "@/data/joyaOculta";
 import { useLang } from "@/lib/i18n";
-import { Check, Copy, Instagram } from "../icons";
+import { Instagram } from "../icons";
 
+/** closed: just the button. The rest open the panel under the action row. */
 type Phase = "closed" | "loading" | "ready" | "unsupported" | "error";
 export type ShareForced = "open" | "ready" | "unsupported" | "error";
 
@@ -17,16 +18,19 @@ const slug = (s: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
+/** Browsers that can hand files to the share menu (most phones; not Firefox, nor most in-app browsers). */
+const canShareFiles = () => typeof navigator !== "undefined" && typeof navigator.canShare === "function";
+
 /**
- * "Compartir en historia": the song of the week as an Instagram story, in two taps.
- * Tap 1 copies the Spotify link (the clipboard needs a tap), loads the story image made at
- * build time (/joya/story/<lang>, see app/joya/story/[lang]/route.tsx) and opens a panel
- * with three steps. Tap 2 hands the image to the phone's share menu with its own fresh tap:
- * Safari refuses `navigator.share()` once async work has used up the tap, so the two never
- * share one. Websites can't attach a link to a story (Meta's Sharing to Stories is for
- * native apps only), so the visitor pastes the link with Instagram's link sticker.
- * Where files can't be shared (desktop, in-app browsers) the panel shows the image to
- * press and hold, a download link and the copy button instead.
+ * "Compartir en historia": the song of the week as an Instagram story, in one tap.
+ * The story image (made at build time, /joya/story/<lang>, see app/joya/story/[lang]/route.tsx)
+ * is loaded into memory as soon as the button comes into view, on browsers that can share
+ * files, so the tap calls `navigator.share()` straight away: Safari refuses it once async work
+ * has used up the tap. The phone's share menu opens with the image, and the visitor picks
+ * Instagram → Historia. If the image isn't ready yet, the tap opens a small panel and
+ * "Compartir imagen" is a second tap. Where files can't be shared (desktop browsers, in-app
+ * browsers) the panel shows the image to press and hold, and a download link.
+ * Websites can't attach a link to a story (Meta's Sharing to Stories is for native apps only).
  * `children` is the section's own action row; the share button joins its end.
  */
 export default function ShareStory({
@@ -44,74 +48,92 @@ export default function ShareStory({
 }) {
   const { t, lang } = useLang();
   const [phase, setPhase] = useState<Phase>(forced ? (forced === "open" ? "loading" : forced) : "closed");
-  const [copied, setCopied] = useState<"ok" | "fail" | null>(forced ? "ok" : null);
   const file = useRef<File | null>(null);
+  const loading = useRef<Promise<File | null> | null>(null);
+  const button = useRef<HTMLButtonElement>(null);
 
   const url = `/joya/story/${lang}?v=${from}`;
   const name = `joya-de-la-semana-${slug(song.title)}.png`;
   const open = phase !== "closed";
   const alt = t.joya.storyAlt.replace("{title}", song.title).replace("{artist}", artist);
 
-  const copy = () => {
-    if (!song.spotify || !navigator.clipboard) {
-      setCopied("fail");
-      return;
-    }
-    navigator.clipboard.writeText(song.spotify).then(
-      () => setCopied("ok"),
-      () => setCopied("fail"),
+  /** Fetch the story once and keep it as a File; concurrent callers share the same request. */
+  const load = useCallback(() => {
+    if (file.current) return Promise.resolve(file.current);
+    loading.current ??= fetch(url)
+      .then((res) => {
+        if (!res.ok) throw new Error(String(res.status));
+        return res.blob();
+      })
+      .then((blob) => (file.current = new File([blob], name, { type: "image/png" })))
+      .catch(() => {
+        loading.current = null;
+        return null;
+      });
+    return loading.current;
+  }, [url, name]);
+
+  // get the image ready while the button is on screen, so the tap can share at once
+  useEffect(() => {
+    const el = button.current;
+    if (forced || !el || !canShareFiles()) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        void load();
+        io.disconnect();
+      },
+      { rootMargin: "200px" },
     );
-  };
+    io.observe(el);
+    return () => io.disconnect();
+  }, [forced, load]);
 
-  const load = async () => {
-    setPhase("loading");
-    try {
-      const res = await fetch(url);
-      if (!res.ok) throw new Error(String(res.status));
-      const f = new File([await res.blob()], name, { type: "image/png" });
-      file.current = f;
-      const can = typeof navigator.canShare === "function" && navigator.canShare({ files: [f] });
-      setPhase(can ? "ready" : "unsupported");
-    } catch {
-      setPhase("error");
-    }
-  };
-
-  // tap 1: copy the link and get the image ready (or close the panel)
-  const toggle = () => {
-    if (open) {
-      setPhase("closed");
-      return;
-    }
-    copy();
-    void load();
-  };
-
-  // tap 2: the phone's share menu, with this tap's own activation
-  const share = async () => {
-    const f = file.current;
-    if (!f) return;
+  const share = async (f: File) => {
     try {
       await navigator.share({ files: [f] });
+      setPhase("closed");
     } catch (err) {
       if (err instanceof DOMException && err.name === "AbortError") return; // closed the menu
       setPhase("unsupported");
     }
   };
 
-  const step = (n: number, done: boolean) => (
-    <span className={`readout w-7 shrink-0 pt-0.5 text-[0.7rem] ${done ? "text-glow" : "text-steel"}`}>
-      {String(n).padStart(2, "0")}
-    </span>
-  );
+  // the one tap: share now if the image is ready; otherwise open the panel and get it ready
+  const onTap = () => {
+    if (open) {
+      setPhase("closed");
+      return;
+    }
+    if (!canShareFiles()) {
+      setPhase("unsupported");
+      return;
+    }
+    const f = file.current;
+    if (f && navigator.canShare({ files: [f] })) {
+      void share(f);
+      return;
+    }
+    setPhase("loading");
+    void load().then((ready) => {
+      if (!ready) setPhase("error");
+      else setPhase(navigator.canShare({ files: [ready] }) ? "ready" : "unsupported");
+    });
+  };
+
+  const retry = () => {
+    setPhase("loading");
+    void load().then((ready) => setPhase(ready ? "ready" : "error"));
+  };
 
   return (
     <>
       <div className="flex flex-wrap items-center gap-2">
         {children}
         <button
+          ref={button}
           type="button"
-          onClick={toggle}
+          onClick={onTap}
           aria-expanded={open}
           aria-controls="joya-share"
           className="btn btn-steel"
@@ -126,85 +148,50 @@ export default function ShareStory({
           <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[2px] bg-anvil" />
           <p className="stencil text-[clamp(1.4rem,2.4vw,1.75rem)] leading-[0.95] text-iron [--wdth:80]">{t.joya.shareTitle}</p>
 
-          <ol className="mt-4">
-            {song.spotify && (
-              <li className="flex gap-3 border-t border-iron/15 py-3">
-                {step(1, copied === "ok")}
-                <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-2 text-[0.95rem] leading-snug text-iron/85">
-                  {copied === "ok" ? (
-                    <>
-                      <span>{t.joya.shareStep1}</span>
-                      <Check className="size-4 text-glow" aria-hidden="true" />
-                    </>
-                  ) : (
-                    <>
-                      <span>{t.joya.shareStep1Manual}</span>
-                      <button type="button" onClick={copy} className="btn btn-steel min-h-11 px-4 text-[0.95rem]">
-                        <Copy className="size-4 text-ember" />
-                        {t.joya.copyLink}
-                      </button>
-                    </>
-                  )}
-                </div>
-              </li>
-            )}
-
-            <li className="flex gap-3 border-t border-iron/15 py-3">
-              {step(2, false)}
-              <div className="min-w-0 flex-1 text-[0.95rem] leading-snug text-iron/85">
-                {phase === "unsupported" ? (
+          {phase === "unsupported" ? (
+            <div className="mt-4 border-t border-iron/15 pt-4 text-[0.95rem] leading-snug text-iron/85">
+              <p>{t.joya.hold}</p>
+              <div className="mt-3 flex flex-wrap items-end gap-4">
+                <Image
+                  src={url}
+                  alt={alt}
+                  width={1080}
+                  height={1920}
+                  unoptimized
+                  className="w-28 rounded-[3px] border border-anvil"
+                />
+                <a href={url} download={name} className="btn btn-steel min-h-11 px-4 text-[0.95rem]">
+                  {t.joya.download}
+                </a>
+              </div>
+            </div>
+          ) : (
+            <div className="mt-4 border-t border-iron/15 pt-4 text-[0.95rem] leading-snug text-iron/85">
+              <p>{t.joya.shareStep2}</p>
+              <div className="mt-3 flex flex-wrap items-center gap-3">
+                {phase === "error" ? (
                   <>
-                    <p>{t.joya.hold}</p>
-                    <div className="mt-3 flex flex-wrap items-end gap-4">
-                      <Image
-                        src={url}
-                        alt={alt}
-                        width={1080}
-                        height={1920}
-                        unoptimized
-                        className="w-28 rounded-[3px] border border-anvil"
-                      />
-                      <a href={url} download={name} className="btn btn-steel min-h-11 px-4 text-[0.95rem]">
-                        {t.joya.download}
-                      </a>
-                    </div>
+                    <span role="status" className="readout text-[0.66rem] text-steel">
+                      {t.joya.shareError}
+                    </span>
+                    <button type="button" onClick={retry} className="btn btn-steel min-h-11 px-4 text-[0.95rem]">
+                      {t.joya.retry}
+                    </button>
                   </>
                 ) : (
-                  <>
-                    <p>{t.joya.shareStep2}</p>
-                    <div className="mt-3 flex flex-wrap items-center gap-3">
-                      {phase === "error" ? (
-                        <>
-                          <span role="status" className="readout text-[0.66rem] text-steel">
-                            {t.joya.shareError}
-                          </span>
-                          <button type="button" onClick={() => void load()} className="btn btn-steel min-h-11 px-4 text-[0.95rem]">
-                            {t.joya.retry}
-                          </button>
-                        </>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => void share()}
-                          aria-disabled={phase !== "ready"}
-                          disabled={phase !== "ready"}
-                          className="btn btn-hot min-h-11 max-w-full px-4 text-[0.95rem] disabled:pointer-events-none disabled:opacity-60"
-                        >
-                          <Instagram className="size-5" />
-                          {phase === "ready" ? t.joya.shareImage : t.joya.preparing}
-                        </button>
-                      )}
-                    </div>
-                  </>
+                  <button
+                    type="button"
+                    onClick={() => file.current && void share(file.current)}
+                    disabled={phase !== "ready"}
+                    className="btn btn-hot min-h-11 max-w-full px-4 text-[0.95rem] disabled:pointer-events-none disabled:opacity-60"
+                  >
+                    <Instagram className="size-5" />
+                    {phase === "ready" ? t.joya.shareImage : t.joya.preparing}
+                  </button>
                 )}
               </div>
-            </li>
-
-            <li className="flex gap-3 border-t border-iron/15 py-3">
-              {step(3, false)}
-              <p className="min-w-0 flex-1 text-[0.95rem] leading-snug text-iron/85">{t.joya.shareStep3}</p>
-            </li>
-          </ol>
+            </div>
+          )}
           <p role="status" className="sr-only">
             {phase === "ready" ? t.joya.shareImage : phase === "loading" ? t.joya.preparing : ""}
           </p>

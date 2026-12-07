@@ -11,6 +11,10 @@ A visitor on their phone taps "Compartir en historia" in "La joya oculta de esta
 - Images are ~570 KB each, static (● in the build).
 - No `Cache-Control` header: the static route already caches at the CDN, and `?v=<from>` busts last week's copy in the browser.
 
+## Changes after release (2026-12-06, team)
+- The copy-link step and the link-sticker advice are gone. Without the clipboard, the image is loaded while the button is on screen (only where `navigator.canShare` exists), and one tap shares it. The panel now appears only while the image isn't ready (second tap), or as the fallback (press-and-hold image, download) or the error. Removed copy: `shareStep1`, `shareStep1Manual`, `shareStep3`, `copyLink`.
+- Cost: about 570 KB loaded for visitors whose browser can share files, once the button is on screen.
+
 ## Docs read
 - **Meta, "Sharing to Stories"** (developers.facebook.com/documentation/instagram-platform/sharing-to-stories.md, updated 2026-06-30): "You can integrate sharing into your **Android and iOS apps**". It works through Android intents (`com.instagram.share.ADD_TO_STORY`) or the iOS scheme `instagram-stories://share`. A Facebook App ID has been required since January 2023, and its fields are a background image or video, a sticker and colours, with **no link field**. Background images must be at least 720×1280, ratio 9:16 or 9:18, JPG or PNG. **Conclusion:** a website can't use it, and nothing (not even a native app) can attach the link for the visitor.
 - **MDN `Navigator.share()` / `canShare()`**: `share()` needs **transient activation** (a fresh tap) and rejects with `NotAllowedError` without one. It accepts `files` (`image/png` is a shareable type). `canShare({ files })` says whether this browser can share files, and file sharing is "limited availability". Desktop browsers mostly can't.

@@ -16,3 +16,6 @@ The site makes a 1080×1920 story image at build time (`next/og`, `/joya/story/e
 
 ## Consequences
 No third party, App ID or tracking. The link always needs the visitor's paste. Desktop and in-app browsers get a fallback (press-and-hold image, download, copy link). The weekly processing also writes `assets/story/cover.jpg` and `cover.json` (Satori can't read WebP, and a fixed path keeps the build from tracing the whole project). Needs a real-phone test each time the flow changes.
+
+## Update 2026-12-06
+At the team's request the link step was removed: no copy, no link-sticker advice. The flow is now one tap (the image is loaded while the button is on screen, so `navigator.share()` runs straight from the tap). A more direct route into Stories (Instagram opening with the image placed) exists only for native apps with a Facebook App ID, through the iOS pasteboard or an Android intent, which a website can't use; it has no link option either.
