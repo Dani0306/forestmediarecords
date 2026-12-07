@@ -37,9 +37,9 @@ function Record({ song }: { song: JoyaSong }) {
  * Thursday counting down. Its heat is the countdown's: live on the day, white hot from three
  * days out, hot before that.
  */
-function Release({ now }: { now: number }) {
+function Release({ now, week }: { now: number; week: JoyaWeek }) {
   const { t, lang } = useLang();
-  const { days, day, date } = nextRelease(now, lang);
+  const { days, day, date } = nextRelease(now, lang, week);
   const heat: Heat = days === 0 ? "live" : days <= 3 ? "white" : "hot";
   const when = days === 1 ? t.joya.tomorrow : t.joya.inDays.replace("{n}", String(days));
   return (
@@ -113,7 +113,7 @@ export default function JoyaOculta({
                 {label}
               </p>
             )}
-            <Release now={now} />
+            <Release now={now} week={week} />
           </div>
           <p className="max-w-[32rem] text-[1.0625rem] leading-relaxed text-iron/80 lg:col-span-5">{t.joya.intro}</p>
         </div>

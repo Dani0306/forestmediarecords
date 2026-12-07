@@ -53,16 +53,17 @@ export type JoyaWeek = {
 };
 
 export const joyaOculta: JoyaWeek = {
-  // first gem, from the team on 2026-12-06: out Thursday 10 December
-  from: "2026-12-10",
+  // first gem, from the team on 2026-12-06: released early, the same day, at the team's
+  // request; it runs until Wednesday 16, and from Thursday 17 December every gem is a Thursday
+  from: "2026-12-06",
   to: "2026-12-16",
   song: {
     artist: "renzo",
     title: "Messi",
     // the "Terranova" EP artwork (Spotify's 640 px copy of the cover the team sent)
-    cover: { src: "/joya/2026-12-10/messi-cover.webp", width: 640, height: 640 },
+    cover: { src: "/joya/2026-12-06/messi-cover.webp", width: 640, height: 640 },
     // 1:25 → 1:55 of the song, as the team asked
-    clip: "/joya/2026-12-10/messi-fragmento.mp3",
+    clip: "/joya/2026-12-06/messi-fragmento.mp3",
     spotify: "https://open.spotify.com/album/5aU2lUWcACVLKiu3Pcyg6T?highlight=spotify:track:23xMCtl9GTGMmORWKgnHmd",
     youtube: "https://www.youtube.com/watch?v=MPE1keqszjM",
     // the cover carries the Parental Advisory label
@@ -104,17 +105,31 @@ export function weekLabel(week: JoyaWeek, lang: "es" | "en") {
 }
 
 /**
- * The gem changes every Thursday (Medellín time). Days until the next one (0 on the day:
- * it's out today), the weekday's name ("jueves" / "Thursday") and the date ("10 de
- * diciembre" / "10 December").
+ * When the next gem comes out (Medellín time): today on the week's own `from` day (it just
+ * came out), the day after the current week's `to` while that week runs (so a longer week, like the first one, counts to its real end), otherwise
+ * the next Thursday. Days until then (0 on the day: it's out today), the weekday's name
+ * ("jueves" / "Thursday") and the date ("17 de diciembre" / "17 December").
  */
-export function nextRelease(now: number, lang: "es" | "en") {
+export function nextRelease(now: number, lang: "es" | "en", week: JoyaWeek = joyaOculta) {
   const tz = "America/Bogota";
   const locale = lang === "es" ? "es-CO" : "en-GB";
-  const weekday = new Intl.DateTimeFormat("en-US", { timeZone: tz, weekday: "short" }).format(now);
-  const dow = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(weekday);
-  const days = (RELEASE_WEEKDAY - dow + 7) % 7;
-  const at = now + days * 24 * 3600_000;
+  const DAY = 24 * 3600_000;
+  // today's calendar day in Medellín, as a UTC midnight, so day differences are whole days
+  const ymd = new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
+  const today = Date.parse(`${ymd}T00:00:00Z`);
+  const start = week.from ? Date.parse(`${week.from}T00:00:00Z`) : NaN;
+  const end = week.to ? Date.parse(`${week.to}T00:00:00Z`) : NaN;
+  let days: number;
+  if (today === start) {
+    days = 0; // the week's gem came out today
+  } else if (!Number.isNaN(end) && today <= end) {
+    days = Math.round((end + DAY - today) / DAY);
+  } else {
+    const dow = new Date(today).getUTCDay();
+    days = (RELEASE_WEEKDAY - dow + 7) % 7;
+  }
+  // noon on the target day, so the weekday and date read right in Medellín
+  const at = today + days * DAY + 17 * 3600_000;
   const day = new Intl.DateTimeFormat(locale, { timeZone: tz, weekday: "long" }).format(at);
   const date = new Intl.DateTimeFormat(locale, { timeZone: tz, day: "numeric", month: "long" }).format(at);
   return { days, day, date };
