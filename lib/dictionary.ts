@@ -529,9 +529,8 @@ const es = {
     poll: {
       question: "¿Qué te pareció «{title}»?",
       why: "Tu voto nos ayuda a elegir y mejorar.",
-      good: "Buena",
-      fine: "Regular",
-      bad: "Mala",
+      bands: { low: "No me llega", mid: "Buena", high: "Palo" },
+      average: "promedio",
       votes: "{n} votos",
       yours: "Tu voto",
       thanks: "Gracias por votar.",
@@ -1158,9 +1157,8 @@ const en: Dict = {
     poll: {
       question: "What did you think of “{title}”?",
       why: "Your vote helps us pick and improve.",
-      good: "Good",
-      fine: "Fine",
-      bad: "Bad",
+      bands: { low: "Not feeling it", mid: "Good", high: "Banger" },
+      average: "average",
       votes: "{n} votes",
       yours: "Your vote",
       thanks: "Thanks for voting.",

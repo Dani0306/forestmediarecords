@@ -3,9 +3,19 @@
  * resolves to a plain result the component can show. Whether this browser already voted comes
  * from the server (its httpOnly cookie), which is also what enforces one vote.
  */
-export type Choice = "good" | "fine" | "bad";
-export const CHOICES: Choice[] = ["good", "fine", "bad"];
-export type Tally = Record<Choice, number>;
+/** A score from 1 to 10. */
+export type Choice = number;
+/** Ten counts: index 0 is score 1. */
+export type Tally = number[];
+
+/** The three bands the scores fall in: "No me llega" 1–3, "Buena" 4–7, "Palo" 8–10. */
+export const BANDS = [
+  { id: "low", from: 1, to: 3 },
+  { id: "mid", from: 4, to: 7 },
+  { id: "high", from: 8, to: 10 },
+] as const;
+export type BandId = (typeof BANDS)[number]["id"];
+export const bandOf = (score: number): BandId => (score <= 3 ? "low" : score <= 7 ? "mid" : "high");
 
 export type PollState = {
   configured: boolean;
