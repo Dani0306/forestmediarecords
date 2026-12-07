@@ -3,7 +3,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import { site } from "@/data/site";
-import { releases } from "@/data/releases";
 import { hasSupport } from "@/data/support";
 import { joyaLive, joyaOculta } from "@/data/joyaOculta";
 import { useLang, useNow } from "@/lib/i18n";
@@ -17,12 +16,10 @@ export default function SiteFooter() {
   const c = site.credits;
   const links = [
     ...(joyaLive(joyaOculta, now) ? [{ href: "/#joya", label: t.nav.joya }] : []),
-    ...(releases.length > 0 ? [{ href: "/#lanzamientos", label: t.nav.releases }] : []),
     { href: "/#agenda", label: t.nav.agenda },
     { href: "/#tendencia", label: t.nav.trending },
     { href: "/#artistas", label: t.nav.artists },
     { href: "/#streamers", label: t.nav.streamers },
-    { href: "/#forja", label: t.nav.forge },
     { href: "/#estudio", label: t.nav.studio },
     { href: "/#kick", label: t.nav.kick },
     { href: "/#demos", label: t.nav.demos },

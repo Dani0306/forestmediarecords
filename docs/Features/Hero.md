@@ -44,7 +44,7 @@ The hero now plays the team's new `poster.mov` (4K HEVC 10-bit, 10.5 s, flat log
 
 ## Shortcuts on the video hero (2026-10-26)
 So visitors find the key actions without covering the loop (`components/Hero.tsx`, copy in `hero.quick` and `hero.newMusic`):
-- A small pill above the title, "Nuevo en Spotify · Coronao · La Vuelta" (titles from `data/releases.ts`), links to `#lanzamientos`. Hidden when there are no releases.
+- A small pill above the title, "Nuevo en Spotify · Coronao · La Vuelta" (titles from `data/releases.ts`), links to `#lanzamientos` (since 2026-12-06, when [[Releases]] left the page: `#tendencia`, where F.M.R has its Spotify card). Hidden when there are no releases.
 - A hairline strip along the bottom edge, text only, no panels: Escucha lo nuevo, Ver la agenda, Mundial de Tiraderas, Reserva el estudio. Order is priority. Four columns from 768px; on phones a snap-scrolling row.
 - The existing "Forma parte" and YouTube buttons stay. The main-event takeover (when an event is on) has its own actions and does not show the strip.
 

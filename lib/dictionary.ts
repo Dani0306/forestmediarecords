@@ -8,11 +8,9 @@ const es = {
     agenda: "Agenda",
     tiraderas: "Tiraderas",
     trending: "Tendencia",
-    releases: "Lanzamientos",
     artists: "Artistas",
     streamers: "Streamers",
     studio: "Estudio",
-    forge: "La forja",
     kick: "Kick",
     demos: "Demos",
     support: "Apoyar",
@@ -81,6 +79,7 @@ const es = {
       studio: { tag: "Estudio", title: "Reserva el estudio" },
     },
   },
+  // "Así se forja una carrera" left the page on 2026-12-06; the chat assistant still answers from these steps
   forge: {
     title: "Así se forja una carrera",
     intro:
@@ -302,12 +301,6 @@ const es = {
     },
   },
   releases: {
-    title: "Lo nuevo",
-    caption: "Música de Forest Media Récords",
-    intro:
-      "Lo último que sale del sello, ya disponible en Spotify.",
-    list: "Lanzamientos recientes",
-    listen: "Escuchar en Spotify",
     explicit: "Contenido explícito",
     kinds: { single: "Sencillo" },
   },
@@ -640,11 +633,9 @@ const en: Dict = {
     agenda: "Agenda",
     tiraderas: "Tiraderas",
     trending: "Trending",
-    releases: "Releases",
     artists: "Artists",
     streamers: "Streamers",
     studio: "Studio",
-    forge: "The forge",
     kick: "Kick",
     demos: "Demos",
     support: "Support",
@@ -934,12 +925,6 @@ const en: Dict = {
     },
   },
   releases: {
-    title: "New music",
-    caption: "Music from Forest Media Récords",
-    intro:
-      "The latest out of the label, out now on Spotify.",
-    list: "Recent releases",
-    listen: "Listen on Spotify",
     explicit: "Explicit content",
     kinds: { single: "Single" },
   },

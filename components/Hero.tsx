@@ -34,7 +34,7 @@ const youtube = site.socials.find((s) => s.id === "youtube")?.url;
 
 /** The video hero's shortcuts: the actions worth finding in the first screen. Order is priority. */
 const QUICK = [
-  ...(releases.length > 0 ? [{ href: "#lanzamientos", id: "music" } as const] : []),
+  ...(releases.length > 0 ? [{ href: "#tendencia", id: "music" } as const] : []),
   { href: "#agenda", id: "agenda" },
   { href: "#tiraderas", id: "tiraderas" },
   { href: "#estudio", id: "studio" },
@@ -952,7 +952,7 @@ export default function Hero() {
         <div className="hero-exit lg:col-span-6 xl:col-span-7">
           {releases.length > 0 && (
             <a
-              href="#lanzamientos"
+              href="#tendencia"
               className="readout group mb-5 inline-flex min-h-11 max-w-full items-center gap-3 rounded-full border border-iron/25 bg-forge/55 py-1 pl-3 pr-4 text-[0.64rem] text-iron backdrop-blur-sm transition-colors hover:border-ember hover:text-white-heat"
             >
               <span aria-hidden="true" className="live-dot size-2 shrink-0 rounded-full bg-ember" />

@@ -1858,23 +1858,6 @@ a.follow-row:is(:hover, :focus-visible) .follow-cta {
   }
 }
 
-/* ── Releases: the record slides out of the sleeve ────────────────── */
-@layer components {
-  .vinyl {
-    width: 94%;
-    translate: 0 0;
-    transition:
-      translate 0.7s var(--ease-hammer),
-      rotate 1.2s var(--ease-hammer);
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .group:is(:hover, :focus-within) .vinyl {
-      translate: 22% 0;
-      rotate: 140deg;
-    }
-  }
-}
-
 /* ── Agenda: the heat rod ─────────────────────────────────────────
    The cold side (before "today") is there from the start; the heat wipes
    out from the needle as the rod scrolls in, and each notch drops in as the
