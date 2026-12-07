@@ -102,6 +102,7 @@ export const privacy: Record<"es" | "en", LegalDoc> = {
           "Envío de demos: nombre artístico, correo, ciudad, link a tu música y el mensaje que escribas.",
           "Reservas del estudio: nombre, correo, número de WhatsApp, servicio, fecha y franja horaria.",
           "Preferencias en tu navegador: el idioma elegido y tu decisión sobre cookies, guardados en el almacenamiento local de tu dispositivo.",
+          "Encuesta de la canción de la semana: tu respuesta (Buena, Regular o Mala) ligada a un identificador aleatorio de tu navegador, no a tu nombre. Para evitar votos automáticos guardamos una huella cifrada (hash) de tu dirección de red durante 8 días, nunca la dirección en sí.",
         ],
       },
       {
@@ -120,6 +121,7 @@ export const privacy: Record<"es" | "en", LegalDoc> = {
         title: "Cookies y almacenamiento local",
         body: [
           "El sitio guarda en tu navegador el idioma y tu elección sobre cookies; esto es necesario para que funcione como esperas.",
+          "Si votas en la encuesta de la canción de la semana, guardamos la cookie «fmr_voter» (un identificador aleatorio, durante un año) para que cada navegador vote una sola vez. Solo se crea cuando votas.",
           "Si aceptas todas las cookies, podríamos usar herramientas de medición para entender cómo se usa el sitio. Puedes cambiar tu decisión cuando quieras desde «Preferencias de cookies» en el pie de página.",
         ],
       },
@@ -196,6 +198,7 @@ export const privacy: Record<"es" | "en", LegalDoc> = {
           "Demo submissions: artist name, email, city, link to your music and your message.",
           "Studio bookings: name, email, WhatsApp number, service, date and time slot.",
           "Browser preferences: your chosen language and your cookie choice, kept in your device's local storage.",
+          "Song-of-the-week poll: your answer (Good, Fine or Bad) tied to a random identifier for your browser, not to your name. To stop automated votes we keep an encrypted fingerprint (hash) of your network address for 8 days, never the address itself.",
         ],
       },
       {
@@ -214,6 +217,7 @@ export const privacy: Record<"es" | "en", LegalDoc> = {
         title: "Cookies and local storage",
         body: [
           "The site stores your language and your cookie choice in your browser; this is needed for it to work as you expect.",
+          "If you vote in the song-of-the-week poll, we set the “fmr_voter” cookie (a random identifier, for one year) so each browser votes only once. It's created only when you vote.",
           "If you accept all cookies, we may use analytics tools to understand how the site is used. You can change your choice at any time from “Cookie preferences” in the footer.",
         ],
       },
