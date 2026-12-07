@@ -816,6 +816,111 @@ a {
   box-shadow: 0 6px 18px -8px rgb(255 90 17 / 0.7);
 }
 
+/* ── La joya oculta: one record pulled out of the crate ──────────────────
+   The week's sleeve stands in a steel crate. As the section scrolls in it is pulled
+   up out of the crate and its record rises out of the top; while the clip plays the
+   record turns and the sleeve casts an ember glow. The crate's front wall (the lip)
+   hides the sleeve's foot; the stage clips anything still inside the crate. */
+.joya-stage {
+  --sleeve: min(72vw, 22rem);
+  position: relative;
+  display: flex;
+  justify-content: center;
+  overflow: clip;
+  /* room above the sleeve for the divider, the lift and the rising record */
+  padding-top: calc(var(--sleeve) * 0.32 + 3rem);
+}
+.joya-sleeve {
+  flex: none;
+  width: var(--sleeve);
+}
+.joya-lift {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  transform: translateY(-1.5rem);
+}
+.joya-cover {
+  box-shadow:
+    0 0 0 1px rgb(236 230 218 / 0.1),
+    0 30px 60px -26px rgb(0 0 0 / 0.95);
+}
+.joya-stage[data-playing] .joya-cover {
+  box-shadow:
+    0 0 0 1px rgb(255 90 17 / 0.35),
+    0 30px 60px -22px rgb(255 90 17 / 0.6);
+}
+.joya-record {
+  translate: 0 -30%;
+}
+.joya-tab {
+  border-color: var(--color-ember);
+  background: var(--color-forge-3);
+  color: var(--color-glow);
+}
+/* the crate's front wall: a steel plate over the foot of the sleeve */
+.joya-lip {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 2;
+  height: calc(var(--sleeve) * 0.3);
+  border-top: 1px solid var(--color-anvil);
+  border-radius: 3px 3px 0 0;
+  box-shadow:
+    inset 0 1px 0 rgb(236 230 218 / 0.08),
+    0 -18px 30px -18px rgb(0 0 0 / 0.9);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .joya-cover {
+    transition: box-shadow 0.4s var(--ease-hammer);
+  }
+  .joya-spin {
+    animation: spin 1.8s linear infinite paused;
+  }
+  .joya-stage[data-playing] .joya-spin {
+    animation-play-state: running;
+  }
+  /* release day (Thursday): the new gem is out, the heat bar flickers like a live event */
+  .joya-live {
+    animation: hw-flicker 2.4s steps(1) infinite;
+  }
+  /* pulled out as the section scrolls in: the sleeve rises from inside the crate,
+     then the record slides up out of it */
+  @supports (animation-timeline: view()) {
+    .joya-lift {
+      animation: joya-pull linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+    .joya-record {
+      animation: joya-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 45% cover 50%;
+    }
+  }
+}
+@keyframes joya-pull {
+  from {
+    transform: translateY(55%);
+  }
+  85% {
+    transform: translateY(calc(-1.5rem - 6px));
+  }
+  to {
+    transform: translateY(-1.5rem);
+  }
+}
+@keyframes joya-rise {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 -30%;
+  }
+}
+
 /* ── Team ("Nuestro equipo"): touchmarks, the tab rail and the plate ──
    A touchmark is the smith's mark: initials in a square die with an inner
    bevel, cold at rest. It heats (ember edge, glow letters, a low ember glow)

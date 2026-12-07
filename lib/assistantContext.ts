@@ -8,6 +8,7 @@ import { streamers } from "@/data/streamers";
 import { cantina, cantinaStart } from "@/data/cantina";
 import { formatCOP, services, slots, slotsSample } from "@/data/studio";
 import { hasBreb, hasPaypal, hasSupport, support } from "@/data/support";
+import { joyaLive, joyaOculta, nextRelease, weekLabel } from "@/data/joyaOculta";
 import { teamMembers } from "@/data/team";
 import { tiraderas as T } from "@/data/tiraderas";
 import { dictionaries } from "@/lib/dictionary";
@@ -195,6 +196,26 @@ function streamersInfo() {
         .join("\n"),
     ),
   );
+}
+
+function joyaInfo(now: number) {
+  const w = joyaOculta;
+  const s = w.song;
+  if (!s) return "";
+  const intro =
+    "- Una canción elegida por el equipo, de uno de nuestros artistas (Lentino, RS el Italiano o Leykan), que vale la pena escuchar. Sale cada jueves, en la segunda sección del sitio (#joya): ahí se escucha un fragmento y la completa en Spotify.";
+  if (!joyaLive(w, now)) {
+    const { day, date } = nextRelease(now, "es");
+    return section("La joya oculta de la semana", [
+      intro,
+      `- La próxima sale el ${day} ${date}. Todavía es sorpresa: no digas cuál es ni de quién.`,
+    ]);
+  }
+  const name = artists.find((a) => a.slug === s.artist)?.name ?? s.artist;
+  return section(`La joya oculta de esta semana (${weekLabel(w, "es")})`, [
+    intro,
+    `- Esta semana: ${name}, «${s.title}».${s.spotify ? ` Spotify: ${s.spotify}` : ""}${s.youtube ? ` YouTube: ${s.youtube}` : ""}${s.note ? ` La historia: ${s.note.es}` : ""}`,
+  ]);
 }
 
 function teamInfo() {
@@ -403,6 +424,7 @@ export function buildAssistantContext(now: Date = new Date()) {
     studio(),
     supportInfo(),
     demos(),
+    joyaInfo(ms),
     teamInfo(),
     developer(),
     contact(),

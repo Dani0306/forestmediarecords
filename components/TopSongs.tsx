@@ -1,11 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { artists } from "@/data/artists";
 import type { Heat } from "@/data/events";
 import { topSongs, type TopSide, type TopSong } from "@/data/topSongs";
 import { useLang } from "@/lib/i18n";
+import { usePreviewPlayer } from "@/lib/usePreviewPlayer";
 import { ArrowUpRight, Pause, Play, Spotify, YouTube } from "./icons";
 
 const SLOTS = 3;
@@ -15,7 +16,7 @@ const HEAT: Heat[] = ["white", "hot", "warm"];
 type Player = {
   playing: string | null;
   toggle: (key: string, song: TopSong) => void;
-  bar: (key: string) => (el: HTMLSpanElement | null) => void;
+  bar: (key: string) => (el: HTMLElement | null) => void;
 };
 
 /**
@@ -369,65 +370,17 @@ function Band({ side, index, player }: { side: TopSide; index: number; player: P
 /** Lo más escuchado: each artist's three most played songs, both artists on one scroll. */
 export default function TopSongs({ sides = topSongs }: { sides?: TopSide[] }) {
   const { t } = useLang();
-  const [playing, setPlaying] = useState<string | null>(null);
-  const audio = useRef<HTMLAudioElement | null>(null);
-  const loading = useRef<string | null>(null);
-  const bars = useRef(new Map<string, HTMLSpanElement>());
-
-  // one audio element for every preview; it stops when the page hides or the section unmounts
-  useEffect(() => {
-    const a = new Audio();
-    a.preload = "none";
-    audio.current = a;
-    const on = () => setPlaying(loading.current);
-    const off = () => setPlaying(null);
-    a.addEventListener("play", on);
-    a.addEventListener("pause", off);
-    a.addEventListener("ended", off);
-    const hide = () => document.hidden && a.pause();
-    document.addEventListener("visibilitychange", hide);
-    return () => {
-      a.pause();
-      a.removeEventListener("play", on);
-      a.removeEventListener("pause", off);
-      a.removeEventListener("ended", off);
-      document.removeEventListener("visibilitychange", hide);
-    };
-  }, []);
-
-  // the playing song's heat line follows playback (transform only)
-  useEffect(() => {
-    if (!playing) return;
-    let raf = 0;
-    const tick = () => {
-      const a = audio.current;
-      const el = bars.current.get(playing);
-      if (a && el && a.duration) el.style.transform = `scaleX(${a.currentTime / a.duration})`;
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [playing]);
+  // one player for every preview on the page (shared with "La joya oculta")
+  const { playing, toggle, bar } = usePreviewPlayer();
 
   if (!sides.some((s) => s.songs.length > 0)) return null;
 
   const player: Player = {
     playing,
     toggle: (key, song) => {
-      const a = audio.current;
-      if (!a || !song.preview) return;
-      if (playing === key) {
-        a.pause();
-        return;
-      }
-      loading.current = key;
-      a.setAttribute("src", song.preview);
-      a.play().catch(() => setPlaying(null));
+      if (song.preview) toggle(key, song.preview);
     },
-    bar: (key) => (el) => {
-      if (el) bars.current.set(key, el);
-      else bars.current.delete(key);
-    },
+    bar,
   };
 
   const names = sides.map((s) => artists.find((a) => a.slug === s.artist)?.name ?? s.artist);

@@ -5,6 +5,7 @@ import FollowUs from "@/components/FollowUs";
 import FuturasPromesas from "@/components/FuturasPromesas";
 import ForgeProcess from "@/components/ForgeProcess";
 import Hero from "@/components/Hero";
+import JoyaOculta from "@/components/JoyaOculta";
 import KickSection from "@/components/KickSection";
 import Releases from "@/components/Releases";
 import Roster from "@/components/Roster";
@@ -23,6 +24,7 @@ export default function Home() {
       <SiteNav />
       <main id="main">
         <Hero />
+        <JoyaOculta />
         <Releases />
         <Tiraderas />
         <FuturasPromesas />
