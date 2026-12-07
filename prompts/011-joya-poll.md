@@ -90,6 +90,12 @@ Under "La joya oculta de esta semana", visitors rate the week's song with one ta
   - bad week or choice 400, a huge body 413, the honeypot 200 without counting;
   - the network cap's first 429 at the 31st vote, while another network still votes.
 
+## Changes after release (2026-12-07, team)
+- Scale: a score from **1 to 10** in three bands: "No me llega" 1–3 (cold), "Buena" 4–7 (warm), "Palo" 8–10 (white hot). EN: "Not feeling it", "Good", "Banger". It replaces Buena · Regular · Mala, which the team found too harsh.
+- Results: the average out of 10 plus the split by band, with "Tu voto: N".
+- Keys moved to `joya:v2:<week>:…`, so the earlier test votes are ignored.
+- Setup note: the Vercel connection must have an **empty custom prefix**, or the variables get names the site doesn't read.
+
 ## Security, privacy and money
 - Secrets stay on the server: the KV URL and token are already in `.env.example`, and nothing new goes in `NEXT_PUBLIC_`.
 - The route validates and caps everything: body size, `week` equal to the live week, `choice` in the allowed set, honeypot.

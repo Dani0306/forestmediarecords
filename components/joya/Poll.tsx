@@ -3,26 +3,28 @@
 import { useEffect, useId, useState } from "react";
 import type { Heat } from "@/data/events";
 import { useLang } from "@/lib/i18n";
-import { CHOICES, loadPoll, sendVote, type Choice, type Tally } from "@/lib/joyaVote";
+import { BANDS, bandOf, loadPoll, sendVote, type BandId, type Tally } from "@/lib/joyaVote";
 
 export type PollForced = "open" | "sending" | "voted" | "already" | "error" | "limit";
 
-/** Heat is state: the best answer burns brightest, the worst sits cold. */
-const HEAT: Record<Choice, Heat> = { good: "white", fine: "warm", bad: "cold" };
-const SAMPLE: Tally = { good: 41, fine: 12, bad: 3 };
+/** Heat is state: "Palo" burns brightest, "No me llega" sits cold. */
+const HEAT: Record<BandId, Heat> = { low: "cold", mid: "warm", high: "white" };
+/** Preview numbers (index 0 = score 1). */
+const SAMPLE: Tally = [1, 0, 2, 1, 3, 4, 6, 9, 12, 8];
 
 type Phase = "hidden" | "vote" | "sending" | "results";
 type Notice = null | "thanks" | "already" | "error" | "limit";
 
 /**
- * The song-of-the-week poll: "¿Qué te pareció «…»?" with Buena · Regular · Mala, one tap to vote,
- * one vote per browser (enforced on the server, app/api/joya-vote/route.ts). After voting the
- * visitor sees how everyone voted; before, the results stay hidden so they don't sway anyone.
- * Not rendered until the store is configured and the week's song is out. `forced` previews a
- * state on /preview/joya-oculta (?poll=…).
+ * The song-of-the-week poll: "¿Qué te pareció «…»?" scored 1 to 10, the numbers grouped under
+ * their bands ("No me llega" 1–3, "Buena" 4–7, "Palo" 8–10; the team's scale, 2026-12-07).
+ * One tap votes, one vote per browser (enforced on the server, app/api/joya-vote/route.ts).
+ * After voting: the average out of 10, how the votes split across the bands, and the visitor's
+ * own score. Before voting the results stay hidden so they don't sway anyone. Not rendered until
+ * the store is configured and the week's song is out. `forced` previews a state (?poll=…).
  */
 export default function Poll({ week, title, forced }: { week: string; title: string; forced?: PollForced }) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const p = t.joya.poll;
   const id = useId();
   const [phase, setPhase] = useState<Phase>(
@@ -31,7 +33,7 @@ export default function Poll({ week, title, forced }: { week: string; title: str
   const [notice, setNotice] = useState<Notice>(
     forced === "voted" ? "thanks" : forced === "already" || forced === "error" || forced === "limit" ? forced : null,
   );
-  const [voted, setVoted] = useState<Choice | null>(forced === "voted" || forced === "already" || forced === "sending" ? "good" : null);
+  const [voted, setVoted] = useState<number | null>(forced === "voted" || forced === "already" || forced === "sending" ? 9 : null);
   const [tally, setTally] = useState<Tally>(SAMPLE);
   const [grown, setGrown] = useState(Boolean(forced));
 
@@ -62,12 +64,12 @@ export default function Poll({ week, title, forced }: { week: string; title: str
 
   if (phase === "hidden") return null;
 
-  const vote = async (choice: Choice) => {
+  const vote = async (score: number) => {
     if (phase !== "vote") return;
-    setVoted(choice);
+    setVoted(score);
     setPhase("sending");
     setNotice(null);
-    const res = await sendVote(week, choice);
+    const res = await sendVote(week, score);
     if (res.status === "ok" || res.status === "already") {
       setVoted(res.voted);
       setTally(res.tally);
@@ -80,8 +82,11 @@ export default function Poll({ week, title, forced }: { week: string; title: str
     }
   };
 
-  const total = tally.good + tally.fine + tally.bad;
-  const pct = (c: Choice) => (total ? Math.round((tally[c] / total) * 100) : 0);
+  const total = tally.reduce((a, b) => a + b, 0);
+  const average = total ? tally.reduce((sum, n, i) => sum + n * (i + 1), 0) / total : 0;
+  const bandCount = (from: number, to: number) => tally.slice(from - 1, to).reduce((a, b) => a + b, 0);
+  const pct = (n: number) => (total ? Math.round((n / total) * 100) : 0);
+  const number = (n: number) => new Intl.NumberFormat(lang === "es" ? "es-CO" : "en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(n);
   const question = p.question.replace("{title}", title);
 
   return (
@@ -93,22 +98,36 @@ export default function Poll({ week, title, forced }: { week: string; title: str
 
       {phase === "results" ? (
         <div role="status" className="mt-5">
-          <ul>
-            {CHOICES.map((c) => (
-              <li key={c} data-heat={HEAT[c]} className="flex items-center gap-4 border-b border-iron/10 py-2.5">
-                <span className="w-24 shrink-0">
-                  <span className="stencil block text-[1.15rem] leading-none text-iron [--wdth:82]">{p[c]}</span>
-                  {voted === c && <span className="readout mt-1 block text-[0.56rem] text-glow">{p.yours}</span>}
-                </span>
-                <span aria-hidden="true" className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-anvil">
-                  <span
-                    className="heat-bar absolute inset-0 origin-left rounded-full motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-[var(--ease-hammer)]"
-                    style={{ transform: `scaleX(${grown ? pct(c) / 100 : 0})` }}
-                  />
-                </span>
-                <span className="readout w-12 shrink-0 text-right text-[0.8rem] tracking-normal text-iron">{pct(c)}%</span>
-              </li>
-            ))}
+          {/* the average, out of 10, in the heat of its band */}
+          <p data-heat={HEAT[bandOf(Math.round(average) || 1)]} className="flex items-baseline gap-3">
+            <span className="readout text-[2.25rem] leading-none tracking-normal" style={{ color: "var(--h)" }}>
+              {number(average)}
+            </span>
+            <span className="readout text-[0.7rem] text-steel">/ 10 · {p.average}</span>
+          </p>
+          <ul className="mt-4">
+            {[...BANDS].reverse().map((b) => {
+              const n = bandCount(b.from, b.to);
+              const mine = voted !== null && bandOf(voted) === b.id;
+              return (
+                <li key={b.id} data-heat={HEAT[b.id]} className="flex items-center gap-4 border-b border-iron/10 py-2.5">
+                  <span className="w-32 shrink-0">
+                    <span className="stencil block text-[1.1rem] leading-none text-iron [--wdth:82]">{p.bands[b.id]}</span>
+                    <span className="readout mt-1 block text-[0.56rem] text-steel">
+                      {b.from}–{b.to}
+                      {mine && voted !== null && <span className="text-glow"> · {p.yours}: {voted}</span>}
+                    </span>
+                  </span>
+                  <span aria-hidden="true" className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-anvil">
+                    <span
+                      className="heat-bar absolute inset-0 origin-left rounded-full motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-[var(--ease-hammer)]"
+                      style={{ transform: `scaleX(${grown ? pct(n) / 100 : 0})` }}
+                    />
+                  </span>
+                  <span className="readout w-12 shrink-0 text-right text-[0.8rem] tracking-normal text-iron">{pct(n)}%</span>
+                </li>
+              );
+            })}
           </ul>
           <p className="readout mt-3 text-[0.62rem] text-steel">
             {p.votes.replace("{n}", String(total))}
@@ -118,25 +137,38 @@ export default function Poll({ week, title, forced }: { week: string; title: str
         </div>
       ) : (
         <>
-          <div className="mt-4 grid grid-cols-3 gap-2">
-            {CHOICES.map((c) => {
-              const chosen = voted === c;
+          {/* the ten scores under their bands: stacked on phones, one row of ten from 640px */}
+          <div className="mt-4 flex flex-col gap-3 sm:grid sm:grid-cols-10 sm:gap-x-1.5">
+            {BANDS.map((b) => {
+              const size = b.to - b.from + 1;
               return (
-                <button
-                  key={c}
-                  type="button"
-                  data-heat={HEAT[c]}
-                  onClick={() => void vote(c)}
-                  disabled={phase === "sending"}
-                  aria-pressed={chosen}
-                  className={`flex min-h-16 cursor-pointer flex-col items-center justify-center gap-2 rounded-[3px] border px-2 py-3 transition-colors disabled:cursor-default ${
-                    chosen ? "border-ember" : "border-anvil hover:border-ember/70"
-                  } ${phase === "sending" && !chosen ? "opacity-50" : ""}`}
-                  style={chosen ? { background: "color-mix(in oklab, var(--h) 12%, transparent)" } : undefined}
-                >
-                  <span className="stencil text-[1.25rem] leading-none text-iron [--wdth:82]">{p[c]}</span>
-                  <span aria-hidden="true" className="heat-bar block h-1.5 w-8 rounded-full" />
-                </button>
+                <div key={b.id} data-heat={HEAT[b.id]} className={size === 4 ? "sm:col-span-4" : "sm:col-span-3"}>
+                  <p className="readout mb-1.5 flex items-center gap-2 text-[0.6rem] text-iron/85">
+                    <span aria-hidden="true" className="heat-bar block h-1 w-5 rounded-full" />
+                    {p.bands[b.id]}
+                  </p>
+                  <div className={`grid gap-1.5 ${size === 4 ? "grid-cols-4" : "grid-cols-3"}`}>
+                    {Array.from({ length: size }, (_, k) => b.from + k).map((n) => {
+                      const chosen = voted === n;
+                      return (
+                        <button
+                          key={n}
+                          type="button"
+                          onClick={() => void vote(n)}
+                          disabled={phase === "sending"}
+                          aria-pressed={chosen}
+                          aria-label={`${n} · ${p.bands[b.id]}`}
+                          className={`stencil grid min-h-12 cursor-pointer place-items-center rounded-[3px] border text-[1.35rem] leading-none text-iron transition-colors [--wdth:72] disabled:cursor-default ${
+                            chosen ? "border-ember" : "border-anvil hover:border-ember/70"
+                          } ${phase === "sending" && !chosen ? "opacity-50" : ""}`}
+                          style={chosen ? { background: "color-mix(in oklab, var(--h) 14%, transparent)" } : undefined}
+                        >
+                          {n}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
               );
             })}
           </div>

@@ -16,3 +16,6 @@ Scale: Buena · Regular · Mala (the team's choice over 1–5, 0–10 and like/d
 
 ## Consequences
 A different browser or a private window can vote again; that limit is stated in the code and here. Needs the Upstash store connected in Vercel; without it the poll is hidden. Privacy text lists the cookie, the hashed address and the vote. Cost: about 6 store commands per vote, inside the free tier (500K a month).
+
+## Update 2026-12-07
+The scale changed at the team's request from Buena · Regular · Mala to a score from 1 to 10 in three bands ("No me llega" 1–3, "Buena" 4–7, "Palo" 8–10). The one-vote rule is unchanged; scores are stored under new `joya:v2:` keys.

@@ -102,7 +102,7 @@ export const privacy: Record<"es" | "en", LegalDoc> = {
           "Envío de demos: nombre artístico, correo, ciudad, link a tu música y el mensaje que escribas.",
           "Reservas del estudio: nombre, correo, número de WhatsApp, servicio, fecha y franja horaria.",
           "Preferencias en tu navegador: el idioma elegido y tu decisión sobre cookies, guardados en el almacenamiento local de tu dispositivo.",
-          "Encuesta de la canción de la semana: tu respuesta (Buena, Regular o Mala) ligada a un identificador aleatorio de tu navegador, no a tu nombre. Para evitar votos automáticos guardamos una huella cifrada (hash) de tu dirección de red durante 8 días, nunca la dirección en sí.",
+          "Encuesta de la canción de la semana: tu nota del 1 al 10 ligada a un identificador aleatorio de tu navegador, no a tu nombre. Para evitar votos automáticos guardamos una huella cifrada (hash) de tu dirección de red durante 8 días, nunca la dirección en sí.",
         ],
       },
       {
@@ -198,7 +198,7 @@ export const privacy: Record<"es" | "en", LegalDoc> = {
           "Demo submissions: artist name, email, city, link to your music and your message.",
           "Studio bookings: name, email, WhatsApp number, service, date and time slot.",
           "Browser preferences: your chosen language and your cookie choice, kept in your device's local storage.",
-          "Song-of-the-week poll: your answer (Good, Fine or Bad) tied to a random identifier for your browser, not to your name. To stop automated votes we keep an encrypted fingerprint (hash) of your network address for 8 days, never the address itself.",
+          "Song-of-the-week poll: your score from 1 to 10 tied to a random identifier for your browser, not to your name. To stop automated votes we keep an encrypted fingerprint (hash) of your network address for 8 days, never the address itself.",
         ],
       },
       {

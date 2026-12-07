@@ -3,7 +3,9 @@ import { cookies } from "next/headers";
 import { joyaLive, joyaOculta } from "@/data/joyaOculta";
 
 /**
- * The song-of-the-week poll ("Buena · Regular · Mala"): one vote per browser per song.
+ * The song-of-the-week poll: a score from 1 to 10 ("No me llega" 1–3, "Buena" 4–7, "Palo" 8–10),
+ * one vote per browser per song. Since 2026-12-07 (was Buena · Regular · Mala; those test votes
+ * stay under the old keys and are ignored: scores live under `joya:v2:…`).
  *
  * Environment (Vercel → Settings → Environment Variables), the same store as /api/winners:
  *   KV_REST_API_URL, KV_REST_API_TOKEN   from an Upstash Redis database (Vercel → Storage → Upstash)
@@ -12,7 +14,7 @@ import { joyaLive, joyaOculta } from "@/data/joyaOculta";
  *
  * How "once" is enforced (prompts/011-joya-poll.md):
  * - the first vote sets `fmr_voter`, a random id in an httpOnly cookie (a year); the vote is stored
- *   as `joya:<week>:voter:<id>` with SET NX, so the same browser can't vote twice (409 + results);
+ *   as `joya:v2:<week>:voter:<id>` with SET NX, so the same browser can't vote twice (409 + results);
  * - a backstop against scripts: at most VOTES_PER_NETWORK new votes per network per week, counted
  *   under a SHA-256 of the address plus the week (the raw address is never stored);
  * - the honeypot field `website` must be empty.
@@ -24,8 +26,11 @@ const TOKEN = process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TO
 
 const COOKIE = "fmr_voter";
 const ID = /^[0-9a-f-]{36}$/;
-const CHOICES = ["good", "fine", "bad"] as const;
-type Choice = (typeof CHOICES)[number];
+/** A whole score from 1 to 10, or null. */
+const scoreOf = (v: unknown) => {
+  const n = typeof v === "string" ? Number(v) : v;
+  return typeof n === "number" && Number.isInteger(n) && n >= 1 && n <= 10 ? n : null;
+};
 const VOTES_PER_NETWORK = 30;
 const DAY = 24 * 3600;
 const VOTER_TTL = 60 * DAY;
@@ -53,21 +58,21 @@ async function pipeline(commands: (string | number)[][]): Promise<unknown[]> {
   });
 }
 
-/** HGETALL answers a flat [field, value, …] list; turn it into counts for the three choices. */
+/** HGETALL answers a flat [field, value, …] list; turn it into ten counts (index 0 = score 1). */
 function tallyOf(flat: unknown) {
-  const tally: Record<Choice, number> = { good: 0, fine: 0, bad: 0 };
+  const tally = Array.from({ length: 10 }, () => 0);
   if (Array.isArray(flat)) {
     for (let i = 0; i + 1 < flat.length; i += 2) {
-      const k = flat[i] as Choice;
-      if (CHOICES.includes(k)) tally[k] = Math.max(0, Number(flat[i + 1]) || 0);
+      const score = scoreOf(flat[i]);
+      if (score) tally[score - 1] = Math.max(0, Number(flat[i + 1]) || 0);
     }
   }
-  return { tally, total: tally.good + tally.fine + tally.bad };
+  return { tally, total: tally.reduce((a, b) => a + b, 0) };
 }
 
 const keys = (week: string, voter?: string) => ({
-  voter: `joya:${week}:voter:${voter}`,
-  tally: `joya:${week}:tally`,
+  voter: `joya:v2:${week}:voter:${voter}`,
+  tally: `joya:v2:${week}:tally`,
 });
 
 /** The poll is open for the week whose song is live right now. */
@@ -88,8 +93,9 @@ export async function GET(request: Request) {
       ["GET", k.voter],
       ["HGETALL", k.tally],
     ]);
-    if (typeof voted !== "string") return json({ configured: true, open: true, voted: null });
-    return json({ configured: true, open: true, voted, ...tallyOf(flat) });
+    const score = scoreOf(voted);
+    if (!score) return json({ configured: true, open: true, voted: null });
+    return json({ configured: true, open: true, voted: score, ...tallyOf(flat) });
   } catch (err) {
     console.error("[joya-vote] reading the poll failed", err instanceof Error ? err.message : err);
     return json({ configured: true, open: true, voted: null });
@@ -111,8 +117,8 @@ export async function POST(request: Request) {
   if (typeof body.website === "string" && body.website.trim()) return json({ ok: true });
 
   const week = typeof body.week === "string" ? body.week : null;
-  const choice = body.choice as Choice;
-  if (!isOpen(week) || !CHOICES.includes(choice)) return json({ ok: false }, 400);
+  const score = scoreOf(body.choice);
+  if (!isOpen(week) || !score) return json({ ok: false }, 400);
 
   const jar = await cookies();
   const existing = jar.get(COOKIE)?.value;
@@ -131,8 +137,8 @@ export async function POST(request: Request) {
       ["GET", k.voter],
       ["HGETALL", k.tally],
     ]);
-    if (typeof previous === "string") {
-      return json({ ok: false, already: true, voted: previous, ...tallyOf(flatBefore) }, 409);
+    if (scoreOf(previous)) {
+      return json({ ok: false, already: true, voted: scoreOf(previous), ...tallyOf(flatBefore) }, 409);
     }
 
     // 2. the per-network backstop against scripts
@@ -143,19 +149,19 @@ export async function POST(request: Request) {
     if (Number(count) > VOTES_PER_NETWORK) return json({ ok: false, limit: true }, 429);
 
     // 3. take the vote only if this browser hasn't (SET NX also settles two taps racing), then count it
-    const [set] = await pipeline([["SET", k.voter, choice, "NX", "EX", VOTER_TTL]]);
+    const [set] = await pipeline([["SET", k.voter, score, "NX", "EX", VOTER_TTL]]);
     if (set !== "OK") {
       const [voted, flat] = await pipeline([
         ["GET", k.voter],
         ["HGETALL", k.tally],
       ]);
-      return json({ ok: false, already: true, voted, ...tallyOf(flat) }, 409);
+      return json({ ok: false, already: true, voted: scoreOf(voted), ...tallyOf(flat) }, 409);
     }
     const [, flat] = await pipeline([
-      ["HINCRBY", k.tally, choice, 1],
+      ["HINCRBY", k.tally, score, 1],
       ["HGETALL", k.tally],
     ]);
-    return json({ ok: true, voted: choice, ...tallyOf(flat) });
+    return json({ ok: true, voted: score, ...tallyOf(flat) });
   } catch (err) {
     console.error("[joya-vote] saving a vote failed", err instanceof Error ? err.message : err);
     return json({ ok: false }, 503);
