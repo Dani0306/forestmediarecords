@@ -24,7 +24,7 @@ import { streamers } from "./streamers";
  *   someone: ask the team for it.
  */
 
-export const TEAM_GROUPS = ["direccion", "artistas", "produccion", "streaming", "desarrollo"] as const;
+export const TEAM_GROUPS = ["direccion", "artistas", "produccion", "streaming", "estrategia", "desarrollo"] as const;
 export type TeamGroup = (typeof TEAM_GROUPS)[number];
 export type TeamTag = "founder" | "cofounder";
 export type TeamFactKey = "born" | "origin" | "raised" | "base" | "city" | "genres" | "areas" | "joined";
@@ -115,6 +115,30 @@ const entries: Entry[] = [
   { from: "artist", slug: "lowkey", fullName: "Ian Martínez", mark: "LW", group: "artistas" },
   { from: "artist", slug: "nikosan", fullName: "Nicolás Lozano", mark: "NK", group: "produccion" },
   { from: "streamer", slug: "trianiss", mark: "TR", group: "streaming" },
+  {
+    from: "own",
+    key: "jose-chaverra",
+    name: "Jose Manuel Chaverra",
+    mark: "JC",
+    group: "estrategia",
+    role: { es: "Estrategia e investigación", en: "Strategy and research" },
+    facts: {
+      areas: {
+        es: "Investigación de mercado · Tendencias · Estrategia creativa · Inteligencia artificial",
+        en: "Market research · Trends · Creative strategy · Artificial intelligence",
+      },
+    },
+    bio: {
+      es: [
+        "Jose Manuel Chaverra es estudiante de Psicología con conocimientos en administración de empresas, interesado en la investigación, la innovación y el desarrollo estratégico de proyectos dentro de la industria musical. Se caracteriza por tener una visión creativa y analítica, con interés en comprender el comportamiento de las audiencias, identificar oportunidades de crecimiento y desarrollar ideas que fortalezcan la identidad y el posicionamiento de las marcas.",
+        "En el área de Estrategia e Investigación apoya los procesos de investigación de mercado, el análisis de tendencias, la identificación de oportunidades de crecimiento y el desarrollo de estrategias creativas para fortalecer el posicionamiento de Forest Media Récords y sus artistas. También apoya la exploración de nuevas herramientas tecnológicas y soluciones de inteligencia artificial para optimizar procesos internos y potenciar el desarrollo de la compañía.",
+      ],
+      en: [
+        "Jose Manuel Chaverra is a Psychology student with a background in business administration, interested in research, innovation and the strategic development of projects in the music industry. He brings a creative, analytical outlook, with an interest in understanding how audiences behave, spotting opportunities for growth and developing ideas that strengthen the identity and positioning of brands.",
+        "In Strategy and Research he supports market research, trend analysis, the search for growth opportunities and the creative strategies that strengthen the positioning of Forest Media Récords and its artists. He also helps explore new technology tools and artificial intelligence solutions to streamline internal processes and drive the company's development.",
+      ],
+    },
+  },
   {
     from: "developer",
     mark: site.credits.initials,
