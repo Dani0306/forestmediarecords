@@ -5,7 +5,8 @@ import { artists } from "@/data/artists";
 import { joyaOculta, weekLabel } from "@/data/joyaOculta";
 
 /**
- * The song of the week as a 1080×1920 Instagram story ("La joya de la semana en FMR"),
+ * The song of the week as a 1080×1920 Instagram story, headed by the poll's question
+ * ("¿Ya calificaste la canción de la semana en FMR?"),
  * made at build time from `data/joyaOculta.ts`, one per language: /joya/story/es and
  * /joya/story/en. Static (prerendered with generateStaticParams), so a new week's story
  * comes with the deploy that publishes the song and no function runs per request.
@@ -39,8 +40,8 @@ const C = {
 };
 
 const COPY = {
-  es: { title: "La joya de la semana", on: "en FMR", listen: "Escúchala en Spotify" },
-  en: { title: "Song of the week", on: "on FMR", listen: "Listen on Spotify" },
+  es: { ask: ["¿Ya calificaste la", "canción de la semana"], on: "en FMR?", gem: "La joya", listen: "Escúchala en Spotify" },
+  en: { ask: ["Have you rated", "the song of the week"], on: "on FMR?", gem: "The gem", listen: "Listen on Spotify" },
 };
 
 const fontsDir = join(process.cwd(), "assets/fonts");
@@ -105,8 +106,11 @@ export async function GET(_req: Request, { params }: RouteContext<"/joya/story/[
             <img src={logo} width={60} height={60} alt="" />
             <span style={{ fontSize: 22, letterSpacing: 4, color: C.steel }}>FORESTMEDIARECORDS.COM</span>
           </div>
-          <div style={{ display: "flex", marginTop: 34, fontFamily: "Saira Stencil", fontSize: 116, lineHeight: 0.86 }}>
-            {t.title.toUpperCase()}
+          {/* the question, in two set lines so it never wraps on its own */}
+          <div style={{ display: "flex", flexDirection: "column", marginTop: 34, fontFamily: "Saira Stencil", fontSize: 112, lineHeight: 0.96 }}>
+            {t.ask.map((line) => (
+              <span key={line}>{line.toUpperCase()}</span>
+            ))}
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 24, marginTop: 16 }}>
             <span style={{ fontFamily: "Saira Stencil", fontSize: 84, lineHeight: 0.86, color: C.glow }}>
@@ -122,7 +126,9 @@ export async function GET(_req: Request, { params }: RouteContext<"/joya/story/[
             />
           </div>
           {week && (
-            <span style={{ marginTop: 28, fontSize: 24, letterSpacing: 3, color: C.steel }}>{week.toUpperCase()}</span>
+            <span style={{ marginTop: 28, fontSize: 24, letterSpacing: 3, color: C.steel }}>
+              {`${t.gem} · ${week}`.toUpperCase()}
+            </span>
           )}
         </div>
 
