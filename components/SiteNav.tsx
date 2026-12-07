@@ -3,7 +3,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { releases } from "@/data/releases";
 import { hasSupport } from "@/data/support";
 import { useLang } from "@/lib/i18n";
 import type { Lang } from "@/lib/dictionary";
@@ -37,7 +36,6 @@ export default function SiteNav() {
   const [open, setOpen] = useState(false);
 
   const links = [
-    ...(releases.length > 0 ? [{ href: "/#lanzamientos", label: t.nav.releases }] : []),
     // the tournament's grand final is the second-biggest thing on: it sits right after the song
     { href: "/#tiraderas", label: t.nav.tiraderas },
     { href: "/#agenda", label: t.nav.agenda },
@@ -104,9 +102,7 @@ export default function SiteNav() {
                   ? "hidden min-[1600px]:block"
                   : l.href === "/#estudio" || l.href === "/#kick"
                     ? "hidden min-[1440px]:block"
-                    : l.href === "/#lanzamientos"
-                      ? "hidden xl:block"
-                      : undefined
+                    : undefined
               }
             >
               <Link

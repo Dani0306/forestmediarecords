@@ -6,11 +6,14 @@ import { editions } from "@/data/kick";
 import { hasKick, site } from "@/data/site";
 import { streamers } from "@/data/streamers";
 import { formatCountdown, formatDateParts, useLang, useNow } from "@/lib/i18n";
+import FuturasPromesasBoard, { FP_EDITION_ID } from "./FuturasPromesas";
 import { ArrowUpRight, Broadcast, Instagram } from "./icons";
 
 /**
- * Kick: the latest showcase leads (its posters, pinned like prints over a
- * blurred glow of the lead poster), then upcoming streams and the channel.
+ * "Lo más reciente en Kick": the latest event on Kick leads, over a blurred glow of its lead
+ * poster, then upcoming streams and the channels. While the latest edition in `data/kick.ts`
+ * is Futuras Promesas 4, its full case board leads (components/FuturasPromesas.tsx; its own
+ * section came off the page on 2026-12-06); any newer edition gets the poster showcase.
  */
 export default function KickSection() {
   const { t, lang } = useLang();
@@ -103,7 +106,13 @@ export default function KickSection() {
           </div>
         </div>
 
-        {ed && lead && (
+        {ed?.id === FP_EDITION_ID && (
+          <div className="mt-16 lg:mt-24">
+            <FuturasPromesasBoard />
+          </div>
+        )}
+
+        {ed && lead && ed.id !== FP_EDITION_ID && (
           <article
             aria-labelledby="kick-edition"
             className="float-scope mt-16 grid grid-cols-1 items-center gap-14 lg:mt-24 lg:grid-cols-12 lg:gap-8"

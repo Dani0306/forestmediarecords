@@ -37,3 +37,4 @@ The lead edition's winner name links to their Instagram when `winnerUrl` is set 
 [[Placeholder content policy]], [[Kick section led by Futuras Promesas]]
 
 - 2026-10-24: the lead edition is the Mundial de Tiraderas (`mundial-tiraderas` in `data/kick.ts`, stream screenshots stand in for a poster); no winner or motto until confirmed. Futuras Promesas #3 and #2 remain in the data.
+- 2026-12-06: renamed "Lo más reciente en Kick" / "Latest on Kick" (team), with a new intro ("Esto es lo último que pasó en nuestros canales"). While the latest edition in `data/kick.ts` is Futuras Promesas 4, its case board ([[Futuras Promesas 4]]) leads the section instead of the two-poster showcase; a newer edition at the top of `editions` brings the showcase back. See [[The Kick section leads with the latest Kick event]].

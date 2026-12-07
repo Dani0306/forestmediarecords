@@ -6,7 +6,7 @@ import { events, eventEnd, heatOf, type ForgeEvent } from "@/data/events";
 import { futurasPromesas as FP, type Poster, type Promesa } from "@/data/futurasPromesas";
 import { formatCountdown, formatDateParts, useLang, useNow } from "@/lib/i18n";
 import { icsHref } from "@/lib/ics";
-import { ArrowDown, Broadcast, CalendarPlus } from "./icons";
+import { ArrowDown, Broadcast, CalendarPlus, YouTube } from "./icons";
 
 const event = events.find((e) => e.id === FP.eventId) as ForgeEvent | undefined;
 
@@ -208,8 +208,16 @@ function Clock({ e, now }: { e: ForgeEvent; now: number | null }) {
   );
 }
 
-/** Futuras Promesas 4: the next showcase on Kick, laid out as the case board its posters draw. */
-export default function FuturasPromesas() {
+/** The Kick edition this board belongs to: "Lo más reciente en Kick" shows the board while it leads `data/kick.ts`. */
+export const FP_EDITION_ID = FP.eventId;
+
+/**
+ * Futuras Promesas 4 as the case board its posters draw: the lead of "Lo más reciente en Kick"
+ * (components/KickSection.tsx) since 2026-12-06, when its own section came off the page.
+ * A block, not a section: h3 heading, and the `#futuras-promesas` anchor so old links land here.
+ * Before the event it counts down; after it, the winner and the full session on YouTube.
+ */
+export default function FuturasPromesasBoard() {
   const { t, lang } = useLang();
   const now = useNow(1000);
   const c = t.fp;
@@ -276,22 +284,11 @@ export default function FuturasPromesas() {
   const hidden = slots.length - FP.competitors.length;
 
   return (
-    <section
-      id="futuras-promesas"
-      aria-labelledby="fp-title"
-      data-heat={heat}
-      className="fp relative isolate overflow-clip border-t border-anvil"
-    >
-      {/* the guest's poster, blown up into the room's light */}
-      <div aria-hidden="true" className="absolute inset-0 -z-10">
-        <Image src={FP.guest.poster.src} alt="" fill sizes="40vw" className="scale-125 object-cover blur-[80px] brightness-[0.32] saturate-[0.9]" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,var(--color-forge),rgb(11_11_13/0.4)_20%,rgb(11_11_13/0.55)_70%,var(--color-forge))]" />
-      </div>
-
-      <div className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
+    <div id="futuras-promesas" aria-labelledby="fp-title" data-heat={heat} className="fp relative scroll-mt-24">
+      <div>
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end lg:gap-8">
           <div className="lg:col-span-7">
-            <h2 id="fp-title" className="stencil drop flex items-end gap-[0.06em] text-[clamp(3.5rem,10vw,7.5rem)] leading-[0.82] [--wdth:64]">
+            <h3 id="fp-title" className="stencil drop flex items-end gap-[0.06em] text-[clamp(3rem,8vw,6rem)] leading-[0.82] [--wdth:64]">
               <span>
                 {FP.name.split(" ").map((w) => (
                   <span key={w} className="block">
@@ -302,7 +299,7 @@ export default function FuturasPromesas() {
               <span className="fp-number text-[1.9em] leading-[0.74]" style={{ color: done && !FP.winner ? "var(--color-steel)" : done ? "var(--color-ember)" : "var(--h)" }}>
                 {FP.edition}
               </span>
-            </h2>
+            </h3>
             <p className="readout mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.72rem] text-iron/90">
               <span aria-hidden="true" className="h-px w-10 bg-iron/40" />
               <span>
@@ -344,6 +341,26 @@ export default function FuturasPromesas() {
                     {t.agenda.addCal}
                   </a>
                 )}
+              </div>
+            )}
+            {/* after the event: the full session on YouTube leads, the channel follows */}
+            {done && (
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                {event.replay && (
+                  <a href={event.replay} target="_blank" rel="noreferrer" className="btn btn-hot">
+                    <YouTube className="size-5" />
+                    {c.replay}
+                  </a>
+                )}
+                <a
+                  href={FP.channel}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={`btn ${event.replay ? "btn-steel" : "btn-hot"}`}
+                >
+                  <Broadcast className={`size-5 ${event.replay ? "text-ember" : ""}`} />
+                  {t.agenda.watch}
+                </a>
               </div>
             )}
           </div>
@@ -410,6 +427,6 @@ export default function FuturasPromesas() {
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

@@ -2,7 +2,7 @@
 type: feature
 status: built
 date: 2026-10-26
-code: "components/Releases.tsx"
+code: "data/releases.ts"
 tags:
   - feature
 related:
@@ -12,7 +12,10 @@ related:
 
 # Releases
 
-**Code:** `components/Releases.tsx`, `data/releases.ts`, covers in `public/releases/`
+> [!note] Retired 2026-12-06
+> The "Lo nuevo" section (components/Releases.tsx, `#lanzamientos`, its menu and footer links, the `.vinyl` CSS and its dictionary copy) was removed at the team's request to shorten the page: it held a single song, F.M.R, that [[Trending]] already shows with its Spotify button. `data/releases.ts` stays: the [[Hero]] takeover, [[Trending]] and the [[Chat assistant]] still read it, and the hero's "new music" pill and shortcut now point to `#tendencia`. See [[Lo nuevo and La forja leave the page]]. The component is in git history.
+
+**Code:** components/Releases.tsx (removed 2026-12-06, in git history), `data/releases.ts`, covers in `public/releases/`
 
 ## What it does
 "Lo nuevo" / "New music", right after the [[Hero]] (moved up 2026-10-26 for priority), anchor `#lanzamientos`. First link in the footer and the menu, and the first desktop nav link from 1280px; Tendencia and Streamers moved to 1600px+ and Tiraderas/Estudio stay at 1440px+ to make room.

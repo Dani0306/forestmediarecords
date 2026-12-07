@@ -153,8 +153,8 @@ function roster() {
 }
 
 function releasesInfo() {
-  return section("Lanzamientos (sección \"Lo nuevo\" del sitio)", [
-    "Música reciente del sello, la más nueva primero. Está en la sección \"Lo nuevo\" (justo debajo del inicio) y también en \"En tendencia\"; cada una se escucha en Spotify:",
+  return section("Lanzamientos", [
+    "Música reciente del sello, la más nueva primero. Aparece en \"En tendencia\"; cada una se escucha en Spotify:",
     ...releases.map(
       (r) =>
         `- «${r.title}», de ${r.artist.name}: ${r.official ? "la canción oficial de Forest Media Récords, ya disponible en todas las plataformas" : "sencillo"}${r.date ? `, lanzado el ${fmtDate(new Date(r.date).getTime())}` : ""}${r.explicit ? " (contenido explícito)" : ""}. ${r.spotify ? `Spotify: ${r.spotify}` : `Enlace directo en Spotify muy pronto; mientras tanto, el perfil del artista: ${listenUrl(r)}`}`,
@@ -241,7 +241,7 @@ function kick() {
   return section(
     "Futuras Promesas (concurso de talento en Kick)",
     [
-      "Futuras Promesas es una sesión de streaming en Kick, presentada por Forest Media Récords, donde compiten artistas emergentes. Las ediciones más recientes van primero:",
+      "Futuras Promesas es una sesión de streaming en Kick, presentada por Forest Media Récords, donde compiten artistas emergentes. En el sitio está en la sección \"Lo más reciente en Kick\" (#kick), con el tablero de la última edición y la sesión completa en YouTube. Las ediciones más recientes van primero:",
       ...editions.map((e) =>
         [
           `### ${e.name} ${e.edition}`,
