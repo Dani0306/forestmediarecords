@@ -439,8 +439,8 @@ export const artists: Artist[] = [
     profile: {
       role: { es: "Artista y productor", en: "Artist and producer" },
       genres: ["Urbano", "Afro"],
-      city: "",
-      since: "",
+      city: "Caracas",
+      since: "2026",
       bio: {
         es: [
           "Ian Martínez, mejor conocido como «Lowkey», es un artista y productor con más de 6 años de experiencia en la industria musical. Ha trabajado con múltiples artistas de la escena urbana de Colombia y otros países, y se caracteriza por un estilo propio que cautiva los oídos de quien lo escucha.",
