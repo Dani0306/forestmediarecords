@@ -43,7 +43,7 @@ tags:
 - [ ] Leo's corrected bio, if it differs from the current one
 - [x] **Team section** "Nuestro equipo" at the end of the page (2026-11-29, [[Team]])
 - [x] **Joya oculta** weekly section, built and hidden until the first week (2026-12-04, [[Joya oculta]])
-- [x] Joya oculta: the first gem, RS el Italiano's "Messi", out Thursday 10 December (2026-12-06, [[Joya oculta]])
+- [x] Joya oculta: the first gem, RS el Italiano's "Messi", released early on Sunday 6 December; next gem Thursday 17 December (2026-12-06, [[Joya oculta]])
 - [ ] Team: the rest of the staff ([[Team]]); Daniel Colorado's bio done 2026-11-29
 
 ## Next features (ideas, not committed)
