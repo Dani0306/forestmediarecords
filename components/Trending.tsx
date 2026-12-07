@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Heat } from "@/data/events";
-import { fmrGang, trending, type Trend } from "@/data/trending";
+import { trending, type Trend } from "@/data/trending";
 import { useLang } from "@/lib/i18n";
 import { ArrowDown, ArrowUpRight, Pause, Play } from "./icons";
 
@@ -17,7 +17,21 @@ const SLOT = [
   "lg:col-span-5",
 ];
 
-/** After the lead three, cards run three across; a last row of one or two stretches to fill it. */
+/**
+ * After the lead three, cards run three across (4 columns each). A row of two takes 6 columns
+ * each. With one card left over (e.g. 10 items: 7 after the lead three), the first row after the
+ * lead three becomes a row of two, so the rows read 2 · 3 · 2 and no card stands alone.
+ */
+function span(rank: number, count: number) {
+  if (SLOT[rank]) return SLOT[rank];
+  const rest = count - SLOT.length;
+  const pairFirst = rest % 3 === 1 && rest >= 4;
+  if (pairFirst && rank < SLOT.length + 2) return "lg:col-span-6";
+  const left = pairFirst ? rest - 2 : rest;
+  const lastRow = left % 3;
+  return lastRow === 2 && rank >= count - 2 ? "lg:col-span-6" : "lg:col-span-4";
+}
+
 function TrendCard({ item, rank, count }: { item: Trend; rank: number; count: number }) {
   const { t, lang } = useLang();
   const card = useRef<HTMLLIElement>(null);
@@ -164,7 +178,7 @@ function TrendCard({ item, rank, count }: { item: Trend; rank: number; count: nu
       ref={card}
       data-heat={heat}
       data-playing={playing || undefined}
-      className={`trend-card trend-in parallax relative flex [container-type:size] h-[min(32rem,76vh)] w-[min(82vw,24rem)] shrink-0 snap-start flex-col overflow-hidden rounded-[3px] border border-anvil bg-forge-3 lg:h-auto lg:w-auto ${/* a last card alone on its row keeps the normal 4-column size instead of stretching to the full width (that warps its crop) */ SLOT[rank] ?? (rank >= count - ((count - 3) % 3 || 3) && (count - 3) % 3 === 2 ? "lg:col-span-6" : "lg:col-span-4")}`}
+      className={`trend-card trend-in parallax relative flex [container-type:size] h-[min(32rem,76vh)] w-[min(82vw,24rem)] shrink-0 snap-start flex-col overflow-hidden rounded-[3px] border border-anvil bg-forge-3 lg:h-auto lg:w-auto ${span(rank, count)}`}
       {...hover}
     >
       <div
@@ -285,7 +299,7 @@ function TrendCard({ item, rank, count }: { item: Trend; rank: number; count: nu
 
 /** En tendencia: the latest productions and projects, ranked hottest first. */
 export default function Trending() {
-  const { t, lang } = useLang();
+  const { t } = useLang();
   if (trending.length === 0) return null;
 
   return (
@@ -326,46 +340,6 @@ export default function Trending() {
             <TrendCard key={item.id} item={item} rank={i} count={trending.length} />
           ))}
         </ol>
-
-        {/* the crew behind the "FMR" preview: four prints along the bench, graded into the forge, colour on hover */}
-        <div className="mt-20 lg:mt-28">
-          <div className="px-4 sm:px-6 lg:px-0">
-            <h3 className="stencil drop max-w-[22ch] text-balance text-[clamp(2.25rem,5vw,3.75rem)] leading-[0.9] [--wdth:72]">
-              {t.trending.gang.title}
-            </h3>
-            <p className="readout mt-4 flex items-center gap-3 text-[0.7rem] text-iron/80">
-              <span aria-hidden="true" className="h-px w-10 bg-iron/40" />
-              {t.trending.gang.caption}
-            </p>
-          </div>
-          <ul
-            aria-label={t.trending.gang.list}
-            className="mt-8 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-4 [scrollbar-width:thin] sm:scroll-px-6 sm:px-6 lg:mt-10 lg:grid lg:grid-cols-4 lg:gap-4 lg:overflow-visible lg:px-0 lg:pb-0"
-          >
-            {fmrGang.photos.map((p, i) => (
-              <li
-                key={p.src}
-                data-heat="hot"
-                className={`forge-in group relative w-[68vw] max-w-[20rem] shrink-0 snap-start sm:w-[44vw] lg:w-auto lg:max-w-none`}
-              >
-                <div className="iron-photo relative aspect-[3/4] overflow-hidden rounded-[3px] border border-anvil bg-forge-3 shadow-[0_30px_70px_-34px_rgb(0_0_0/0.9)]">
-                  <Image
-                    src={p.src}
-                    alt={p.alt[lang]}
-                    fill
-                    sizes="(max-width: 1024px) 68vw, 24vw"
-                    className="object-cover"
-                    style={{ objectPosition: p.focus }}
-                  />
-                </div>
-                <span aria-hidden="true" className="heat-bar mt-3 block h-[3px] w-10 rounded-full" />
-                <p className="readout mt-2 text-[0.6rem] text-steel">
-                  {String(i + 1).padStart(2, "0")} / {String(fmrGang.photos.length).padStart(2, "0")}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </div>
       </div>
     </section>
   );

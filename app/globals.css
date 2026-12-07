@@ -1985,9 +1985,9 @@ a.follow-row:is(:hover, :focus-visible) .follow-cta {
    sleeve with its record sliding out and a giant outlined "1" behind; two and
    three are smaller sleeves thrown at an angle. Covers lean toward the mouse,
    straighten and lift on hover while the record slides further out and turns;
-   a playing preview spins it at 33⅓ rpm (1.8 s a turn). On scroll the names
-   run across the floor, the numerals drift, and the sleeves are dealt in.
-   Motion is off under reduced motion. */
+   a playing preview spins it at 33⅓ rpm (1.8 s a turn). Since 2026-12-06 the
+   section is two compact charts (one plate per artist); the old name ticker,
+   giant numerals and deal-in are gone. Motion is off under reduced motion. */
 @layer components {
   .top-glow {
     -webkit-mask-image: linear-gradient(
@@ -2005,19 +2005,6 @@ a.follow-row:is(:hover, :focus-visible) .follow-cta {
       transparent
     );
   }
-  .top-outline {
-    color: transparent;
-    -webkit-text-stroke: 1.5px color-mix(in oklab, var(--h) 75%, transparent);
-  }
-  .top-numeral {
-    color: transparent;
-    -webkit-text-stroke: 2px color-mix(in oklab, var(--h) 70%, transparent);
-    opacity: 0.85;
-  }
-  [data-heat="cold"] .top-numeral {
-    -webkit-text-stroke-color: var(--color-anvil);
-  }
-
   .top-sleeve {
     box-shadow:
       0 0 0 1px rgb(236 230 218 / 0.1),
@@ -2132,23 +2119,6 @@ a.follow-row:is(:hover, :focus-visible) .follow-cta {
     .top-eq span:nth-child(3) {
       animation-delay: -0.6s;
     }
-
-    @supports (animation-timeline: view()) {
-      .top-ticker {
-        animation: top-ticker linear both;
-        animation-timeline: view();
-        animation-range: cover 0% cover 100%;
-      }
-      .top-numeral {
-        animation: top-drift linear both;
-        animation-timeline: view();
-        animation-range: cover 0% cover 100%;
-      }
-      .top-deal {
-        animation: top-deal linear both;
-        animation-timeline: view();
-      }
-    }
   }
   @media (prefers-reduced-motion: reduce) {
     .top-sleeve,
@@ -2156,40 +2126,6 @@ a.follow-row:is(:hover, :focus-visible) .follow-cta {
     .top-record {
       transition: none;
     }
-  }
-}
-@keyframes top-ticker {
-  from {
-    translate: 0 0;
-  }
-  to {
-    translate: -35% 0;
-  }
-}
-@keyframes top-drift {
-  from {
-    translate: 0 18%;
-  }
-  to {
-    translate: 0 -18%;
-  }
-}
-/* dealt onto the table: dropped from above, slightly large, settling with a small bounce */
-@keyframes top-deal {
-  from {
-    opacity: 0;
-    translate: 0 -3rem;
-    scale: 1.06;
-  }
-  70% {
-    opacity: 1;
-    translate: 0 0.3rem;
-    scale: 1;
-  }
-  to {
-    opacity: 1;
-    translate: 0 0;
-    scale: 1;
   }
 }
 @keyframes eq {

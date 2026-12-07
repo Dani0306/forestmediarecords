@@ -174,134 +174,60 @@ function Meta({ song, big }: { song: TopSong; big?: boolean }) {
   );
 }
 
-/** Number one: the big sleeve, its record sliding out, the giant outlined "1" behind it. */
-function Lead({ song, artist, id, mirror, player }: { song?: TopSong; artist: string; id: string; mirror: boolean; player: Player }) {
+/** A small cover for the rows; with no song yet, a dashed empty slot. */
+function Thumb({ song, artist }: { song?: TopSong; artist: string }) {
+  const { t } = useLang();
+  if (song?.cover) {
+    return (
+      <span className="relative block size-14 shrink-0 overflow-hidden rounded-[3px] bg-forge-3 ring-1 ring-iron/10">
+        <Image src={song.cover.src} alt={`${t.top.coverOf} ${song.title}, ${artist}`} fill sizes="56px" className="object-cover" />
+      </span>
+    );
+  }
+  return <span aria-hidden="true" className="top-empty block size-14 shrink-0 rounded-[3px]" />;
+}
+
+/** Number one: the sleeve with its record peeking out (it turns while playing), then the song. */
+function Lead({ song, artist, id, player }: { song?: TopSong; artist: string; id: string; player: Player }) {
   const { t } = useLang();
   const [tilt, tiltHandlers] = useTilt(9);
   const playing = player.playing === id;
 
   return (
-    <article data-heat={HEAT[0]} data-playing={playing || undefined} className={`top-card relative lg:col-span-7 ${mirror ? "lg:col-start-6 lg:row-start-1" : ""}`}>
-      <span
-        aria-hidden="true"
-        className={`top-numeral stencil pointer-events-none absolute top-[clamp(1rem,3vw,3rem)] z-0 text-[clamp(15rem,32vw,28rem)] leading-[0.8] [--wdth:60] ${mirror ? "right-0" : "left-0"}`}
-      >
-        1
-      </span>
-
-      <div
-        className={`top-deal relative z-10 flex pt-[clamp(5rem,10vw,9rem)] ${mirror ? "justify-end" : "lg:pl-[8%]"}`}
-        style={{ animationRange: "entry 5% cover 30%" } as React.CSSProperties}
-      >
-        <div className={`top-sleeve-wrap group relative w-[min(74%,32rem)] ${mirror ? "lg:mr-[8%]" : ""}`} {...tiltHandlers}>
-          <Record song={song} mirror={mirror} />
-          <div ref={tilt} className="top-sleeve relative z-10 aspect-square overflow-hidden rounded-[3px] bg-forge-3">
-            <CoverArt song={song} artist={artist} rank={0} sizes="(max-width: 1024px) 74vw, 32rem" />
-            {playing && (
-              <span className="readout absolute left-3 top-3 flex items-center gap-2 rounded-[2px] bg-forge/85 px-2 py-1 text-[0.6rem] text-white-heat">
-                <Eq />
-                {t.top.nowPlaying}
-              </span>
-            )}
-          </div>
-        </div>
-      </div>
-
-      <div className={`relative z-10 mt-8 max-w-[40rem] ${mirror ? "lg:ml-auto lg:text-right" : "lg:pl-[8%]"}`}>
-        <p className={`readout flex items-center gap-3 text-[0.66rem] text-iron ${mirror ? "lg:justify-end" : ""}`}>
-          <span aria-hidden="true" className="heat-bar inline-block h-1.5 w-10 rounded-full" />
-          {t.top.number} 1
-        </p>
-        <h4 className="stencil mt-3 text-balance text-[clamp(2.75rem,6vw,5.75rem)] leading-[0.84] text-iron [--wdth:64]">
-          {song?.title ?? t.top.tbd}
-        </h4>
-        {song && (
-          <>
-            <div className={`mt-4 ${mirror ? "lg:flex lg:justify-end" : ""}`}>
-              <Meta song={song} big />
-            </div>
-            <div className={`mt-6 ${mirror ? "lg:flex lg:justify-end" : ""}`}>
-              <Actions song={song} id={id} player={player} lead />
-            </div>
-          </>
-        )}
-        {playing && (
-          <span aria-hidden="true" className="mt-5 block h-[3px] overflow-hidden rounded-full bg-iron/10">
-            <span ref={player.bar(id)} className="heat-bar block h-full w-full origin-left" style={{ transform: "scaleX(0)" }} />
-          </span>
-        )}
-      </div>
-    </article>
-  );
-}
-
-/** Numbers two and three: smaller sleeves thrown on the table at an angle, each with its outlined numeral. */
-function Runner({
-  song,
-  artist,
-  rank,
-  id,
-  mirror,
-  player,
-}: {
-  song?: TopSong;
-  artist: string;
-  rank: number;
-  id: string;
-  mirror: boolean;
-  player: Player;
-}) {
-  const { t } = useLang();
-  const [tilt, tiltHandlers] = useTilt(12);
-  const playing = player.playing === id;
-  const lean = (rank === 1 ? -4 : 3) * (mirror ? -1 : 1);
-
-  return (
-    <article
-      data-heat={song ? HEAT[rank] : "cold"}
-      data-playing={playing || undefined}
-      className={`top-card top-deal relative flex items-end gap-5 sm:gap-7 ${mirror ? "lg:flex-row-reverse lg:text-right" : ""}`}
-      style={{ animationRange: `entry ${10 + rank * 8}% cover ${34 + rank * 8}%` } as React.CSSProperties}
-    >
-      <span
-        aria-hidden="true"
-        className={`top-numeral stencil pointer-events-none absolute -top-[0.16em] z-0 text-[clamp(8rem,15vw,13rem)] leading-[0.8] [--wdth:60] ${mirror ? "right-[2%] lg:left-[2%] lg:right-auto" : "right-[2%]"}`}
-      >
-        {rank + 1}
-      </span>
-
-      <div className="top-sleeve-wrap group relative z-10 w-[46%] max-w-[16rem] shrink-0" style={{ "--lean": `${lean}deg` } as React.CSSProperties} {...tiltHandlers}>
-        {song && <Record song={song} mirror={mirror} />}
+    <article data-heat={HEAT[0]} data-playing={playing || undefined} className="top-card relative flex flex-col gap-6 sm:flex-row sm:items-end">
+      <div className="top-sleeve-wrap group relative w-[min(62%,13rem)] shrink-0 sm:mr-[3.25rem]" {...tiltHandlers}>
+        <Record song={song} mirror={false} />
         <div ref={tilt} className="top-sleeve relative z-10 aspect-square overflow-hidden rounded-[3px] bg-forge-3">
-          <CoverArt song={song} artist={artist} rank={rank} sizes="(max-width: 1024px) 46vw, 16rem" />
+          <CoverArt song={song} artist={artist} rank={0} sizes="(max-width: 640px) 62vw, 13rem" />
           {playing && (
-            <span className="absolute left-2 top-2 rounded-[2px] bg-forge/85 px-1.5 py-1">
+            <span className="readout absolute left-2 top-2 flex items-center gap-2 rounded-[2px] bg-forge/85 px-2 py-1 text-[0.58rem] text-white-heat">
               <Eq />
+              {t.top.nowPlaying}
             </span>
           )}
         </div>
       </div>
 
-      <div className="relative z-10 min-w-0 flex-1 pb-1">
-        <p className={`readout flex items-center gap-2 text-[0.62rem] text-iron ${mirror ? "lg:justify-end" : ""}`}>
-          <span aria-hidden="true" className="heat-bar inline-block h-1.5 w-6 rounded-full" />
-          {t.top.number} {rank + 1}
+      <div className="relative z-10 min-w-0 flex-1">
+        <p className="readout flex items-center gap-3 text-[0.64rem] text-iron">
+          <span aria-hidden="true" className="heat-bar inline-block h-1.5 w-8 rounded-full" />
+          {t.top.number} 1
         </p>
-        <h4 className={`stencil mt-2 text-balance text-[clamp(1.6rem,2.8vw,2.5rem)] leading-[0.88] [--wdth:68] ${song ? "text-iron" : "text-steel"}`}>
+        <h4 className="stencil mt-2 text-balance text-[clamp(2.25rem,3.4vw,3.25rem)] leading-[0.86] text-iron [--wdth:64]">
           {song?.title ?? t.top.tbd}
         </h4>
         {song && (
           <>
-            <div className={`mt-3 ${mirror ? "lg:flex lg:justify-end" : ""}`}>
-              <Meta song={song} />
+            <div className="mt-3">
+              <Meta song={song} big />
             </div>
-            <div className={`mt-4 ${mirror ? "lg:flex lg:justify-end" : ""}`}>
-              <Actions song={song} id={id} player={player} />
+            <div className="mt-4">
+              <Actions song={song} id={id} player={player} lead />
             </div>
           </>
         )}
         {playing && (
-          <span aria-hidden="true" className="mt-4 block h-[2px] overflow-hidden rounded-full bg-iron/10">
+          <span aria-hidden="true" className="mt-4 block h-[3px] overflow-hidden rounded-full bg-iron/10">
             <span ref={player.bar(id)} className="heat-bar block h-full w-full origin-left" style={{ transform: "scaleX(0)" }} />
           </span>
         )}
@@ -310,64 +236,93 @@ function Runner({
   );
 }
 
-/** One artist's band: the name stamped across, number one big, two and three beside it, the lead cover's glow behind. */
-function Band({ side, index, player }: { side: TopSide; index: number; player: Player }) {
+/** Numbers two and three: one tight row each, the number in its heat colour. */
+function Row({ song, artist, rank, id, player }: { song?: TopSong; artist: string; rank: number; id: string; player: Player }) {
+  const { t } = useLang();
+  const playing = player.playing === id;
+
+  return (
+    <li
+      data-heat={song ? HEAT[rank] : "cold"}
+      data-playing={playing || undefined}
+      className="top-card relative flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-iron/15 py-4"
+    >
+      <span className="stencil w-8 text-[2rem] leading-none [--wdth:64]" style={{ color: song ? "var(--h)" : undefined }}>
+        <span className="sr-only">{t.top.number} </span>
+        {rank + 1}
+      </span>
+      <Thumb song={song} artist={artist} />
+      <div className="min-w-0 flex-1">
+        <h4 className={`stencil truncate text-[clamp(1.35rem,2vw,1.75rem)] leading-[0.95] [--wdth:72] ${song ? "text-iron" : "text-steel"}`}>
+          {song?.title ?? t.top.tbd}
+        </h4>
+        {song && (
+          <div className="mt-1.5">
+            <Meta song={song} />
+          </div>
+        )}
+      </div>
+      {song && <Actions song={song} id={id} player={player} />}
+      {playing && (
+        <span aria-hidden="true" className="absolute inset-x-0 bottom-0 block h-[2px] overflow-hidden rounded-full bg-iron/10">
+          <span ref={player.bar(id)} className="heat-bar block h-full w-full origin-left" style={{ transform: "scaleX(0)" }} />
+        </span>
+      )}
+    </li>
+  );
+}
+
+/** One artist's chart: the name, number one with its sleeve, then two and three as rows, lit by the number one's cover. */
+function Chart({ side, index, player }: { side: TopSide; index: number; player: Player }) {
   const { t } = useLang();
   const a = artists.find((x) => x.slug === side.artist);
   const name = a?.name ?? side.artist;
-  const mirror = index % 2 === 1;
   const lead = side.songs[0];
 
   return (
-    <div role="group" aria-labelledby={`top-${side.artist}`} className="top-band relative isolate py-16 lg:py-24">
-      {/* the number one's cover, blown up into the band's light */}
+    <div
+      role="group"
+      aria-labelledby={`top-${side.artist}`}
+      className="top-band drop relative isolate overflow-hidden rounded-[3px] border border-anvil p-5 sm:p-7"
+    >
+      {/* the number one's cover, blown up into the chart's light */}
       {lead?.cover && (
-        <div aria-hidden="true" className="top-glow absolute inset-0 -z-10 overflow-hidden">
-          <Image src={lead.cover.src} alt="" fill sizes="40vw" className="scale-125 object-cover blur-[80px] brightness-[0.4] saturate-[1.3]" />
+        <div aria-hidden="true" className="top-glow absolute inset-0 -z-10">
+          <Image src={lead.cover.src} alt="" fill sizes="40vw" className="scale-125 object-cover blur-[70px] brightness-[0.32] saturate-[1.2]" />
         </div>
       )}
 
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-        <header className={`flex flex-wrap items-end justify-between gap-x-8 gap-y-3 ${mirror ? "lg:flex-row-reverse" : ""}`}>
-          <h3 id={`top-${side.artist}`} className="stencil text-[clamp(3.5rem,12vw,10rem)] leading-[0.8] text-iron [--wdth:62]">
-            {name}
-          </h3>
-          {a?.listen.spotify && (
-            <a
-              href={a.listen.spotify}
-              target="_blank"
-              rel="noreferrer"
-              className="readout inline-flex min-h-11 items-center gap-2 pb-2 text-[0.68rem] text-iron underline decoration-iron/30 underline-offset-4 hover:text-white-heat hover:decoration-ember"
-            >
-              <Spotify className="size-4 text-ember" />
-              {t.top.more} {name}
-              <ArrowUpRight className="size-3.5" />
-            </a>
-          )}
-        </header>
+      <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-b border-iron/15 pb-4">
+        <h3 id={`top-${side.artist}`} className="stencil text-[clamp(2.5rem,4.4vw,3.75rem)] leading-[0.84] text-iron [--wdth:64]">
+          {name}
+        </h3>
+        {a?.listen.spotify && (
+          <a
+            href={a.listen.spotify}
+            target="_blank"
+            rel="noreferrer"
+            className="readout inline-flex min-h-11 items-center gap-2 text-[0.64rem] text-iron underline decoration-iron/30 underline-offset-4 hover:text-white-heat hover:decoration-ember"
+          >
+            <Spotify className="size-4 text-ember" />
+            {t.top.more} {name}
+            <ArrowUpRight className="size-3.5" />
+          </a>
+        )}
+      </header>
 
-        <div className="mt-4 grid grid-cols-1 gap-16 lg:mt-0 lg:grid-cols-12 lg:gap-10">
-          <Lead song={lead} artist={name} id={`${index}-0`} mirror={mirror} player={player} />
-          <div className={`flex flex-col gap-16 lg:col-span-5 lg:justify-center lg:pt-24 ${mirror ? "lg:col-start-1 lg:row-start-1" : ""}`}>
-            {Array.from({ length: SLOTS - 1 }, (_, i) => (
-              <Runner
-                key={i}
-                song={side.songs[i + 1]}
-                artist={name}
-                rank={i + 1}
-                id={`${index}-${i + 1}`}
-                mirror={mirror}
-                player={player}
-              />
-            ))}
-          </div>
-        </div>
+      <div className="pt-6">
+        <Lead song={lead} artist={name} id={`${index}-0`} player={player} />
       </div>
+      <ol className="mt-6" start={2}>
+        {Array.from({ length: SLOTS - 1 }, (_, i) => (
+          <Row key={i} song={side.songs[i + 1]} artist={name} rank={i + 1} id={`${index}-${i + 1}`} player={player} />
+        ))}
+      </ol>
     </div>
   );
 }
 
-/** Lo más escuchado: each artist's three most played songs, both artists on one scroll. */
+/** Lo más escuchado: each artist's three most played songs, as two compact charts side by side. */
 export default function TopSongs({ sides = topSongs }: { sides?: TopSide[] }) {
   const { t } = useLang();
   // one player for every preview on the page (shared with "La joya oculta")
@@ -383,36 +338,22 @@ export default function TopSongs({ sides = topSongs }: { sides?: TopSide[] }) {
     bar,
   };
 
-  const names = sides.map((s) => artists.find((a) => a.slug === s.artist)?.name ?? s.artist);
-
   return (
     <section id="mas-escuchadas" aria-labelledby="top-title" className="relative overflow-clip border-t border-anvil">
-      <div className="mx-auto max-w-[1440px] px-4 pt-20 sm:px-6 lg:px-10 lg:pt-28">
+      <div className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <h2 id="top-title" className="stencil drop text-[clamp(3.25rem,10vw,6rem)] [--wdth:66] lg:col-span-7">
             {t.top.title}
           </h2>
           <p className="max-w-[34rem] text-[1.0625rem] leading-relaxed text-iron/80 lg:col-span-5">{t.top.intro}</p>
         </div>
-      </div>
 
-      {/* the names run across the floor as the section scrolls by */}
-      <div aria-hidden="true" className="mt-12 overflow-hidden border-y border-anvil py-4 lg:mt-16">
-        <div className="top-ticker flex w-max items-center gap-8 whitespace-nowrap">
-          {Array.from({ length: 4 }, (_, k) =>
-            names.map((n, i) => (
-              <span key={`${k}-${i}`} data-heat={i % 2 ? "hot" : "white"} className="flex items-center gap-8">
-                <span className="stencil top-outline text-[clamp(3rem,7vw,6rem)] leading-none [--wdth:62]">{n}</span>
-                <span className="heat-bar block h-2 w-16 rounded-full" />
-              </span>
-            )),
-          )}
+        <div className="mt-12 grid grid-cols-1 gap-6 lg:mt-16 lg:grid-cols-2">
+          {sides.map((s, i) => (
+            <Chart key={s.artist} side={s} index={i} player={player} />
+          ))}
         </div>
       </div>
-
-      {sides.map((s, i) => (
-        <Band key={s.artist} side={s} index={i} player={player} />
-      ))}
     </section>
   );
 }

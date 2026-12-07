@@ -6,7 +6,7 @@ import { site } from "@/data/site";
 import { formatCOP, services, slots, slotsSample } from "@/data/studio";
 import { requestBooking } from "@/lib/booking";
 import { useLang } from "@/lib/i18n";
-import { ArrowDown, ArrowUpRight } from "./icons";
+import { ArrowUpRight } from "./icons";
 
 type Errs = Partial<Record<"service" | "date" | "slot" | "name" | "email" | "phone", string>>;
 type Status = "idle" | "sending" | "sent" | "error";
@@ -61,19 +61,24 @@ const inputCls = (error?: string) =>
   }`;
 
 /** A numbered step of the booking form. */
-function Step({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
+function Step({ n, title, children, className = "" }: { n: number; title: string; children: React.ReactNode; className?: string }) {
   return (
-    <fieldset className="border-t border-anvil pt-6 first:border-t-0 first:pt-0">
-      <legend className="flex items-baseline gap-4">
-        <span className="readout text-[0.7rem] text-ember">{String(n).padStart(2, "0")}</span>
-        <span className="stencil text-[1.75rem] leading-none [--wdth:80]">{title}</span>
+    <fieldset className={className}>
+      <legend className="flex items-baseline gap-3">
+        <span className="readout text-[0.68rem] text-ember">{String(n).padStart(2, "0")}</span>
+        <span className="stencil text-[1.45rem] leading-none [--wdth:80]">{title}</span>
       </legend>
-      <div className="mt-5">{children}</div>
+      <div className="mt-4">{children}</div>
     </fieldset>
   );
 }
 
-/** Estudio: the rate card, then the booking request (design only; see lib/booking.ts). */
+/**
+ * Reserva el estudio: one plate (2026-12-06, compacted at the team's request). On the left the
+ * services are the price list and the first step at once (only the chosen one shows its line);
+ * on the right, when, who (name, email, WhatsApp) and the total with the one hot "Solicitar
+ * reserva". It's a request: the team confirms before charging (lib/booking.ts → Resend).
+ */
 export default function Studio() {
   const { t, lang } = useLang();
   const f = t.studio.form;
@@ -106,12 +111,6 @@ export default function Studio() {
         month: "long",
       }).format(new Date(`${date}T12:00:00`))
     : f.noDate;
-
-  const pick = (id: string) => {
-    setService(id);
-    setErrors((e) => ({ ...e, service: undefined }));
-    document.getElementById("reserva")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -149,9 +148,7 @@ export default function Studio() {
       [f.total, `${formatCOP(total)} COP`],
       [f.name, v("b-name")],
     ];
-    if (v("b-artist")) fields.push([f.artist, v("b-artist")]);
     fields.push([f.email, v("b-email")], [f.phone, v("b-phone")]);
-    if (v("b-notes")) fields.push([f.notes, v("b-notes")]);
     const res = await requestBooking({
       name: v("b-name"),
       email: v("b-email"),
@@ -186,76 +183,8 @@ export default function Studio() {
           </p>
         </div>
 
-        {/* the rate card: rule-separated rows, prices in mono */}
-        <div className="mt-12 lg:mt-16">
-          <p className="stamp mb-4 flex justify-between">
-            <span>{t.studio.rates}</span>
-            <span>{t.studio.currency}</span>
-          </p>
-          <ul className="border-t border-anvil">
-            {services.map((s, i) => (
-              <li
-                key={s.id}
-                data-heat={s.featured ? "hot" : undefined}
-                className={`rate-row drop group relative grid grid-cols-1 gap-x-8 gap-y-4 border-b border-anvil py-6 sm:grid-cols-[3rem_1fr_auto] sm:items-center lg:grid-cols-[3rem_minmax(0,1.3fr)_minmax(0,1fr)_auto_auto] lg:py-7 ${s.featured ? "bg-[linear-gradient(90deg,rgb(255_90_17/0.07),transparent_70%)]" : ""}`}
-              >
-                {s.featured && (
-                  <span aria-hidden="true" className="heat-bar absolute inset-x-0 top-0 h-px" />
-                )}
-                <span className="readout hidden text-[0.7rem] text-steel sm:block">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <h3 className="stencil text-[clamp(1.6rem,2.6vw,2.25rem)] leading-[0.95] [--wdth:78]">
-                      {s.name[lang]}
-                    </h3>
-                    {s.featured && (
-                      <span className="readout rounded-[2px] bg-ember px-1.5 py-0.5 text-[0.58rem] text-scale">
-                        {t.studio.featured}
-                      </span>
-                    )}
-                  </div>
-                  <p className="mt-2 text-[0.98rem] leading-relaxed text-iron/75">{s.body[lang]}</p>
-                </div>
-                <div className="hidden lg:block">
-                  {s.includes && (
-                    <p className="readout text-[0.62rem] leading-relaxed text-steel">
-                      {t.studio.includes}:{" "}
-                      <span className="text-iron">{s.includes[lang].join(" + ")}</span>
-                    </p>
-                  )}
-                </div>
-                <p className="flex items-baseline gap-2 sm:col-start-3 sm:row-start-1 sm:flex-col sm:items-end sm:gap-1 lg:col-start-4 lg:min-w-[11rem]">
-                  <span
-                    className="readout text-[clamp(1.6rem,2.4vw,2.1rem)] tracking-normal"
-                    style={{ color: s.featured ? "var(--color-glow)" : "var(--color-iron)" }}
-                  >
-                    {formatCOP(s.price)}
-                  </span>
-                  <span className="readout text-[0.6rem] text-steel">{t.studio.units[s.unit]}</span>
-                </p>
-                {s.includes && (
-                  <p className="readout text-[0.62rem] leading-relaxed text-steel sm:col-start-2 sm:row-start-2 lg:hidden">
-                    {t.studio.includes}: <span className="text-iron">{s.includes[lang].join(" + ")}</span>
-                  </p>
-                )}
-                <button
-                  type="button"
-                  onClick={() => pick(s.id)}
-                  aria-label={`${t.studio.book}: ${s.name[lang]}`}
-                  className="btn btn-steel min-h-11 justify-self-start px-4 text-[0.95rem] sm:col-start-3 sm:row-start-2 sm:justify-self-end lg:col-start-5 lg:row-start-1"
-                >
-                  {t.studio.book}
-                  <ArrowDown className="size-4" />
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-
         {/* the booking request */}
-        <div id="reserva" className="mt-16 scroll-mt-24 lg:mt-24">
+        <div id="reserva" className="mt-12 scroll-mt-24 lg:mt-16">
           {status === "sent" ? (
             <div
               ref={panel}
@@ -283,7 +212,7 @@ export default function Studio() {
               noValidate
               onSubmit={onSubmit}
               aria-busy={status === "sending"}
-              className="forge-in relative grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8"
+              className="forge-in plate relative grid grid-cols-1 overflow-hidden rounded-[3px] border border-anvil lg:grid-cols-12"
             >
               {/* honeypot: hidden from people and screen readers; bots that fill it are dropped */}
               <div aria-hidden="true" className="absolute -left-[9999px] size-px overflow-hidden">
@@ -292,15 +221,15 @@ export default function Studio() {
                   <input name="website" type="text" tabIndex={-1} autoComplete="off" />
                 </label>
               </div>
-              <div className="plate flex flex-col gap-8 rounded-[3px] border border-anvil p-5 sm:p-8 lg:col-span-8">
-                <h3 className="stencil text-[clamp(2.25rem,4vw,3.25rem)] leading-[0.9] [--wdth:72]">{f.title}</h3>
 
+              {/* 01: the services are the price list */}
+              <div className="p-5 sm:p-8 lg:col-span-7 lg:border-r lg:border-anvil">
                 {status === "error" && (
                   <div
                     ref={panel}
                     tabIndex={-1}
                     role="alert"
-                    className="rounded-[3px] border border-cherry bg-cherry/10 p-4 outline-none sm:p-5"
+                    className="mb-6 rounded-[3px] border border-cherry bg-cherry/10 p-4 outline-none sm:p-5"
                   >
                     <p className="stencil text-[1.4rem] leading-none text-[#ff7a52] [--wdth:80]">{f.failTitle}</p>
                     <p className="mt-2 text-[0.95rem] leading-relaxed text-iron/85">
@@ -312,13 +241,12 @@ export default function Studio() {
                     </p>
                   </div>
                 )}
-
                 <Step n={1} title={f.step1}>
                   <div
                     role="radiogroup"
                     aria-label={f.step1}
                     aria-describedby={errors.service ? "svc-err" : undefined}
-                    className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3"
+                    className="flex flex-col gap-2"
                   >
                     {services.map((s) => {
                       const on = s.id === service;
@@ -326,7 +254,8 @@ export default function Studio() {
                         <label
                           key={s.id}
                           htmlFor={`svc-${s.id}`}
-                          className={`relative flex min-h-[5.5rem] cursor-pointer flex-col justify-between gap-3 rounded-[3px] border p-4 transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-white-heat ${on ? "border-ember bg-ember/10" : errors.service ? "border-cherry" : "border-anvil hover:border-steel/60"}`}
+                          data-heat={s.featured ? "hot" : undefined}
+                          className={`relative flex cursor-pointer flex-col gap-2 rounded-[3px] border px-4 py-3.5 transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-white-heat ${on ? "border-ember bg-ember/10" : errors.service ? "border-cherry" : "border-anvil hover:border-steel/60"}`}
                         >
                           <input
                             type="radio"
@@ -340,11 +269,24 @@ export default function Studio() {
                             }}
                             className="sr-only"
                           />
-                          <span className="stencil text-[1.2rem] leading-[0.95] [--wdth:82]">{s.name[lang]}</span>
-                          <span className="readout flex items-baseline justify-between gap-2 text-[0.85rem] tracking-normal">
-                            <span style={{ color: on ? "var(--color-glow)" : "var(--color-iron)" }}>{formatCOP(s.price)}</span>
-                            <span className="text-[0.55rem] tracking-[0.08em] text-steel">{t.studio.units[s.unit]}</span>
+                          <span className="flex items-center justify-between gap-4">
+                            <span className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
+                              <span className="stencil text-[clamp(1.25rem,1.8vw,1.5rem)] leading-[0.95] [--wdth:80]">{s.name[lang]}</span>
+                              {s.featured && (
+                                <span className="readout rounded-[2px] bg-ember px-1.5 py-0.5 text-[0.56rem] text-scale">{t.studio.featured}</span>
+                              )}
+                            </span>
+                            <span className="readout flex shrink-0 flex-col items-end gap-0.5 tracking-normal">
+                              <span
+                                className="text-[clamp(1.1rem,1.6vw,1.35rem)]"
+                                style={{ color: on || s.featured ? "var(--color-glow)" : "var(--color-iron)" }}
+                              >
+                                {formatCOP(s.price)}
+                              </span>
+                              <span className="text-[0.55rem] tracking-[0.08em] text-steel">{t.studio.units[s.unit]}</span>
+                            </span>
                           </span>
+                          {on && <span className="max-w-[36rem] text-[0.92rem] leading-snug text-iron/80">{s.body[lang]}</span>}
                         </label>
                       );
                     })}
@@ -355,10 +297,13 @@ export default function Studio() {
                     </p>
                   )}
                 </Step>
+              </div>
 
+              {/* 02 and 03: when and who, then the total and the request */}
+              <div className="flex flex-col gap-7 border-t border-anvil p-5 sm:p-8 lg:col-span-5 lg:border-t-0">
                 <Step n={2} title={f.step2}>
-                  <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                    <Field id="b-date" label={f.date} error={errors.date}>
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <Field id="b-date" label={f.date} error={errors.date} wide={!chosen?.blocks}>
                       <input
                         id="b-date"
                         name="b-date"
@@ -389,7 +334,7 @@ export default function Studio() {
                           </button>
                           <output
                             aria-live="polite"
-                            className="readout grid min-w-24 place-items-center border-y border-anvil bg-forge text-[0.9rem] tracking-normal text-iron"
+                            className="readout grid min-w-20 flex-1 place-items-center border-y border-anvil bg-forge text-[0.9rem] tracking-normal text-iron"
                           >
                             {blocks} · {blocks * 4}h
                           </output>
@@ -414,7 +359,7 @@ export default function Studio() {
                         role="radiogroup"
                         aria-labelledby="slot-label"
                         aria-describedby={errors.slot ? "slot-err" : undefined}
-                        className="grid grid-cols-1 gap-2 sm:grid-cols-3"
+                        className="grid grid-cols-3 gap-2"
                       >
                         {slots.map((s) => {
                           const on = s.id === slot;
@@ -422,7 +367,7 @@ export default function Studio() {
                             <label
                               key={s.id}
                               htmlFor={`slot-${s.id}`}
-                              className={`flex min-h-12 cursor-pointer items-center justify-between gap-3 rounded-[3px] border px-4 py-3 transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-white-heat ${on ? "border-ember bg-ember/10" : errors.slot ? "border-cherry" : "border-anvil hover:border-steel/60"}`}
+                              className={`flex min-h-12 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-[3px] border px-2 py-2 text-center transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-white-heat ${on ? "border-ember bg-ember/10" : errors.slot ? "border-cherry" : "border-anvil hover:border-steel/60"}`}
                             >
                               <input
                                 type="radio"
@@ -436,8 +381,8 @@ export default function Studio() {
                                 }}
                                 className="sr-only"
                               />
-                              <span className="stencil text-[1.15rem] [--wdth:82]">{s.label[lang]}</span>
-                              <span className={`readout text-[0.62rem] ${on ? "text-glow" : "text-steel"}`}>{s.hours}</span>
+                              <span className="stencil text-[1.05rem] leading-none [--wdth:82]">{s.label[lang]}</span>
+                              <span className={`readout text-[0.56rem] ${on ? "text-glow" : "text-steel"}`}>{s.hours}</span>
                             </label>
                           );
                         })}
@@ -452,12 +397,9 @@ export default function Studio() {
                 </Step>
 
                 <Step n={3} title={f.step3}>
-                  <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                    <Field id="b-name" label={f.name} error={errors.name}>
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <Field id="b-name" label={f.name} error={errors.name} wide>
                       <input id="b-name" name="b-name" autoComplete="name" aria-invalid={errors.name ? true : undefined} aria-describedby={errors.name ? "b-name-err" : undefined} className={inputCls(errors.name)} />
-                    </Field>
-                    <Field id="b-artist" label={f.artist} optional={f.optional}>
-                      <input id="b-artist" name="b-artist" autoComplete="nickname" className={inputCls()} />
                     </Field>
                     <Field id="b-email" label={f.email} error={errors.email}>
                       <input id="b-email" name="b-email" type="email" autoComplete="email" aria-invalid={errors.email ? true : undefined} aria-describedby={errors.email ? "b-email-err" : undefined} className={inputCls(errors.email)} />
@@ -465,51 +407,21 @@ export default function Studio() {
                     <Field id="b-phone" label={f.phone} error={errors.phone}>
                       <input id="b-phone" name="b-phone" type="tel" autoComplete="tel" inputMode="tel" placeholder="+57" aria-invalid={errors.phone ? true : undefined} aria-describedby={errors.phone ? "b-phone-err" : undefined} className={inputCls(errors.phone)} />
                     </Field>
-                    <Field id="b-notes" label={f.notes} optional={f.optional} hint={f.notesHint} wide>
-                      <textarea id="b-notes" name="b-notes" rows={3} aria-describedby="b-notes-hint" className={`${inputCls()} resize-y py-3`} />
-                    </Field>
                   </div>
                 </Step>
-              </div>
 
-              {/* the summary rides along on desktop */}
-              <aside aria-label={f.summary} className="lg:col-span-4">
-                <div className="plate rounded-[3px] border border-anvil p-5 sm:p-6 lg:sticky lg:top-24" data-heat={chosen ? "hot" : "embers"}>
-                  <p className="stamp">{f.summary}</p>
-                  <dl className="readout mt-4 text-[0.68rem]">
-                    <div className="border-t border-iron/15 py-3">
-                      <dt className="text-steel">{f.step1}</dt>
-                      <dd className="stencil mt-1 text-[1.35rem] leading-none tracking-normal text-iron [--wdth:80]">
-                        {chosen ? chosen.name[lang] : <span className="text-steel">{f.pick}</span>}
-                      </dd>
-                    </div>
-                    <div className="border-t border-iron/15 py-3">
-                      <dt className="text-steel">{f.date}</dt>
-                      <dd className={`mt-1 first-letter:uppercase ${date ? "text-iron" : "text-steel"}`}>{dateLabel}</dd>
-                    </div>
-                    <div className="border-t border-iron/15 py-3">
-                      <dt className="text-steel">{f.slot}</dt>
-                      <dd className={`mt-1 ${chosenSlot ? "text-iron" : "text-steel"}`}>
-                        {chosenSlot ? `${chosenSlot.label[lang]} · ${chosenSlot.hours}` : f.noSlot}
-                        {chosen?.blocks && ` · ${blocks * 4}h`}
-                      </dd>
-                    </div>
-                    <div className="border-y border-iron/15 py-4">
-                      <dt className="text-steel">{f.total}</dt>
-                      <dd className="mt-2 flex items-baseline gap-2">
-                        <span className="text-[2.25rem] leading-none tracking-normal" style={{ color: chosen ? "var(--color-glow)" : "var(--color-anvil)" }}>
-                          {formatCOP(total)}
-                        </span>
-                        <span className="text-steel">{t.studio.currency}</span>
-                      </dd>
-                    </div>
-                  </dl>
-                  <p className="mt-4 text-[0.9rem] leading-relaxed text-iron/70">{f.disclaimer}</p>
-                  <button
-                    type="submit"
-                    aria-disabled={status === "sending"}
-                    className="btn btn-hot mt-6 w-full"
-                  >
+                {/* the total and the request */}
+                <div data-heat={chosen ? "hot" : "embers"} className="border-t border-iron/15 pt-5">
+                  <p className="readout flex items-baseline justify-between gap-4 text-[0.66rem] text-steel">
+                    <span>{f.total}</span>
+                    <span className="flex items-baseline gap-2">
+                      <span className="text-[1.9rem] leading-none tracking-normal" style={{ color: chosen ? "var(--color-glow)" : "var(--color-anvil)" }}>
+                        {formatCOP(total)}
+                      </span>
+                      <span>{t.studio.currency}</span>
+                    </span>
+                  </p>
+                  <button type="submit" aria-disabled={status === "sending"} className="btn btn-hot mt-4 w-full">
                     {status === "sending" ? (
                       <>
                         <span aria-hidden="true" className="sending-dot size-2 rounded-full bg-scale" />
@@ -522,7 +434,8 @@ export default function Studio() {
                       </>
                     )}
                   </button>
-                  <p className="mt-4 text-[0.8rem] leading-relaxed text-steel">
+                  <p className="mt-3 text-[0.85rem] leading-snug text-iron/70">{f.disclaimer}</p>
+                  <p className="mt-2 text-[0.75rem] leading-relaxed text-steel">
                     {f.consent}{" "}
                     <Link href="/terminos" className="text-iron underline decoration-iron/30 underline-offset-2 hover:text-white-heat">
                       {t.legal.terms.toLowerCase()}
@@ -534,7 +447,7 @@ export default function Studio() {
                     .
                   </p>
                 </div>
-              </aside>
+              </div>
             </form>
           )}
         </div>

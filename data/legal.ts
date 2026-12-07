@@ -12,7 +12,7 @@ export type LegalSection = { id: string; title: string; body: string[]; list?: s
 export type LegalDoc = { title: string; intro: string; sections: LegalSection[] };
 
 export const legalMeta = {
-  updated: "2026-11-26",
+  updated: "2026-12-06",
   draft: true,
   /** TODO: legal details of the company. */
   holder: "Forest Media Récords",
@@ -100,7 +100,7 @@ export const privacy: Record<"es" | "en", LegalDoc> = {
         body: ["Solo los que tú nos das y los mínimos para que el sitio funcione:"],
         list: [
           "Envío de demos: nombre artístico, correo, ciudad, link a tu música y el mensaje que escribas.",
-          "Reservas del estudio: nombre, nombre artístico, correo, número de WhatsApp, servicio, fecha, franja horaria y notas del proyecto.",
+          "Reservas del estudio: nombre, correo, número de WhatsApp, servicio, fecha y franja horaria.",
           "Preferencias en tu navegador: el idioma elegido y tu decisión sobre cookies, guardados en el almacenamiento local de tu dispositivo.",
         ],
       },
@@ -194,7 +194,7 @@ export const privacy: Record<"es" | "en", LegalDoc> = {
         body: ["Only what you give us, plus the minimum the site needs to work:"],
         list: [
           "Demo submissions: artist name, email, city, link to your music and your message.",
-          "Studio bookings: name, artist name, email, WhatsApp number, service, date, time slot and project notes.",
+          "Studio bookings: name, email, WhatsApp number, service, date and time slot.",
           "Browser preferences: your chosen language and your cookie choice, kept in your device's local storage.",
         ],
       },

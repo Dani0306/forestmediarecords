@@ -32,3 +32,4 @@ related:
 
 ## Decisions
 [[Studio booking is a request]]
+- 2026-12-06: cleaned up at the team's request (2,396 → 1,092 px desktop, 4,058 → 1,699 px phone): one plate where the services are the price list and step 1; date and slot, then name, email and WhatsApp, the total and "Solicitar reserva". Removed: the separate rate card, the sticky summary, "Nombre artístico" and "¿Qué vas a grabar?" (privacy text updated, policy date 2026-12-06). Prompt 010.

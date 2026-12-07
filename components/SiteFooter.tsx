@@ -17,11 +17,11 @@ export default function SiteFooter() {
   const links = [
     ...(joyaLive(joyaOculta, now) ? [{ href: "/#joya", label: t.nav.joya }] : []),
     { href: "/#agenda", label: t.nav.agenda },
-    { href: "/#tendencia", label: t.nav.trending },
     { href: "/#artistas", label: t.nav.artists },
-    { href: "/#streamers", label: t.nav.streamers },
+    { href: "/#tendencia", label: t.nav.trending },
     { href: "/#estudio", label: t.nav.studio },
     { href: "/#kick", label: t.nav.kick },
+    { href: "/#streamers", label: t.nav.streamers },
     { href: "/#demos", label: t.nav.demos },
     ...(hasSupport ? [{ href: "/#apoyar", label: t.nav.support }] : []),
     { href: "/#siguenos", label: t.follow.title },

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { site } from "@/data/site";
 import { formatCOP } from "@/data/studio";
-import { hasBreb, hasPaypal } from "@/data/support";
+import { hasBreb, hasPaypal, type SupportScene } from "@/data/support";
 import { useLang } from "@/lib/i18n";
 import { supportView } from "@/lib/support";
 import PayPalDonate from "./support/PayPalDonate";
@@ -35,6 +35,52 @@ const SPARKS: [number, number, number, number][] = [
   [84, 40, -146, 0.06],
   [92, 74, -100, 0.02],
 ];
+
+/**
+ * The scene behind the section's top: one of our artists recording, a muted loop graded into the
+ * forge (grayscale with the heat ramp, like `.iron-photo`) under scrims that keep the copy legible.
+ * It plays only while on screen and stays on its poster under reduced motion. Decorative: the
+ * caption over it says who it is.
+ */
+function Scene({ scene }: { scene: SupportScene }) {
+  const video = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = video.current;
+    if (!v || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) v.play().catch(() => {});
+        else v.pause();
+      },
+      { threshold: 0.1 },
+    );
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div aria-hidden="true" data-heat="hot" className="absolute inset-x-0 top-0 -z-10 h-[26rem] sm:h-[30rem] lg:h-[36rem]">
+      <div className="iron-photo absolute inset-0" style={{ "--lift": 1.15 } as React.CSSProperties}>
+        <video
+          ref={video}
+          muted
+          loop
+          playsInline
+          preload="none"
+          poster={scene.poster}
+          tabIndex={-1}
+          className="size-full object-cover"
+          style={{ objectPosition: scene.focus ?? "50% 35%" }}
+        >
+          <source src={scene.mp4} type="video/mp4" />
+          <source src={scene.webm} type="video/webm" />
+        </video>
+      </div>
+      {/* the title's corner darker, the artist left clear; the band fades into the floor below */}
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgb(11_11_13/0.86)_0%,rgb(11_11_13/0.55)_34%,rgb(11_11_13/0.12)_58%,rgb(11_11_13/0.3)_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_bottom,var(--color-forge)_0%,transparent_14%,transparent_52%,var(--color-forge)_100%)]" />
+    </div>
+  );
+}
 
 /**
  * "Apoya a Forest": support the label. The Bre-B key is stamped on a steel ingot;
@@ -74,7 +120,7 @@ export default function Support() {
   // the key may only break after an @ or a dot, never at a hyphen or inside a word (unless one part alone can't fit)
   const keyParts = (data.breb.key.match(/[^@.]*[@.]?/g) ?? [data.breb.key]).filter(Boolean);
   if (keyParts.length > 1 && keyParts[0] === "@") keyParts.splice(0, 2, `@${keyParts[1]}`); // a leading @ stays with its word
-  const { side } = data.photos;
+  const scene = data.scene;
   const board = data.showBoard;
 
   const copy = async () => {
@@ -130,47 +176,44 @@ export default function Support() {
   ) : null;
 
   return (
-    <section id="apoyar" aria-labelledby="apoyar-title" className="border-t border-anvil">
+    <section id="apoyar" aria-labelledby="apoyar-title" className="relative isolate overflow-clip border-t border-anvil">
+      {scene && <Scene scene={scene} />}
       <div className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
-        {/* the section's title, set like every other section's: headline left, intro right */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
-          <h2 id="apoyar-title" className="stencil drop text-[clamp(2.75rem,6vw,4.5rem)] [--wdth:74] lg:col-span-7">
-            {s.title}
-          </h2>
-          <p className="max-w-[32rem] text-[1.0625rem] leading-relaxed text-iron/80 lg:col-span-5">{s.lede}</p>
+        {/* the band: one of our artists recording, the title stamped in its dark corner */}
+        <div className="flex min-h-[15rem] flex-col justify-end gap-6 sm:min-h-[18rem] lg:min-h-[22rem] lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <h2 id="apoyar-title" className="stencil drop text-[clamp(3.25rem,8vw,6.5rem)] leading-[0.84] [--wdth:68]">
+              {s.title}
+            </h2>
+            <p className="mt-4 max-w-[30rem] text-[1.0625rem] leading-relaxed text-iron/90">{s.lede}</p>
+          </div>
+          {scene && (
+            <p data-heat="hot" className="readout flex items-center gap-3 text-[0.62rem] text-iron/85 lg:pb-2">
+              <span aria-hidden="true" className="heat-bar block h-[3px] w-10 rounded-full" />
+              {scene.caption[lang]}
+            </p>
+          )}
         </div>
 
-        <div className="mt-12 grid gap-x-8 gap-y-10 lg:mt-16 lg:grid-cols-12">
-          {/* the label's own mark with why it matters: the vinyl logo whole, never cropped or graded */}
-          <div className="plate order-2 flex flex-col overflow-hidden rounded-[3px] border border-anvil lg:order-none lg:col-span-5">
-            <div className="flex flex-1 items-center justify-center px-8 py-10 sm:py-12">
-              <Image
-                src="/brand/logo.png"
-                alt={s.logoAlt}
-                width={1254}
-                height={1254}
-                sizes="(max-width: 640px) 62vw, 22rem"
-                className="forge-in h-auto w-[min(62%,20rem)] drop-shadow-[0_24px_40px_rgb(0_0_0/0.65)]"
-              />
-            </div>
-            <ul className="border-t border-iron/15 px-5 sm:px-8">
-              {s.messages.map((m, i) => (
-                <li key={m.title} className="drop border-b border-iron/15 py-5 last:border-b-0 sm:py-6">
-                  <p className="stencil text-[clamp(1.5rem,2.6vw,2rem)] leading-[0.95] [--wdth:80]">{m.title}</p>
-                  <p className="mt-2 max-w-[30rem] text-[1rem] leading-relaxed text-iron/75">{m.body}</p>
-                  {i === 0 && data.suggested.length > 0 && (
-                    <p className="readout mt-3 text-[0.65rem] leading-relaxed text-steel">
-                      {s.suggested}: <span className="text-iron/85">{data.suggested.map(formatCOP).join(" · ")}</span>
-                      {tag}
-                    </p>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
+        <div className="mt-10 grid gap-x-10 gap-y-10 lg:mt-14 lg:grid-cols-12 lg:items-start">
+          {/* why it matters */}
+          <ul className="order-2 border-t border-iron/20 lg:order-none lg:col-span-5">
+            {s.messages.map((m, i) => (
+              <li key={m.title} className="border-b border-iron/20 py-4">
+                <p className="stencil text-[clamp(1.3rem,2vw,1.6rem)] leading-[0.95] [--wdth:80]">{m.title}</p>
+                <p className="mt-1.5 text-[0.95rem] leading-snug text-iron/80">{m.body}</p>
+                {i === 0 && data.suggested.length > 0 && (
+                  <p className="readout mt-2 text-[0.62rem] leading-relaxed text-steel">
+                    {s.suggested}: <span className="text-iron/85">{data.suggested.map(formatCOP).join(" · ")}</span>
+                    {tag}
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
 
           {/* the ways to give */}
-          <div className="order-1 lg:order-none lg:col-span-7 lg:col-start-6">
+          <div className="order-1 lg:order-none lg:col-span-7">
             {breb && (
               <div className="ingot forge-in" data-struck={struck ? "" : undefined}>
                 <div
@@ -338,39 +381,10 @@ export default function Support() {
 
         </div>
 
-        {/* who backs the forge, beside the desk their support pays for */}
-        {(board || side.src) && (
-          <div className="mt-16 grid gap-x-8 gap-y-8 lg:mt-24 lg:grid-cols-12">
-            {board && (
-              <div className={side.src ? "lg:col-span-8" : "lg:col-span-12"}>
-                <Supporters supporters={data.supporters} sample={sample} whatsapp={whatsapp} />
-              </div>
-            )}
-            {side.src && (
-              <figure data-heat="hot" className={`forge-in flex flex-col ${board ? "lg:col-span-4" : "lg:col-span-12"}`}>
-                <div
-                  className={`parallax iron-photo relative aspect-[4/5] overflow-hidden rounded-[3px] border border-anvil bg-forge-3 sm:aspect-[16/9] ${
-                    board ? "lg:aspect-auto lg:min-h-[26rem] lg:flex-1" : "lg:aspect-[21/9]"
-                  }`}
-                  style={{ "--lift": side.lift ?? 0.9 } as React.CSSProperties}
-                >
-                  {/* beside the board the slot is taller than the shot: the frame overshoots the foot so the
-                      desk stays in the picture and the dark floor falls outside it */}
-                  <div className={`absolute inset-x-0 top-0 h-full ${board ? "lg:h-[122%]" : ""}`}>
-                    <Image
-                      src={side.src}
-                      alt={side.alt[lang]}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 30vw"
-                      className="object-cover"
-                      style={{ objectPosition: side.focus ?? "50% 40%" }}
-                    />
-                  </div>
-                </div>
-                <span aria-hidden="true" className="heat-bar mt-3 block h-[3px] w-10 rounded-full" />
-                {side.caption && <figcaption className="readout mt-2 text-[0.6rem] text-steel">{side.caption[lang]}</figcaption>}
-              </figure>
-            )}
+        {/* who backs the forge */}
+        {board && (
+          <div className="mt-12 lg:mt-16">
+            <Supporters supporters={data.supporters} sample={sample} whatsapp={whatsapp} />
           </div>
         )}
 

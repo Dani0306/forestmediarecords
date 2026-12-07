@@ -30,14 +30,14 @@ Working vault for the **Forest Media Récords** website: a bilingual (ES/EN) lab
 2. [[Joya oculta]] ("La joya oculta de esta semana", shows when `data/joyaOculta.ts` holds the week's songs)
 3. [[Mundial de Tiraderas]]
 4. [[Agenda]]
-5. [[Trending]]
-6. [[Artists]]
+5. [[Artists]]
+6. [[Trending]]
 7. [[Top songs]]
-8. [[Streamers]]
+8. [[Studio]]
 9. [[Kick section]] ("Lo más reciente en Kick": leads with [[Futuras Promesas 4]] and its case board)
-10. [[Support]] (shows when `data/support.ts` holds a way to give; the Bre-B details are filled since 2026-11-26)
-11. [[Studio]]
-12. [[Demo form]]
+10. [[Streamers]]
+11. [[Demo form]]
+12. [[Support]] (shows when `data/support.ts` holds a way to give; the Bre-B details are filled since 2026-11-26)
 13. [[Follow us]]
 14. [[Team]] ("Nuestro equipo": everyone at the label, name, position and bio)
 
