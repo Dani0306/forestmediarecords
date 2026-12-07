@@ -925,6 +925,52 @@ a {
   }
 }
 
+/* ── Song poll ("Marcador"): score keys inside band plates ──
+   A key takes its band's heat (--h from the plate's data-heat) on hover and
+   when chosen; it presses in on tap. Results rise into the same plates. */
+.poll-key {
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    opacity 0.2s ease,
+    transform 0.14s var(--ease-hammer);
+}
+.poll-key:active:not(:disabled) {
+  transform: scale(0.96);
+}
+.poll-key[aria-pressed="true"] {
+  border-color: var(--h);
+  background-color: color-mix(in oklab, var(--h) 16%, var(--color-forge));
+}
+@media (hover: hover) and (pointer: fine) {
+  .poll-key:hover:not(:disabled) {
+    border-color: var(--h);
+    background-color: color-mix(in oklab, var(--h) 12%, var(--color-forge));
+  }
+}
+.poll-in {
+  animation: poll-in 0.45s var(--ease-hammer) both;
+}
+@keyframes poll-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .poll-in {
+    animation-name: poll-fade;
+  }
+  .poll-key:active:not(:disabled) {
+    transform: none;
+  }
+}
+@keyframes poll-fade {
+  from {
+    opacity: 0;
+  }
+}
+
 /* ── Team ("Nuestro equipo"): touchmarks, the tab rail and the plate ──
    A touchmark is the smith's mark: initials in a square die with an inner
    bevel, cold at rest. It heats (ember edge, glow letters, a low ember glow)
