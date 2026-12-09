@@ -40,6 +40,7 @@ Working vault for the **Forest Media Récords** website: a bilingual (ES/EN) lab
 12. [[Support]] (shows when `data/support.ts` holds a way to give; the Bre-B details are filled since 2026-11-26)
 13. [[Follow us]]
 14. [[Team]] ("Nuestro equipo": everyone at the label, name, position and bio)
+15. [[404 page]] ("Pista no encontrada": a record with its needle in the last groove, and a tracklist back)
 
 Past sections: [[Cantina de Trianiss]] (removed 2026-11-29, now a trending card), [[Releases]] and [[La forja]] (removed 2026-12-06, see [[Lo nuevo and La forja leave the page]]).
 
