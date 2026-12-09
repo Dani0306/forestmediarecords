@@ -2488,3 +2488,78 @@ a.follow-row:is(:hover, :focus-visible) .follow-cta {
     }
   }
 }
+
+/* ── 404 ("Pista no encontrada"): a record turning, the needle parked in its last groove ──
+   The arm pivots outside the record's top-right corner and rests on the groove just outside
+   the label. It drops once on load, then the record turns at 33⅓ rpm. Both rest under
+   reduced motion, with the needle already down. */
+.nf-arm {
+  position: absolute;
+  right: -8%;
+  top: -6%;
+  width: 56%;
+  height: 8px;
+  border-radius: 4px;
+  transform-origin: right center;
+  rotate: -43.5deg;
+  background: linear-gradient(180deg, #8d9198, #4a4d53);
+  box-shadow: 0 10px 16px -6px rgb(0 0 0 / 0.9);
+}
+.nf-arm::before {
+  /* the headshell at the needle end */
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 50%;
+  width: 26px;
+  height: 16px;
+  translate: 0 -50%;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #a3a7ae, #54575d);
+  box-shadow: 0 6px 10px -4px rgb(0 0 0 / 0.9);
+}
+.nf-arm::after {
+  /* the pivot */
+  content: "";
+  position: absolute;
+  right: -15px;
+  top: 50%;
+  width: 30px;
+  height: 30px;
+  translate: 0 -50%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, #17171b 0 22%, transparent 24%),
+    linear-gradient(180deg, #8d9198, #3d4046);
+  box-shadow:
+    0 0 0 1px rgb(236 230 218 / 0.1),
+    0 12px 18px -8px rgb(0 0 0 / 0.95);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nf-spin {
+    animation: spin 1.8s linear infinite;
+  }
+  .nf-arm {
+    animation: nf-drop 1.1s var(--ease-hammer) 0.45s both;
+  }
+}
+@keyframes nf-drop {
+  from {
+    rotate: -6deg;
+  }
+}
+.nf-arrow {
+  opacity: 0.55;
+  transition:
+    opacity 0.2s ease,
+    translate 0.2s var(--ease-hammer);
+}
+@media (hover: hover) and (pointer: fine) {
+  .nf-track:hover .nf-arrow {
+    opacity: 1;
+    translate: 3px 0;
+  }
+}
+.nf-track:focus-visible .nf-arrow {
+  opacity: 1;
+}

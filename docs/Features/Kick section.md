@@ -19,7 +19,7 @@ Since 2026-11-04 the section leads with **Futuras Promesas #4** (7 Nov, 9:00 PM;
 
 "En vivo en Kick", led by the latest **Kick edition** from `data/kick.ts` (the first entry): since 2026-10-08 **Futuras Promesas #3** (7 Oct, 9:00 PM), winner **2BLE B** from Barranquilla, motto "El talento también es del Caribe". Its poster prints cities, not names, so the row shows **Ciudades: Medellín × Bogotá × Barranquilla** (winner's city in ember) until the competitors' names exist. Posters: `futuras-promesas/ft3-ganador.avif` (winner, front) and `futuras-promesas/ft3-poster.avif` (line-up, behind). Futuras Promesas #2 (Jhanky) stays in `editions` as the previous edition.
 - Background: the lead poster blurred into a dark glow (static, cheap to scroll).
-- Posters `public/futuras-promesas/ft2-ganador.avif` (winner) and `kick2.avif` (line-up) pinned like prints; hover straightens one.
+- Posters of the first versions (the Futuras Promesas #2 winner and line-up) pinned like prints; hover straightens one. Those #2 images were removed 2026-12-08: only the newest edition's posters are drawn.
 - Bottom plate: upcoming streams (from `data/events.ts`, heat-coloured dates) and the channel **`leolugolive`** with "Ir al canal". Every "Ver en Kick" action links to `https://kick.com/leolugolive`.
 - Channels: the supporting channel **`leolugolive`** first (logo), then the team's other Kick channels taken from `data/streamers.ts` (today **`trianiss`**, with his photo zoomed on the face). Artist channels were removed earlier.
 

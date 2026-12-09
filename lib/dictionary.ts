@@ -505,6 +505,13 @@ const es = {
     more: "Política de privacidad",
     settings: "Preferencias de cookies",
   },
+  notFound: {
+    title: ["Pista no", "encontrada"],
+    code: "Error 404",
+    lede: "Esta pista no está en el disco. Puede que el enlace esté mal escrito o que la página ya no exista.",
+    home: "Volver al inicio",
+    pick: "Elige otra pista",
+  },
   legal: {
     privacy: "Política de privacidad",
     terms: "Términos y condiciones",
@@ -1139,6 +1146,13 @@ const en: Dict = {
     necessary: "Necessary only",
     more: "Privacy policy",
     settings: "Cookie preferences",
+  },
+  notFound: {
+    title: ["Track not", "found"],
+    code: "Error 404",
+    lede: "This track isn't on the record. The link may be mistyped, or the page may no longer exist.",
+    home: "Back to home",
+    pick: "Pick another track",
   },
   legal: {
     privacy: "Privacy policy",
