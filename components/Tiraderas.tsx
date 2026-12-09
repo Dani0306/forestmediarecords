@@ -49,14 +49,16 @@ function Corner({
         <div
           className={`iron-photo relative aspect-[4/5] overflow-hidden lg:aspect-square rounded-[3px] border bg-forge-2 shadow-[0_40px_80px_-40px_rgb(0_0_0/0.95)] ${champion ? "border-[var(--h)]" : "border-anvil"}`}
         >
-          <Image
-            src={p.photo.src}
-            alt=""
-            fill
-            sizes="(min-width: 1024px) 34vw, 46vw"
-            className="object-cover"
-            style={{ objectPosition: p.photo.focus ?? "50% 30%" }}
-          />
+          {p.photo && (
+            <Image
+              src={p.photo.src}
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 34vw, 46vw"
+              className="object-cover"
+              style={{ objectPosition: p.photo.focus ?? "50% 30%" }}
+            />
+          )}
           <span aria-hidden="true" className="fighter-heat heat-bar absolute inset-x-0 bottom-0 z-10 block h-[3px]" />
           {champion && (
             <span className="win-stamp stencil absolute left-1/2 top-[46%] z-10 -translate-x-1/2">{c.champion}</span>
