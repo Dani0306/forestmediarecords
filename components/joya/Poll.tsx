@@ -40,6 +40,19 @@ export default function Poll({ week, title, forced }: { week: string; title: str
   useEffect(() => {
     if (forced) return;
     let alive = true;
+    // a shared link (/votar → /#votar) jumps here before the page has finished settling (the
+    // language swap and the late layout move things): when the poll appears, aim once more,
+    // unless the visitor has already started scrolling
+    let touched = false;
+    const mark = () => {
+      touched = true;
+    };
+    const inputs = ["wheel", "touchmove", "keydown", "pointerdown"] as const;
+    inputs.forEach((e) => window.addEventListener(e, mark, { passive: true, once: true }));
+    const aim = () => {
+      if (touched || location.hash !== "#votar") return;
+      requestAnimationFrame(() => document.getElementById("votar")?.scrollIntoView({ block: "start" }));
+    };
     void loadPoll(week).then((state) => {
       if (!alive || !state || !state.configured || !state.open) return;
       if (state.voted && state.tally) {
@@ -49,9 +62,11 @@ export default function Poll({ week, title, forced }: { week: string; title: str
       } else {
         setPhase("vote");
       }
+      aim();
     });
     return () => {
       alive = false;
+      inputs.forEach((e) => window.removeEventListener(e, mark));
     };
   }, [week, forced]);
 
