@@ -240,7 +240,11 @@ export default function JoyaOculta({
                 {t.joya.failed}
               </p>
             )}
-            <Poll week={week.from} title={song.title} forced={poll} />
+            {/* the poll's anchor (forestmediarecords.com/#votar, short link /votar): it stays in place
+                while the poll itself waits for the store, so the jump lands on the right spot */}
+            <div id="votar" className="scroll-mt-4">
+              <Poll week={week.from} title={song.title} forced={poll} />
+            </div>
           </div>
         </div>
       </div>
