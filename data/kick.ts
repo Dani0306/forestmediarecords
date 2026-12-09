@@ -88,28 +88,7 @@ export const editions: KickEdition[] = [
     format: { es: "Competencia de tiraderas en Kick", en: "Tiraderas competition on Kick" },
     when: { es: "23 de octubre · 7:30 PM", en: "October 23 · 7:30 PM" },
     lineup: ["Cang5", "Pablomeji4", "Cuartiz", "ElFerpo2", "Emvy_29", "soyjosema"],
-    posters: [
-      {
-        src: "/tiraderas/face-off.avif",
-        width: 1280,
-        height: 720,
-        label: { es: "Face off", en: "Face off" },
-        alt: {
-          es: "Cinco streamers en videollamada durante el face off del Mundial de Tiraderas, en Kick.",
-          en: "Five streamers on a video call during the Mundial de Tiraderas face off, on Kick.",
-        },
-      },
-      {
-        src: "/tiraderas/sorteo.avif",
-        width: 1280,
-        height: 720,
-        label: { es: "Sorteo", en: "The draw" },
-        alt: {
-          es: "Tres streamers en videollamada durante el sorteo del Mundial de Tiraderas, en Kick.",
-          en: "Three streamers on a video call during the Mundial de Tiraderas draw, on Kick.",
-        },
-      },
-    ],
+    posters: [], // images removed 2026-12-08: only the newest edition's posters are drawn
   },
   {
     id: "futuras-promesas-3",
@@ -155,27 +134,6 @@ export const editions: KickEdition[] = [
     winnerUrl: "https://www.instagram.com/jhanky.10/",
     motto: { es: "El talento también se premia", en: "Talent gets rewarded too" },
     lineup: ["Jhanky", "Kamerongray", "Superwil", "Vcelest", "Falo KLK"],
-    posters: [
-      {
-        src: "/futuras-promesas/ft2-ganador.avif",
-        width: 1313,
-        height: 1751,
-        label: { es: "Ganador", en: "Winner" },
-        alt: {
-          es: "Afiche de Futuras Promesas #2: Jhanky, ganador, sobre una bicicleta con camiseta amarilla. Forest Media Records presenta, en Kick: kick.com/leolugolive.",
-          en: "Futuras Promesas #2 poster: Jhanky, the winner, on a bike in a yellow jersey. Presented by Forest Media Records on Kick: kick.com/leolugolive.",
-        },
-      },
-      {
-        src: "/futuras-promesas/ft2-poster.avif",
-        width: 675,
-        height: 794,
-        label: { es: "Line-up", en: "Line-up" },
-        alt: {
-          es: "Afiche de la sesión de streaming de Futuras Promesas #2 con Jhanky, Kamerongray, Superwil, Vcelest y Falo KLK.",
-          en: "Futuras Promesas #2 streaming session poster with Jhanky, Kamerongray, Superwil, Vcelest and Falo KLK.",
-        },
-      },
-    ],
+    posters: [], // images removed 2026-12-08: only the newest edition's posters are drawn
   },
 ];

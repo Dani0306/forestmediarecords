@@ -35,7 +35,7 @@ export function eventPhoto(e: ForgeEvent): EventPhoto | undefined {
       alt: { es: `${judge.name}, juez del ${tiraderas.name}`, en: `${judge.name}, ${tiraderas.name} judge` },
     };
   }
-  const player = tiraderas.participants.find((p) => p.photo.src === e.image);
+  const player = tiraderas.participants.find((p) => p.photo?.src === e.image);
   if (player) {
     return {
       src: e.image,

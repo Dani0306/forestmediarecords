@@ -21,15 +21,16 @@ export type Round = {
   watchLabel?: { es: string; en: string };
 };
 
-/** A confirmed competitor: Kick name, channel and photo (`public/participants/`). */
+/** A confirmed competitor: Kick name, channel and photo (`public/tiraderas/participants/`).
+ * Only the two finalists keep a photo; the section no longer shows the knocked-out players. */
 export type Participant = {
   name: string;
   url: string;
-  photo: { src: string; width: number; height: number; focus?: string };
+  photo?: { src: string; width: number; height: number; focus?: string };
 };
 
-/** A confirmed judge: same shape as a participant (Kick name, channel, photo). */
-export type Judge = Participant;
+/** A confirmed judge: Kick name, channel and photo (always shown). */
+export type Judge = Required<Participant>;
 
 export const tiraderas = {
   name: "Mundial de Tiraderas",
@@ -72,44 +73,20 @@ export const tiraderas = {
     {
       name: "Emvy_29",
       url: "https://kick.com/emvy-29",
-      photo: {
-        src: "/tiraderas/participants/emvy_29.avif",
-        width: 1200,
-        height: 1600,
-        focus: "50% 30%",
-      },
     },
     {
       name: "Cuartiz",
       url: "https://kick.com/cuartiz",
-      photo: {
-        src: "/tiraderas/participants/cuartiz.avif",
-        width: 540,
-        height: 808,
-        focus: "50% 60%",
-      },
     },
     {
       // added 2026-10-14
       name: "Cang5",
       url: "https://kick.com/cang5",
-      photo: {
-        src: "/tiraderas/participants/cang5.avif",
-        width: 1011,
-        height: 1167,
-        focus: "52% 45%",
-      },
     },
     {
       // the eighth, revealed 2026-10-16
       name: "Pablomeji4",
       url: "https://kick.com/pablomeji4",
-      photo: {
-        src: "/tiraderas/participants/pablomeji4.avif",
-        width: 1179,
-        height: 1268,
-        focus: "45% 35%",
-      },
     },
     {
       // added 2026-11-10 (Round 2 duelist)
