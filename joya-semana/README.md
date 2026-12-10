@@ -15,7 +15,7 @@ Aquí van los archivos de **"La joya oculta de esta semana"**, la canción que s
 
 - Artista: Lentino, RS el Italiano o Leykan
 - Título, como aparece en Spotify
-- Enlace de Spotify y de YouTube
+- Enlace de Spotify y de YouTube (si no está en Spotify, solo YouTube: ese enlace pasa a ser el botón principal)
 - Año y si es explícita (opcional)
 - Una frase de por qué es la joya, en español e inglés (opcional; si no la das, no se inventa)
 - El jueves en que sale
