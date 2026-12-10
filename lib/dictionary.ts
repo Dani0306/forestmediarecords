@@ -532,7 +532,7 @@ const es = {
   joya: {
     title: "La joya oculta de esta semana",
     intro:
-      "Una canción elegida por nuestro equipo, de uno de nuestros artistas, que vale totalmente la pena escuchar. Sale cada jueves: sé el primero en descubrirla. Escucha un fragmento aquí y la canción completa en Spotify.",
+      "Una canción elegida por nuestro equipo, de uno de nuestros artistas, que vale totalmente la pena escuchar. Sale cada jueves: sé el primero en descubrirla. Escucha un fragmento aquí y luego la canción completa.",
     poll: {
       question: "¿Qué te pareció «{title}»?",
       bands: { low: "No me llega", mid: "Buena", high: "Palo" },
@@ -572,7 +572,7 @@ const es = {
     pause: "Pausar",
     spotify: "Escuchar en Spotify",
     youtube: "Ver en YouTube",
-    failed: "No se pudo cargar el fragmento. Escúchala completa en Spotify.",
+    failed: "No se pudo cargar el fragmento. Escúchala completa con el enlace de arriba.",
     explicit: "Explícita",
     sample: "Ejemplo",
     coverOf: "Portada de",
@@ -1174,7 +1174,7 @@ const en: Dict = {
   joya: {
     title: "This week's hidden gem",
     intro:
-      "A song picked by our team, by one of our artists, that's absolutely worth your time. It drops every Thursday: be the first to hear it. Play a piece here and the whole song on Spotify.",
+      "A song picked by our team, by one of our artists, that's absolutely worth your time. It drops every Thursday: be the first to hear it. Play a piece here, then hear the whole song.",
     poll: {
       question: "What did you think of “{title}”?",
       bands: { low: "Not feeling it", mid: "Good", high: "Banger" },
@@ -1213,7 +1213,7 @@ const en: Dict = {
     pause: "Pause",
     spotify: "Listen on Spotify",
     youtube: "Watch on YouTube",
-    failed: "The preview didn't load. Hear the whole song on Spotify.",
+    failed: "The preview didn't load. Hear the whole song with the link above.",
     explicit: "Explicit",
     sample: "Sample",
     coverOf: "Cover of",

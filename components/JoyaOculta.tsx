@@ -221,18 +221,26 @@ export default function JoyaOculta({
                     <ArrowUpRight className="size-4" />
                   </a>
                 )}
-                {song.youtube && (
-                  <a
-                    href={song.youtube}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`${t.joya.youtube}: «${song.title}»`}
-                    title={t.joya.youtube}
-                    className="btn btn-steel size-[3.25rem] px-0"
-                  >
-                    <YouTube className="size-5 text-ember" />
-                  </a>
-                )}
+                {song.youtube &&
+                  (song.spotify ? (
+                    <a
+                      href={song.youtube}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${t.joya.youtube}: «${song.title}»`}
+                      title={t.joya.youtube}
+                      className="btn btn-steel size-[3.25rem] px-0"
+                    >
+                      <YouTube className="size-5 text-ember" />
+                    </a>
+                  ) : (
+                    // not on Spotify: YouTube is the song's one hot button
+                    <a href={song.youtube} target="_blank" rel="noreferrer" className="btn btn-hot">
+                      <YouTube className="size-5" />
+                      {t.joya.youtube}
+                      <ArrowUpRight className="size-4" />
+                    </a>
+                  ))}
               </ShareStory>
             </div>
             {isFailed && (

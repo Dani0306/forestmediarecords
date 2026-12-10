@@ -40,8 +40,8 @@ const C = {
 };
 
 const COPY = {
-  es: { ask: ["¿Ya calificaste la", "canción de la semana"], on: "en FMR?", gem: "La joya", listen: "Escúchala en Spotify" },
-  en: { ask: ["Have you rated", "the song of the week"], on: "on FMR?", gem: "The gem", listen: "Listen on Spotify" },
+  es: { ask: ["¿Ya calificaste la", "canción de la semana"], on: "en FMR?", gem: "La joya", listen: "Escúchala en {platform}" },
+  en: { ask: ["Have you rated", "the song of the week"], on: "on FMR?", gem: "The gem", listen: "Listen on {platform}" },
 };
 
 const fontsDir = join(process.cwd(), "assets/fonts");
@@ -255,7 +255,7 @@ export async function GET(_req: Request, { params }: RouteContext<"/joya/story/[
             {song.title.toUpperCase()}
           </div>
           <span style={{ marginTop: 18, fontSize: 30, letterSpacing: 5, color: C.glow }}>{artist.toUpperCase()}</span>
-          <span style={{ marginTop: 34, fontSize: 22, letterSpacing: 4, color: C.steel }}>{t.listen.toUpperCase()}</span>
+          <span style={{ marginTop: 34, fontSize: 22, letterSpacing: 4, color: C.steel }}>{t.listen.replace("{platform}", song.spotify ? "Spotify" : "YouTube").toUpperCase()}</span>
         </div>
       </div>
     ),

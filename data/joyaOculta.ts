@@ -22,7 +22,8 @@
  *      `assets/story/cover.jpg`, with this week's `from` in `assets/story/cover.json`.
  *    - `clip`: the ~30 s MP3 in the same folder (1 s fade in, 2 s fade out, 128 kbps).
  *      Without one, the song shows only its links.
- *    - `spotify`, `youtube`: links to the whole song.
+ *    - `spotify`, `youtube`: links to the whole song. Either can be left out; with no `spotify`
+ *      the YouTube link becomes the section's one hot button.
  *    - `note`: optional, the song's story / why it's the gem (ES and EN), from the team's own
  *      words. Never make one up.
  * 3. Overwrite `assets/story/cover.jpg` with a JPEG of the new cover and set `from` in
@@ -53,26 +54,19 @@ export type JoyaWeek = {
 };
 
 export const joyaOculta: JoyaWeek = {
-  // first gem, from the team on 2026-12-06: released early, the same day, at the team's
-  // request; it runs until Wednesday 16, and from Thursday 17 December every gem is a Thursday
-  from: "2026-12-06",
+  // second gem, Thursday 10 December: a week runs Thursday to Wednesday; the next is Thursday 17
+  from: "2026-12-10",
   to: "2026-12-16",
   song: {
-    artist: "renzo",
-    title: "Messi",
-    // the "Terranova" EP artwork (Spotify's 640 px copy of the cover the team sent)
-    cover: { src: "/joya/2026-12-06/messi-cover.webp", width: 640, height: 640 },
-    // 1:25 → 1:55 of the song, as the team asked
-    clip: "/joya/2026-12-06/messi-fragmento.mp3",
-    spotify: "https://open.spotify.com/album/5aU2lUWcACVLKiu3Pcyg6T?highlight=spotify:track:23xMCtl9GTGMmORWKgnHmd",
-    youtube: "https://www.youtube.com/watch?v=MPE1keqszjM",
-    // the cover carries the Parental Advisory label
-    explicit: true,
-    // written from the team's description (2026-12-06)
-    note: {
-      es: "RS el Italiano grabó el video oficial de «Messi» en Madrid, en busca de inspiración para su EP «Terranova», del que hace parte esta canción. Es trap y rap donde se luce como compositor: una de sus canciones favoritas y también una de las favoritas del equipo.",
-      en: "RS el Italiano shot the official video for “Messi” in Madrid, looking for inspiration for his EP “Terranova”, which this song is part of. It's trap and rap where he shows off his songwriting: one of his favourite songs, and one of the team's favourites too.",
-    },
+    artist: "lentino",
+    // as the cover and the video print it (the video is "Vista Medallo (Freestyle)")
+    title: "Vista Medallo",
+    // the cover the team sent, cropped to a square
+    cover: { src: "/joya/2026-12-10/vista-medallo-cover.webp", width: 640, height: 640 },
+    // 1:28.5 → 1:58.5 of the song (a hit lands at 1:29.5 after a quiet gap), cut by Claude; the team can ask for another
+    clip: "/joya/2026-12-10/vista-medallo-fragmento.mp3",
+    // not on Spotify (from the team, 2026-12-10): YouTube is the main link
+    youtube: "https://www.youtube.com/watch?v=bb6wwnmV1yE",
   },
 };
 

@@ -203,7 +203,7 @@ function joyaInfo(now: number) {
   const s = w.song;
   if (!s) return "";
   const intro =
-    "- Una canción elegida por el equipo, de uno de nuestros artistas (Lentino, RS el Italiano o Leykan), que vale la pena escuchar. Sale cada jueves, en la segunda sección del sitio (#joya): ahí se escucha un fragmento y la completa en Spotify.";
+    "- Una canción elegida por el equipo, de uno de nuestros artistas (Lentino, RS el Italiano o Leykan), que vale la pena escuchar. Sale cada jueves, en la segunda sección del sitio (#joya): ahí se escucha un fragmento y se abre la canción completa (en Spotify o YouTube, según dónde esté disponible).";
   if (!joyaLive(w, now)) {
     const { day, date } = nextRelease(now, "es");
     return section("La joya oculta de la semana", [
@@ -216,7 +216,7 @@ function joyaInfo(now: number) {
     intro,
     "- Debajo de la canción hay una encuesta: una nota del 1 al 10 (1–3 «No me llega», 4–7 «Buena», 8–10 «Palo») para darnos tu opinión; se vota una vez por navegador y después se ven los resultados.",
     "- Se puede compartir en una historia de Instagram con el botón «Compartir en historia»: abre el menú de compartir del celular con una imagen lista para historia; ahí se elige Instagram → Historia. Desde un computador se puede descargar la imagen.",
-    `- Esta semana: ${name}, «${s.title}».${s.spotify ? ` Spotify: ${s.spotify}` : ""}${s.youtube ? ` YouTube: ${s.youtube}` : ""}${s.note ? ` La historia: ${s.note.es}` : ""}`,
+    `- Esta semana: ${name}, «${s.title}».${s.spotify ? ` Spotify: ${s.spotify}` : " No está disponible en Spotify: se escucha completa en YouTube."}${s.youtube ? ` YouTube: ${s.youtube}` : ""}${s.note ? ` La historia: ${s.note.es}` : ""}`,
   ]);
 }
 
