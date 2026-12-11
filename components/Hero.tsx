@@ -25,7 +25,6 @@ import {
 } from "@/lib/finalVote";
 import { participantByName, tiraderas as T, type Participant } from "@/data/tiraderas";
 import { hasKick, site } from "@/data/site";
-import { formatCOP } from "@/data/studio";
 import { eventPhoto } from "@/lib/eventPhoto";
 import { icsHref } from "@/lib/ics";
 import { formatCountdown, formatDateParts, useLang, useNow } from "@/lib/i18n";
@@ -659,91 +658,66 @@ function FinalTakeover({ e, players }: { e: ForgeEvent; players: [Participant, P
 
 /**
  * The Mundial de Tiraderas champion's hero (from 2026-12-10, the team: the tournament is over and its
- * section is off the page). His print, his name struck huge, the title in heat, his road to it
- * (semi-final and final), the prize, how many called it in the poll, and his Kick channel.
- * Leads the first screen until `grandFinal.championHeroUntil`.
+ * section is off the page). His picture is the hero: full screen on phones, the right side on
+ * desktop, fading into the forge; over it his name struck huge and the win stated in heat, one line
+ * on the final, and his Kick channel. Leads the first screen until `grandFinal.championHeroUntil`.
  */
 function ChampionTakeover({ champ, rival }: { champ: Participant; rival: Participant }) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const p = t.tiraderas.final.poll;
-  const poll = useSyncExternalStore(subscribeFinalPoll, getFinalSnapshot, getFinalServerSnapshot);
-  useEffect(() => {
-    if (tiraderasFinal) void ensureFinalPoll(tiraderasFinal.id);
-  }, []);
-  const tally = poll.tally ?? {};
-  const total = Object.values(tally).reduce((x, y) => x + y, 0);
-  const called = total ? Math.round(((tally[champ.name.toLowerCase()] ?? 0) / total) * 100) : null;
-  const semi = T.grandFinal.beat[champ.name];
-  const road = [
-    ...(semi ? [{ stage: p.champSemi, text: p.champBeat.replace("{name}", semi) }] : []),
-    { stage: p.champFinal, text: p.champBeat.replace("{name}", rival.name) },
-    ...(T.prize.amount ? [{ stage: p.champPrize, text: `${formatCOP(T.prize.amount)} COP` }] : []),
-  ];
+  const d = tiraderasFinal ? formatDateParts(tiraderasFinal.start, lang) : null;
 
   return (
     <section
       id="top"
       aria-labelledby="hero-title"
       data-heat="white"
-      className="hero-gutter hero-scope relative isolate flex min-h-[100svh] flex-col justify-center px-[var(--g)] pt-24 pb-12"
+      className="hero-gutter hero-scope relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden px-[var(--g)] pt-24 pb-12 lg:justify-center lg:pb-16"
     >
-      {/* the heat bloom behind the champion (CSS) */}
+      {/* the champion's picture: the whole screen on phones, the right side on desktop */}
+      {champ.photo && (
+        <div className="absolute inset-0 -z-10 lg:left-auto lg:w-[58%]">
+          <Image
+            src={champ.photo.src}
+            alt={p.champAlt.replace("{name}", champ.name)}
+            fill
+            preload
+            sizes="(min-width: 1024px) 58vw, 100vw"
+            className="object-cover"
+            style={{ objectPosition: "55% 25%" }}
+          />
+          {/* forge-black scrims: from the bottom on phones, from the left on desktop, so the type reads */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[linear-gradient(to_top,var(--color-forge)_8%,rgb(11_11_13/0.82)_38%,rgb(11_11_13/0.15)_70%,rgb(11_11_13/0.35))] lg:bg-[linear-gradient(to_right,var(--color-forge),rgb(11_11_13/0.55)_30%,transparent_60%),linear-gradient(to_top,rgb(11_11_13/0.6),transparent_35%)]"
+          />
+        </div>
+      )}
+      {/* the heat under the champion (CSS) */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[radial-gradient(55%_55%_at_30%_55%,color-mix(in_oklab,var(--h)_16%,transparent),transparent_72%)]"
+        className="absolute inset-0 -z-20 bg-[radial-gradient(55%_60%_at_70%_55%,color-mix(in_oklab,var(--h)_22%,transparent),transparent_72%)]"
       />
-      <div className="mx-auto grid w-full max-w-[1280px] items-center gap-8 lg:grid-cols-12 lg:gap-14">
-        {/* his print, in full colour, edged in heat */}
-        <div className="lg:col-span-5">
-          {champ.photo && (
-            <div
-              className="relative mx-auto aspect-[4/5] w-[min(16rem,62vw)] overflow-hidden rounded-[3px] border border-[var(--h)] sm:w-[min(20rem,60vw)] lg:w-full lg:max-w-[28rem]"
-              style={{ boxShadow: "0 30px 80px -30px color-mix(in oklab, var(--h) 60%, transparent)" }}
-            >
-              <Image
-                src={champ.photo.src}
-                alt={p.champAlt.replace("{name}", champ.name)}
-                fill
-                preload
-                sizes="(min-width: 1024px) 28rem, 62vw"
-                className="object-cover"
-                style={{ objectPosition: champ.photo.focus ?? "50% 30%" }}
-              />
-              <span
-                className="readout absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-[2px] px-2 py-1 text-[0.66rem] text-scale"
-                style={{ background: "var(--h)" }}
-              >
-                <Crown className="size-4" />
-                {t.tiraderas.final.champion}
-              </span>
-            </div>
-          )}
-        </div>
 
-        <div className="text-center lg:col-span-7 lg:text-left">
-          <h1 id="hero-title" className="stencil drop break-words text-[clamp(3.5rem,11vw,9rem)] leading-[0.82] text-iron [--wdth:62]">
+      <div className="mx-auto w-full max-w-[1440px]">
+        <div className="max-w-[46rem]">
+          <p className="stencil flex items-center gap-3 text-[clamp(1.4rem,3vw,2.4rem)] leading-[0.95] [--wdth:74]" style={{ color: "var(--h)" }}>
+            <Crown className="size-[1.1em] shrink-0" />
+            {p.champWon.replace("{year}", T.year)}
+          </p>
+          <h1
+            id="hero-title"
+            className="stencil drop mt-3 break-words text-[clamp(4rem,13vw,11rem)] leading-[0.8] text-iron [--wdth:62]"
+            style={{ textShadow: "0 0 40px color-mix(in oklab, var(--h) 35%, transparent)" }}
+          >
             {champ.name}
           </h1>
-          <p className="stencil mt-3 text-[clamp(1.4rem,3vw,2.4rem)] leading-[0.95] [--wdth:74]" style={{ color: "var(--h)" }}>
-            {p.champTitle.replace("{year}", T.year)}
-          </p>
-
-          {/* the road to the title */}
-          <dl className="mx-auto mt-7 max-w-[30rem] border-t border-iron/15 text-left lg:mx-0 lg:mt-9">
-            {road.map((r) => (
-              <div key={r.stage} className="flex items-baseline justify-between gap-4 border-b border-iron/15 py-3">
-                <dt className="readout text-[0.66rem] text-steel">{r.stage}</dt>
-                <dd className="stencil text-right text-[clamp(1.1rem,2vw,1.45rem)] leading-none text-iron [--wdth:80]">{r.text}</dd>
-              </div>
-            ))}
-          </dl>
-          {called !== null && (
-            <p className="readout mt-3 text-[0.62rem] text-steel">
-              {p.predicted.replace("{pct}", String(called))} · {total === 1 ? p.votesOne : p.votes.replace("{n}", String(total))}
+          {d && (
+            <p className="readout mt-5 text-[0.75rem] text-iron/85">
+              {p.champLine.replace("{name}", rival.name).replace("{date}", `${d.weekday} ${d.day} ${d.month}`)}
             </p>
           )}
-
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             <a href={champ.url} target="_blank" rel="noreferrer" className="btn btn-hot">
               <Broadcast className="size-5" />
               {p.champChannel}
