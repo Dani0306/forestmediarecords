@@ -16,6 +16,8 @@ import { futurasPromesas as FP } from "@/data/futurasPromesas";
 import { heroRelease, listenUrl, releases } from "@/data/releases";
 import { welcome } from "@/data/welcome";
 import VideoCountdown from "./VideoCountdown";
+import FinalPoll from "./tiraderas/FinalPoll";
+import { participantByName, tiraderas as T, type Participant } from "@/data/tiraderas";
 import { hasKick, site } from "@/data/site";
 import { eventPhoto } from "@/lib/eventPhoto";
 import { icsHref } from "@/lib/ics";
@@ -202,6 +204,14 @@ function EventTakeover({
           : null;
   const url = e.url || (e.type === "stream" && hasKick ? site.kick.url : "");
   const ratio = e.poster ? e.poster.width / e.poster.height : 4 / 5;
+  // the Tiraderas grand final carries a "who wins?" poll in the hero
+  const finalPlayers: [Participant, Participant] | null =
+    e.id === T.grandFinal.eventId
+      ? (() => {
+          const [x, y] = T.grandFinal.players.map(participantByName);
+          return x && y ? [x, y] : null;
+        })()
+      : null;
 
   return (
     <section
@@ -229,6 +239,12 @@ function EventTakeover({
       />
 
       <div className="grid flex-1 grid-cols-1 items-center gap-6 px-[var(--g)] pb-8 pt-20 lg:grid-cols-12 lg:gap-12 lg:pb-10 lg:pt-28">
+        {/* the grand final's poll leads on phones: the very first thing, above the flyer */}
+        {finalPlayers && (
+          <div className="lg:hidden">
+            <FinalPoll event={e.id} players={finalPlayers} compact className="" />
+          </div>
+        )}
         {/* the poster, whole, in its own shape */}
         <div className={`flex justify-center lg:col-span-5 ${e.gallery?.length ? "" : "lg:justify-start"}`}>
           {photo && (
@@ -337,6 +353,13 @@ function EventTakeover({
               <span className="text-steel">· {names.join(", ")}</span>
             )}
           </p>
+
+          {/* desktop: the poll sits right under the headline, before the clock */}
+          {finalPlayers && (
+            <div className="mt-6 hidden lg:block">
+              <FinalPoll event={e.id} players={finalPlayers} compact className="" />
+            </div>
+          )}
 
           <div className="mt-6 lg:mt-10">
             {live ? <LiveBlock url={url} /> : <BigCountdown e={e} url={url} />}
