@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { artists } from "@/data/artists";
 import {
   events,
@@ -16,7 +16,13 @@ import { futurasPromesas as FP } from "@/data/futurasPromesas";
 import { heroRelease, listenUrl, releases } from "@/data/releases";
 import { welcome } from "@/data/welcome";
 import VideoCountdown from "./VideoCountdown";
-import FinalPoll from "./tiraderas/FinalPoll";
+import {
+  castFinalVote,
+  ensureFinalPoll,
+  getFinalServerSnapshot,
+  getFinalSnapshot,
+  subscribeFinalPoll,
+} from "@/lib/finalVote";
 import { participantByName, tiraderas as T, type Participant } from "@/data/tiraderas";
 import { hasKick, site } from "@/data/site";
 import { eventPhoto } from "@/lib/eventPhoto";
@@ -204,15 +210,6 @@ function EventTakeover({
           : null;
   const url = e.url || (e.type === "stream" && hasKick ? site.kick.url : "");
   const ratio = e.poster ? e.poster.width / e.poster.height : 4 / 5;
-  // the Tiraderas grand final carries a "who wins?" poll in the hero
-  const finalPlayers: [Participant, Participant] | null =
-    e.id === T.grandFinal.eventId
-      ? (() => {
-          const [x, y] = T.grandFinal.players.map(participantByName);
-          return x && y ? [x, y] : null;
-        })()
-      : null;
-
   return (
     <section
       id="top"
@@ -239,12 +236,6 @@ function EventTakeover({
       />
 
       <div className="grid flex-1 grid-cols-1 items-center gap-6 px-[var(--g)] pb-8 pt-20 lg:grid-cols-12 lg:gap-12 lg:pb-10 lg:pt-28">
-        {/* the grand final's poll leads on phones: the very first thing, above the flyer */}
-        {finalPlayers && (
-          <div className="lg:hidden">
-            <FinalPoll event={e.id} players={finalPlayers} compact className="" />
-          </div>
-        )}
         {/* the poster, whole, in its own shape */}
         <div className={`flex justify-center lg:col-span-5 ${e.gallery?.length ? "" : "lg:justify-start"}`}>
           {photo && (
@@ -354,13 +345,6 @@ function EventTakeover({
             )}
           </p>
 
-          {/* desktop: the poll sits right under the headline, before the clock */}
-          {finalPlayers && (
-            <div className="mt-6 hidden lg:block">
-              <FinalPoll event={e.id} players={finalPlayers} compact className="" />
-            </div>
-          )}
-
           <div className="mt-6 lg:mt-10">
             {live ? <LiveBlock url={url} /> : <BigCountdown e={e} url={url} />}
           </div>
@@ -417,6 +401,221 @@ function EventTakeover({
           <SecondaryHeat e={secondary} now={now} />
         </div>
       )}
+    </section>
+  );
+}
+
+/**
+ * The grand final's takeover ("Cartelera", picked by the team 2026-12-10): no images, only type.
+ * The face-off IS the poll: two huge names across a glowing VS, each one a ballot ("Votar").
+ * After a vote (or once voting closes at the start) each name shows its share and one bar splits
+ * the votes. Then a centred clock (the live block once it starts) and the actions. The poll's
+ * state is shared with the Tiraderas section (lib/finalVote.ts).
+ */
+function FinalTakeover({ e, players }: { e: ForgeEvent; players: [Participant, Participant] }) {
+  const { t, lang } = useLang();
+  const p = t.tiraderas.final.poll;
+  const now = useNow(1000);
+  const heat = now === null ? "white" : heatOf(e, now);
+  const live = heat === "live";
+  const startMs = new Date(e.start).getTime();
+  const date = formatDateParts(e.start, lang);
+  const rel =
+    now === null ? null : dayKey(startMs) === dayKey(now) ? t.hero.today : dayKey(startMs) === dayKey(now + 24 * 3600_000) ? t.hero.tomorrow : null;
+  const url = e.url || (e.type === "stream" && hasKick ? site.kick.url : "");
+  const cd = formatCountdown(startMs - (now ?? startMs), lang);
+
+  const poll = useSyncExternalStore(subscribeFinalPoll, getFinalSnapshot, getFinalServerSnapshot);
+  useEffect(() => {
+    void ensureFinalPoll(e.id);
+  }, [e.id]);
+  const [a, b] = players;
+  const idOf = (x: Participant) => x.name.toLowerCase();
+  const tally = poll.tally ?? {};
+  const total = (tally[idOf(a)] ?? 0) + (tally[idOf(b)] ?? 0);
+  const pct = (x: Participant) => (total ? Math.round(((tally[idOf(x)] ?? 0) / total) * 100) : 0);
+  const lead = pct(a) === pct(b) ? null : pct(a) > pct(b) ? idOf(a) : idOf(b);
+  const results = poll.phase === "results";
+  const voting = poll.phase === "vote" || poll.phase === "sending";
+
+  const corner = (x: Participant, right = false) => {
+    const id = idOf(x);
+    const mine = poll.voted === id;
+    const body = (
+      <>
+        <span className="stencil block max-w-full break-words text-[clamp(1.7rem,7.4vw,6.5rem)] leading-[0.82] text-iron [--wdth:62]">
+          {x.name}
+        </span>
+        {results ? (
+          <span
+            className="poll-in readout text-[clamp(1.6rem,4vw,3rem)] leading-none tracking-normal"
+            style={{ color: lead === id ? "var(--h)" : "color-mix(in oklab, var(--color-iron) 60%, transparent)" }}
+          >
+            {pct(x)}%
+          </span>
+        ) : voting ? (
+          <span aria-hidden="true" className="readout inline-flex items-center gap-2 text-[0.66rem] text-glow">
+            <span className="block size-3 rounded-full border border-current" style={mine ? { background: "currentColor" } : undefined} />
+            {p.cta}
+          </span>
+        ) : null}
+      </>
+    );
+    const shell = `flex min-w-0 flex-col gap-3 rounded-[3px] border p-3 sm:p-5 ${right ? "items-end text-right" : "items-start text-left"} ${
+      mine ? "border-[var(--h)]" : "border-anvil"
+    }`;
+    return voting ? (
+      <button
+        type="button"
+        onClick={() => void castFinalVote(e.id, id)}
+        disabled={poll.phase === "sending"}
+        aria-pressed={mine}
+        aria-label={p.vote.replace("{name}", x.name)}
+        className={`poll-key cursor-pointer disabled:cursor-default ${shell} ${poll.phase === "sending" && !mine ? "opacity-40" : ""}`}
+      >
+        {body}
+      </button>
+    ) : (
+      <div className={shell}>{body}</div>
+    );
+  };
+
+  return (
+    <section
+      id="top"
+      aria-labelledby="hero-title"
+      data-heat={heat}
+      className="hero-gutter hero-scope relative isolate flex min-h-[100svh] flex-col justify-center px-[var(--g)] pt-24 pb-12"
+    >
+      {/* the only picture is heat: a bloom under the fight (CSS, no image) */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(60%_50%_at_50%_58%,color-mix(in_oklab,var(--h)_15%,transparent),transparent_72%)]"
+      />
+      <div className="mx-auto w-full max-w-[1280px]">
+        <div className="text-center">
+          <h1 id="hero-title" className="stencil drop text-[clamp(2.25rem,5vw,4rem)] leading-[0.9] [--wdth:70]" style={{ color: "var(--h)" }}>
+            {t.tiraderas.final.title}
+            <span className="sr-only">: {e.title[lang]}</span>
+          </h1>
+          <p className="readout mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[0.75rem] text-iron/85">
+            {rel && (
+              <span className="rounded-[2px] px-1.5 py-0.5 text-scale" style={{ background: "var(--h)" }}>
+                {rel}
+              </span>
+            )}
+            {!rel && (
+              <span>
+                {date.weekday} {date.day} {date.month}
+              </span>
+            )}
+            <span>{date.time}</span>
+            <span className="text-steel">·</span>
+            <span>Kick</span>
+          </p>
+        </div>
+
+        {/* the face-off, and the poll in it */}
+        <div role="group" aria-label={p.question} className="mt-8 sm:mt-10">
+          <p className="readout text-center text-[0.66rem] text-steel">
+            {voting
+              ? p.tapHint
+              : results
+                ? [
+                    total === 1 ? p.votesOne : p.votes.replace("{n}", String(total)),
+                    poll.voted ? `${p.yours}: ${[a, b].find((x) => idOf(x) === poll.voted)?.name}` : "",
+                    !poll.open ? p.closed : "",
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")
+                : " "}
+          </p>
+          <div className="mt-3 grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-6">
+            {corner(a)}
+            <span
+              aria-hidden="true"
+              className="stencil text-[clamp(1.5rem,5vw,4.5rem)] leading-none text-white-heat [--wdth:62]"
+              style={{ textShadow: "0 0 24px var(--h)" }}
+            >
+              VS
+            </span>
+            {corner(b, true)}
+          </div>
+          {results && total > 0 && (
+            <div aria-hidden="true" className="poll-in mt-4 flex h-2 gap-[3px]">
+              {[a, b].map((x) => (
+                <span
+                  key={idOf(x)}
+                  className="rounded-full"
+                  style={{
+                    flexGrow: Math.max(tally[idOf(x)] ?? 0, total * 0.02),
+                    background: lead === idOf(x) ? "var(--h)" : "color-mix(in oklab, var(--color-iron) 30%, transparent)",
+                  }}
+                />
+              ))}
+            </div>
+          )}
+          {results && <p role="status" className="sr-only">{`${a.name} ${pct(a)}%, ${b.name} ${pct(b)}%`}</p>}
+          {(poll.notice === "error" || poll.notice === "limit") && (
+            <p role="alert" className="readout mt-3 text-center text-[0.62rem] text-steel">
+              {poll.notice === "limit" ? p.limit : p.error}
+            </p>
+          )}
+        </div>
+
+        {/* the clock, centred; the live block once it starts */}
+        <div className="mx-auto mt-10 max-w-[44rem] sm:mt-12">
+          {live ? (
+            <LiveBlock url={url} />
+          ) : (
+            <div
+              role="timer"
+              aria-label={`${t.hero.startsIn} ${cd.d} ${t.hero.units.d}, ${cd.h} ${t.hero.units.h}, ${cd.m} ${t.hero.units.m}`}
+              className="grid grid-cols-4 border-y border-iron/15 text-center"
+            >
+              {(
+                [
+                  [cd.d, t.hero.units.d],
+                  [cd.h, t.hero.units.h],
+                  [cd.m, t.hero.units.m],
+                  [cd.s, t.hero.units.s],
+                ] as const
+              ).map(([v, u], i) => (
+                <div key={u} className={`py-3 sm:py-4 ${i > 0 ? "border-l border-iron/15" : ""}`}>
+                  <p
+                    className="readout text-[clamp(1.9rem,4.4vw,3.25rem)] leading-none tracking-normal"
+                    style={{ color: i === 3 ? "color-mix(in oklab, var(--h) 55%, var(--color-white-heat))" : "var(--color-iron)" }}
+                  >
+                    <span key={i === 3 ? v : undefined} className={`inline-block ${i === 3 && now !== null ? "tick" : ""}`}>
+                      {now === null ? "--" : v}
+                    </span>
+                  </p>
+                  <p className="readout mt-2 text-[0.6rem] text-steel">{u}</p>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          {url && !live && (
+            <a href={url} target="_blank" rel="noreferrer" className="btn btn-hot">
+              <Broadcast className="size-5" />
+              {t.agenda.watch}
+            </a>
+          )}
+          {!live && (
+            <a href={icsHref(e, lang)} download={`${e.id}.ics`} className={`btn ${url ? "btn-steel" : "btn-hot"}`}>
+              <CalendarPlus className={`size-5 ${url ? "text-ember" : ""}`} />
+              {t.agenda.addCal}
+            </a>
+          )}
+          {/* the label's standing invitation stays on screen whatever the main event is */}
+          <a href="#demos" className="btn btn-steel max-w-full whitespace-normal py-3 text-center leading-tight sm:whitespace-nowrap">
+            {t.hero.ctaJoin}
+          </a>
+        </div>
+      </div>
     </section>
   );
 }
@@ -933,7 +1132,11 @@ export default function Hero() {
   }, [takeover]);
 
   // a main event takes over the whole first screen; otherwise the artist video leads
-  if (main) return <EventTakeover e={main} now={now} secondary={secondary} />;
+  if (main) {
+    const pair = main.id === T.grandFinal.eventId ? T.grandFinal.players.map(participantByName) : [];
+    if (pair[0] && pair[1]) return <FinalTakeover e={main} players={[pair[0], pair[1]]} />;
+    return <EventTakeover e={main} now={now} secondary={secondary} />;
+  }
   if (releasing) return <ReleaseTakeover now={now} secondary={secondary} />;
   if (welcoming) return <WelcomeTakeover now={now} secondary={secondary} />;
   if (winner) return <WinnerTakeover now={now} secondary={secondary} />;
