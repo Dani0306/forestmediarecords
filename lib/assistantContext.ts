@@ -280,7 +280,7 @@ function tiraderasInfo() {
     `- Ronda 1 (ya se jugó): avanzaron ${b.round1.through.join(" y ")}; ${b.round1.players.filter((n) => !b.round1.through.includes(n)).join(", ")} quedó eliminado.`,
     `- Ronda 2: ${b.round2.map((d) => d.join(" vs ")).join(" y ")}. Semifinales (sábado 21 de noviembre de 2026): ${b.semiDuels.map((d) => d.join(" vs ")).join(" y ")}; ganaron ${T.grandFinal.players.join(" y ")}.`,
     `- GRAN FINAL: ${T.grandFinal.players.join(" vs ")}, el jueves 10 de diciembre de 2026 a las 9:00 p. m. (hora de Colombia), por Kick en todos los canales. Se aplazó varias veces: antes era el sábado 28 de noviembre, luego el domingo 29 de noviembre y después el sábado 5 de diciembre. Es lo más importante del torneo ahora mismo. No inventes el resultado.`,
-    `- Encuesta «¿Quién gana la gran final?» en la sección del Mundial de Tiraderas: se elige entre ${T.grandFinal.players.join(" y ")}, una vez por navegador. Se puede votar hasta que empieza la final; después se cierra y se ven los resultados.`,
+    "- El torneo terminó el jueves 10 de diciembre de 2026. La sección del Mundial de Tiraderas ya no está en el sitio; el campeón aparece al inicio de la página (hero). Hubo una encuesta «¿Quién gana la gran final?» que ya cerró.",
     b.champion ? `- Campeón: ${b.champion}.` : "",
   ].filter(Boolean));
 }

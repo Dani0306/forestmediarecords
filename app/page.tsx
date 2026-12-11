@@ -1,5 +1,4 @@
 import Agenda from "@/components/Agenda";
-import Tiraderas from "@/components/Tiraderas";
 import DemoForm from "@/components/DemoForm";
 import FollowUs from "@/components/FollowUs";
 import Hero from "@/components/Hero";
@@ -22,7 +21,7 @@ export default function Home() {
       <main id="main">
         <Hero />
         <JoyaOculta />
-        <Tiraderas />
+        {/* Mundial de Tiraderas: off the page since 2026-12-10 (the tournament is over; the champion leads the hero). Bring <Tiraderas /> back here as a section when the team asks. */}
         <Agenda />
         <Roster />
         <Trending />

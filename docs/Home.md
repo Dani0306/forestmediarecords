@@ -28,7 +28,7 @@ Working vault for the **Forest Media Récords** website: a bilingual (ES/EN) lab
 ## Features (page order)
 1. [[Hero]]
 2. [[Joya oculta]] ("La joya oculta de esta semana", shows when `data/joyaOculta.ts` holds the week's songs)
-3. [[Mundial de Tiraderas]]
+3. ~~[[Mundial de Tiraderas]]~~ off the page since 2026-12-10 (tournament over; the champion leads the [[Hero]] for now, then comes back as a section)
 4. [[Agenda]]
 5. [[Artists]]
 6. [[Trending]]
