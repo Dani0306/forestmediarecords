@@ -53,3 +53,68 @@ export async function sendFinalVote(event: string, choice: string, website = "")
     return { status: "error" };
   }
 }
+
+/* ── One shared poll state ────────────────────────────────────────────────────────────────
+ * The poll shows in the hero (phones: above the flyer; desktop: under the headline) and in
+ * the Tiraderas section. They all read this one store, so a vote cast in one shows in the
+ * others at once and the page asks the server once, not once per copy. Client only. */
+export type FinalPhase = "hidden" | "vote" | "sending" | "results";
+export type FinalNotice = null | "thanks" | "already" | "error" | "limit";
+export type FinalSnapshot = {
+  phase: FinalPhase;
+  /** Voting is still open (the final hasn't started). */
+  open: boolean;
+  voted: string | null;
+  tally: FinalTally | null;
+  notice: FinalNotice;
+};
+
+const HIDDEN: FinalSnapshot = { phase: "hidden", open: true, voted: null, tally: null, notice: null };
+let snapshot: FinalSnapshot = HIDDEN;
+let loadedFor: string | null = null;
+const listeners = new Set<() => void>();
+const set = (next: Partial<FinalSnapshot>) => {
+  snapshot = { ...snapshot, ...next };
+  listeners.forEach((l) => l());
+};
+
+export const subscribeFinalPoll = (l: () => void) => {
+  listeners.add(l);
+  return () => {
+    listeners.delete(l);
+  };
+};
+export const getFinalSnapshot = () => snapshot;
+export const getFinalServerSnapshot = () => HIDDEN;
+
+/** Ask the server once (the first copy on screen does it). */
+export async function ensureFinalPoll(event: string) {
+  if (loadedFor === event) return;
+  loadedFor = event;
+  const state = await loadFinalPoll(event);
+  if (!state || !state.configured) {
+    loadedFor = null; // try again the next time a copy mounts
+    return;
+  }
+  if (state.tally && (state.voted || !state.open)) {
+    set({ phase: "results", open: state.open, voted: state.voted, tally: state.tally });
+  } else if (state.open) {
+    set({ phase: "vote", open: true });
+  }
+}
+
+/** Cast the vote; every copy of the poll follows the result. */
+export async function castFinalVote(event: string, choice: string) {
+  if (snapshot.phase !== "vote") return;
+  set({ voted: choice, phase: "sending", notice: null });
+  const res = await sendFinalVote(event, choice);
+  if (res.status === "ok" || res.status === "already") {
+    set({ voted: res.voted, tally: res.tally, notice: res.status === "ok" ? "thanks" : "already", phase: "results" });
+  } else if (res.status === "closed") {
+    // the final started while the page was open: show how it went
+    const state = await loadFinalPoll(event);
+    set({ voted: null, open: false, phase: "results", ...(state?.tally ? { tally: state.tally } : {}) });
+  } else {
+    set({ voted: null, notice: res.status, phase: "vote" });
+  }
+}

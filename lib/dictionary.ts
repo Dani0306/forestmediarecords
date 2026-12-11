@@ -194,6 +194,11 @@ const es = {
       road: "Camino a la final",
       corner: "Finalista",
       poll: {
+        label: "Encuesta",
+        closes: "Cierra a las {time}",
+        hint: "Toca a quien crees que gana. Puedes votar una vez.",
+        cta: "Votar",
+        results: "Resultados",
         question: "¿Quién gana la gran final?",
         vote: "Voto por {name}",
         votes: "{n} votos",
@@ -854,6 +859,11 @@ const en: Dict = {
       road: "Road to the final",
       corner: "Finalist",
       poll: {
+        label: "Poll",
+        closes: "Closes at {time}",
+        hint: "Tap who you think wins. You can vote once.",
+        cta: "Vote",
+        results: "Results",
         question: "Who wins the grand final?",
         vote: "I pick {name}",
         votes: "{n} votes",
