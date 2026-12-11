@@ -8,6 +8,7 @@ import { formatCOP } from "@/data/studio";
 import { formatCountdown, formatDateParts, useLang, useNow } from "@/lib/i18n";
 import { icsHref } from "@/lib/ics";
 import { useWinners } from "@/lib/winners";
+import FinalPoll from "./tiraderas/FinalPoll";
 import { ArrowUpRight, CalendarPlus, Crown, YouTube } from "./icons";
 
 const roundEvent = (id: string) => events.find((e) => e.id === id) as ForgeEvent | undefined;
@@ -198,6 +199,9 @@ export default function Tiraderas() {
             onPick={pick(b.name)}
           />
         </div>
+
+        {/* who will win: a two-option poll, open until the final starts */}
+        <FinalPoll event={T.grandFinal.eventId} players={[a, b]} />
 
         {/* when, how long, where to watch: one steel plate under the fight, the one hot action in it */}
         <div className="forge-in plate relative mt-12 overflow-hidden rounded-[3px] border border-anvil p-5 sm:p-7 lg:mt-16">
