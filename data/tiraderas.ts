@@ -49,6 +49,9 @@ export const tiraderas = {
     eventId: "tiraderas-final",
     players: ["soyjosema", "Coptero"] as [string, string],
     beat: { soyjosema: "Pablomeji4", Coptero: "Cuartiz" } as Record<string, string>,
+    /** Once `bracket.champion` is set, the final's hero turns into the champion's and stays on the
+     *  first screen until this moment (Medellín time), then the usual hero returns. */
+    championHeroUntil: "2026-12-13T23:59:00-05:00",
   },
   /** Six since 2026-11-14: the six confirmed competitors, no open place. */
   players: 6,
@@ -240,7 +243,8 @@ export const tiraderas = {
     ] as string[][],
     /** How many reach the final. */
     finalists: 2,
-    champion: "",
+    // the 2026 champion, from the team on Thursday 10 Dec 2026 (the night of the final)
+    champion: "soyjosema",
   },
 };
 

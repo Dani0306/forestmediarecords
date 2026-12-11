@@ -33,6 +33,7 @@ import {
   ArrowUpRight,
   Broadcast,
   CalendarPlus,
+  Crown,
   Spotify,
   YouTube,
 } from "./icons";
@@ -435,12 +436,18 @@ function FinalTakeover({ e, players }: { e: ForgeEvent; players: [Participant, P
   const total = (tally[idOf(a)] ?? 0) + (tally[idOf(b)] ?? 0);
   const pct = (x: Participant) => (total ? Math.round(((tally[idOf(x)] ?? 0) / total) * 100) : 0);
   const lead = pct(a) === pct(b) ? null : pct(a) > pct(b) ? idOf(a) : idOf(b);
-  const results = poll.phase === "results";
-  const voting = poll.phase === "vote" || poll.phase === "sending";
+  // once the team names the champion, the hero crowns him: no more voting, no clock
+  const champion = T.bracket.champion.toLowerCase();
+  const crowned = Boolean(champion);
+  const championName = [a, b].find((x) => idOf(x) === champion)?.name ?? T.bracket.champion;
+  const results = poll.phase === "results" && total > 0;
+  const voting = !crowned && (poll.phase === "vote" || poll.phase === "sending");
 
   const corner = (x: Participant, right = false) => {
     const id = idOf(x);
     const mine = poll.voted === id;
+    const won = crowned && id === champion;
+    const lost = crowned && !won;
     const body = (
       <>
         {/* the finalist's picture beside the name (above it on phones, where the corner is narrow) */}
@@ -467,11 +474,17 @@ function FinalTakeover({ e, players }: { e: ForgeEvent; players: [Participant, P
             {p.cta}
           </span>
         ) : null}
+        {won && (
+          <span className="readout inline-flex items-center gap-2 rounded-[2px] px-2 py-1 text-[0.66rem] text-scale" style={{ background: "var(--h)" }}>
+            <Crown className="size-4" />
+            {t.tiraderas.final.champion}
+          </span>
+        )}
       </>
     );
     const shell = `flex min-w-0 flex-col gap-3 rounded-[3px] border p-3 sm:p-5 ${right ? "items-end text-right" : "items-start text-left"} ${
-      mine ? "border-[var(--h)]" : "border-anvil"
-    }`;
+      mine || won ? "border-[var(--h)]" : "border-anvil"
+    } ${lost ? "opacity-45" : ""}`;
     return voting ? (
       <button
         type="button"
@@ -507,30 +520,43 @@ function FinalTakeover({ e, players }: { e: ForgeEvent; players: [Participant, P
             <span className="sr-only">: {e.title[lang]}</span>
           </h1>
           <p className="readout mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[0.75rem] text-iron/85">
-            {rel && (
+            {crowned ? (
+              <span>
+                {date.weekday} {date.day} {date.month} · {t.tiraderas.final.done}
+              </span>
+            ) : null}
+            {!crowned && rel && (
               <span className="rounded-[2px] px-1.5 py-0.5 text-scale" style={{ background: "var(--h)" }}>
                 {rel}
               </span>
             )}
-            {!rel && (
+            {!crowned && !rel && (
               <span>
                 {date.weekday} {date.day} {date.month}
               </span>
             )}
-            <span>{date.time}</span>
-            <span className="text-steel">·</span>
-            <span>Kick</span>
+            {!crowned && (
+              <>
+                <span>{date.time}</span>
+                <span className="text-steel">·</span>
+                <span>Kick</span>
+              </>
+            )}
           </p>
         </div>
 
         {/* the face-off, and the poll in it */}
         <div role="group" aria-label={p.heroQuestion} className="mt-8 sm:mt-10">
           <h2 className="stencil text-center text-[clamp(1.6rem,3.4vw,2.5rem)] leading-[0.92] text-iron [--wdth:74]">
-            {p.heroQuestion}
+            {crowned ? p.heroChampion.replace("{name}", championName) : p.heroQuestion}
           </h2>
           <p className="readout mt-2 text-center text-[0.66rem] text-steel">
             {voting
               ? p.tapHint
+              : crowned
+                ? results
+                  ? `${p.predicted.replace("{pct}", String(pct([a, b].find((x) => idOf(x) === champion) ?? a)))} · ${total === 1 ? p.votesOne : p.votes.replace("{n}", String(total))}`
+                  : " "
               : results
                 ? [
                     total === 1 ? p.votesOne : p.votes.replace("{n}", String(total)),
@@ -574,8 +600,8 @@ function FinalTakeover({ e, players }: { e: ForgeEvent; players: [Participant, P
           )}
         </div>
 
-        {/* the clock, centred; the live block once it starts */}
-        <div className="mx-auto mt-10 max-w-[44rem] sm:mt-12">
+        {/* the clock, centred; the live block once it starts; nothing once the champion is named */}
+        <div className={`mx-auto mt-10 max-w-[44rem] sm:mt-12 ${crowned ? "hidden" : ""}`}>
           {live ? (
             <LiveBlock url={url} />
           ) : (
@@ -609,13 +635,13 @@ function FinalTakeover({ e, players }: { e: ForgeEvent; players: [Participant, P
         </div>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          {url && !live && (
+          {url && (!live || crowned) && (
             <a href={url} target="_blank" rel="noreferrer" className="btn btn-hot">
               <Broadcast className="size-5" />
               {t.agenda.watch}
             </a>
           )}
-          {!live && (
+          {!live && !crowned && (
             <a href={icsHref(e, lang)} download={`${e.id}.ics`} className={`btn ${url ? "btn-steel" : "btn-hot"}`}>
               <CalendarPlus className={`size-5 ${url ? "text-ember" : ""}`} />
               {t.agenda.addCal}
@@ -630,6 +656,13 @@ function FinalTakeover({ e, players }: { e: ForgeEvent; players: [Participant, P
     </section>
   );
 }
+
+/** The Tiraderas grand final: once its champion is named, he leads the first screen until `championHeroUntil`. */
+const tiraderasFinal = events.find((e) => e.id === T.grandFinal.eventId);
+const championOn = (now: number) =>
+  Boolean(T.bracket.champion && tiraderasFinal) &&
+  now >= new Date(tiraderasFinal!.start).getTime() &&
+  now < new Date(T.grandFinal.championHeroUntil).getTime();
 
 /** The Futuras Promesas edition that just ended, and its winner (`data/futurasPromesas.ts`). */
 const fpEvent = events.find((e) => e.id === FP.eventId);
@@ -1118,10 +1151,11 @@ export default function Hero() {
   const main = nextMain(now ?? Number(process.env.BUILD_TIME));
   // the winner of the last Futuras Promesas leads while no main event is coming
   const clock = now ?? Number(process.env.BUILD_TIME);
-  const releasing = !main && Boolean(spotlight);
-  const welcoming = !main && !releasing && welcomeOn(clock);
-  const winner = !main && !releasing && !welcoming && winnerOn(clock);
-  const takeover = Boolean(main) || releasing || welcoming || winner;
+  const crowned = !main && championOn(clock);
+  const releasing = !main && !crowned && Boolean(spotlight);
+  const welcoming = !main && !crowned && !releasing && welcomeOn(clock);
+  const winner = !main && !crowned && !releasing && !welcoming && winnerOn(clock);
+  const takeover = Boolean(main) || crowned || releasing || welcoming || winner;
   const secondary = nextSecondary(now ?? Number(process.env.BUILD_TIME));
 
   useEffect(() => {
@@ -1147,6 +1181,10 @@ export default function Hero() {
     const pair = main.id === T.grandFinal.eventId ? T.grandFinal.players.map(participantByName) : [];
     if (pair[0] && pair[1]) return <FinalTakeover e={main} players={[pair[0], pair[1]]} />;
     return <EventTakeover e={main} now={now} secondary={secondary} />;
+  }
+  if (crowned && tiraderasFinal) {
+    const [x, y] = T.grandFinal.players.map(participantByName);
+    if (x && y) return <FinalTakeover e={tiraderasFinal} players={[x, y]} />;
   }
   if (releasing) return <ReleaseTakeover now={now} secondary={secondary} />;
   if (welcoming) return <WelcomeTakeover now={now} secondary={secondary} />;
