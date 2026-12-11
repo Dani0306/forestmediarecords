@@ -45,7 +45,6 @@ const youtube = site.socials.find((s) => s.id === "youtube")?.url;
 const QUICK = [
   ...(releases.length > 0 ? [{ href: "#tendencia", id: "music" } as const] : []),
   { href: "#agenda", id: "agenda" },
-  { href: "#tiraderas", id: "tiraderas" },
   { href: "#estudio", id: "studio" },
 ] as const;
 
@@ -657,6 +656,84 @@ function FinalTakeover({ e, players }: { e: ForgeEvent; players: [Participant, P
   );
 }
 
+/**
+ * The Mundial de Tiraderas champion's hero (from 2026-12-10, the team: the tournament is over and its
+ * section is off the page). His picture is the hero: full screen on phones, the right side on
+ * desktop, fading into the forge; over it his name struck huge and the win stated in heat, one line
+ * on the final, and his Kick channel. Leads the first screen until `grandFinal.championHeroUntil`.
+ */
+function ChampionTakeover({ champ, rival }: { champ: Participant; rival: Participant }) {
+  const { t, lang } = useLang();
+  const p = t.tiraderas.final.poll;
+  const d = tiraderasFinal ? formatDateParts(tiraderasFinal.start, lang) : null;
+
+  return (
+    <section
+      id="top"
+      aria-labelledby="hero-title"
+      data-heat="white"
+      className="hero-gutter hero-scope relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden px-[var(--g)] pt-24 pb-12 lg:justify-center lg:pb-16"
+    >
+      {/* the champion's picture: the whole screen on phones, the right side on desktop */}
+      {champ.photo && (
+        <div className="absolute inset-0 -z-10 lg:left-auto lg:w-[58%]">
+          <Image
+            src={champ.photo.src}
+            alt={p.champAlt.replace("{name}", champ.name)}
+            fill
+            preload
+            sizes="(min-width: 1024px) 58vw, 100vw"
+            className="object-cover"
+            style={{ objectPosition: "55% 25%" }}
+          />
+          {/* forge-black scrims: from the bottom on phones, from the left on desktop, so the type reads */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[linear-gradient(to_top,var(--color-forge)_8%,rgb(11_11_13/0.82)_38%,rgb(11_11_13/0.15)_70%,rgb(11_11_13/0.35))] lg:bg-[linear-gradient(to_right,var(--color-forge),rgb(11_11_13/0.55)_30%,transparent_60%),linear-gradient(to_top,rgb(11_11_13/0.6),transparent_35%)]"
+          />
+        </div>
+      )}
+      {/* the heat under the champion (CSS) */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-20 bg-[radial-gradient(55%_60%_at_70%_55%,color-mix(in_oklab,var(--h)_22%,transparent),transparent_72%)]"
+      />
+
+      <div className="mx-auto w-full max-w-[1440px]">
+        <div className="max-w-[46rem]">
+          <p className="stencil flex items-center gap-3 text-[clamp(1.4rem,3vw,2.4rem)] leading-[0.95] [--wdth:74]" style={{ color: "var(--h)" }}>
+            <Crown className="size-[1.1em] shrink-0" />
+            {p.champWon.replace("{year}", T.year)}
+          </p>
+          <h1
+            id="hero-title"
+            className="stencil drop mt-3 break-words text-[clamp(4rem,13vw,11rem)] leading-[0.8] text-iron [--wdth:62]"
+            style={{ textShadow: "0 0 40px color-mix(in oklab, var(--h) 35%, transparent)" }}
+          >
+            {champ.name}
+          </h1>
+          {d && (
+            <p className="readout mt-5 text-[0.75rem] text-iron/85">
+              {p.champLine.replace("{name}", rival.name).replace("{date}", `${d.weekday} ${d.day} ${d.month}`)}
+            </p>
+          )}
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <a href={champ.url} target="_blank" rel="noreferrer" className="btn btn-hot">
+              <Broadcast className="size-5" />
+              {p.champChannel}
+              <ArrowUpRight className="size-4" />
+            </a>
+            {/* the label's standing invitation stays on screen whatever leads the hero */}
+            <a href="#demos" className="btn btn-steel max-w-full whitespace-normal py-3 text-center leading-tight sm:whitespace-nowrap">
+              {t.hero.ctaJoin}
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /** The Tiraderas grand final: once its champion is named, he leads the first screen until `championHeroUntil`. */
 const tiraderasFinal = events.find((e) => e.id === T.grandFinal.eventId);
 const championOn = (now: number) =>
@@ -1179,11 +1256,19 @@ export default function Hero() {
   // a main event takes over the whole first screen; otherwise the artist video leads
   if (main) {
     const pair = main.id === T.grandFinal.eventId ? T.grandFinal.players.map(participantByName) : [];
-    if (pair[0] && pair[1]) return <FinalTakeover e={main} players={[pair[0], pair[1]]} />;
+    if (pair[0] && pair[1]) {
+      const champ = pair.find((x) => x && x.name.toLowerCase() === T.bracket.champion.toLowerCase());
+      const rival = pair.find((x) => x && x !== champ);
+      if (champ && rival) return <ChampionTakeover champ={champ} rival={rival} />;
+      return <FinalTakeover e={main} players={[pair[0], pair[1]]} />;
+    }
     return <EventTakeover e={main} now={now} secondary={secondary} />;
   }
   if (crowned && tiraderasFinal) {
     const [x, y] = T.grandFinal.players.map(participantByName);
+    const champ = [x, y].find((z) => z && z.name.toLowerCase() === T.bracket.champion.toLowerCase());
+    const rival = [x, y].find((z) => z && z !== champ);
+    if (champ && rival) return <ChampionTakeover champ={champ} rival={rival} />;
     if (x && y) return <FinalTakeover e={tiraderasFinal} players={[x, y]} />;
   }
   if (releasing) return <ReleaseTakeover now={now} secondary={secondary} />;

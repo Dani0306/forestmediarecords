@@ -37,7 +37,6 @@ export default function SiteNav() {
 
   const links = [
     // the tournament's grand final is the second-biggest thing on: it sits right after the song
-    { href: "/#tiraderas", label: t.nav.tiraderas },
     { href: "/#agenda", label: t.nav.agenda },
     { href: "/#artistas", label: t.nav.artists },
     { href: "/#tendencia", label: t.nav.trending },

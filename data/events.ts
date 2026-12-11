@@ -187,7 +187,7 @@ export const events: ForgeEvent[] = [
     image: "/tiraderas/final-story-v4.webp",
     poster: { width: 1080, height: 1920 },
     posterLead: true,
-    section: "#tiraderas",
+    // section: "#tiraderas" (the section is off the page since 2026-12-10)
   },
 ];
 
