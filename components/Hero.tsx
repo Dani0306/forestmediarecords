@@ -443,8 +443,16 @@ function FinalTakeover({ e, players }: { e: ForgeEvent; players: [Participant, P
     const mine = poll.voted === id;
     const body = (
       <>
-        <span className="stencil block max-w-full break-words text-[clamp(1.7rem,7.4vw,6.5rem)] leading-[0.82] text-iron [--wdth:62]">
-          {x.name}
+        {/* the finalist's picture beside the name (above it on phones, where the corner is narrow) */}
+        <span className={`flex w-full flex-col gap-3 sm:items-center sm:gap-5 ${right ? "items-end sm:flex-row-reverse" : "items-start sm:flex-row"}`}>
+          {x.photo && (
+            <span className="iron-photo relative block aspect-[4/3] w-full shrink-0 overflow-hidden rounded-[2px] sm:aspect-square sm:w-[clamp(5rem,9vw,8.5rem)]">
+              <Image src={x.photo.src} alt="" fill sizes="(min-width: 640px) 136px, 40vw" className="object-cover" style={{ objectPosition: "50% 20%" }} />
+            </span>
+          )}
+          <span className="stencil block min-w-0 max-w-full break-words text-[clamp(1.7rem,7.4vw,6.5rem)] leading-[0.82] text-iron [--wdth:62]">
+            {x.name}
+          </span>
         </span>
         {results ? (
           <span
@@ -516,8 +524,11 @@ function FinalTakeover({ e, players }: { e: ForgeEvent; players: [Participant, P
         </div>
 
         {/* the face-off, and the poll in it */}
-        <div role="group" aria-label={p.question} className="mt-8 sm:mt-10">
-          <p className="readout text-center text-[0.66rem] text-steel">
+        <div role="group" aria-label={p.heroQuestion} className="mt-8 sm:mt-10">
+          <h2 className="stencil text-center text-[clamp(1.6rem,3.4vw,2.5rem)] leading-[0.92] text-iron [--wdth:74]">
+            {p.heroQuestion}
+          </h2>
+          <p className="readout mt-2 text-center text-[0.66rem] text-steel">
             {voting
               ? p.tapHint
               : results
