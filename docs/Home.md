@@ -28,13 +28,13 @@ Working vault for the **Forest Media Récords** website: a bilingual (ES/EN) lab
 ## Features (page order)
 1. [[Hero]]
 2. [[Joya oculta]] ("La joya oculta de esta semana", shows when `data/joyaOculta.ts` holds the week's songs)
-3. ~~[[Mundial de Tiraderas]]~~ off the page since 2026-12-10 (tournament over; the champion leads the [[Hero]] for now, then comes back as a section)
+3. ~~[[Mundial de Tiraderas]]~~ off the page since 2026-12-10 (tournament over; since 2026-12-11 summed up in the [[Kick section]])
 4. [[Agenda]]
 5. [[Artists]]
 6. [[Trending]]
 7. [[Top songs]]
 8. [[Studio]]
-9. [[Kick section]] ("Lo más reciente en Kick": leads with [[Futuras Promesas 4]] and its case board)
+9. [[Kick section]] ("Lo más reciente en Kick": leads with the Mundial de Tiraderas 2026 and its champion; [[Futuras Promesas 4]] is an earlier edition)
 10. [[Streamers]]
 11. [[Demo form]]
 12. [[Support]] (shows when `data/support.ts` holds a way to give; the Bre-B details are filled since 2026-11-26)

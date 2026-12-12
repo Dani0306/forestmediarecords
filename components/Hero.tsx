@@ -15,7 +15,6 @@ import {
 import { futurasPromesas as FP } from "@/data/futurasPromesas";
 import { heroRelease, listenUrl, releases } from "@/data/releases";
 import { welcome } from "@/data/welcome";
-import VideoCountdown from "./VideoCountdown";
 import {
   castFinalVote,
   ensureFinalPoll,
@@ -779,13 +778,14 @@ function LoopVideo({ mp4, webm, poster, className }: { mp4: string; webm?: strin
 const spotlight = releases.find((r) => r.slug === heroRelease);
 
 /**
- * Release takeover: the cover is set down like a sleeve, its record slides out and keeps
- * turning, an "Ya disponible" stamp is pressed across it and the title is struck huge.
- * One hot action: listen on Spotify.
+ * Release takeover (stripped down 2026-12-11, at the team's request): the loop from the official
+ * video fills the screen; over it only "Out now", one glass panel that sends people to the video on
+ * YouTube (hot) and the song on Spotify, and the join button.
  */
-function ReleaseTakeover({ now, secondary }: { now: number | null; secondary?: ForgeEvent }) {
-  const { t, lang } = useLang();
+function ReleaseTakeover() {
+  const { t } = useLang();
   const r = spotlight!;
+  const watch = r.videoUrl || youtube;
 
   return (
     <section
@@ -794,8 +794,7 @@ function ReleaseTakeover({ now, secondary }: { now: number | null; secondary?: F
       data-heat="white"
       className="hero-gutter hero-scope relative isolate flex min-h-[100svh] flex-col overflow-hidden"
     >
-      {/* background: a loop from the official video when the release has one, else the cover
-          itself (sharp, enlarged from the bottom so only the cars and reflections show) */}
+      {/* background: a loop from the official video when the release has one, else the cover */}
       <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden">
         {r.heroVideo ? (
           <LoopVideo
@@ -805,88 +804,51 @@ function ReleaseTakeover({ now, secondary }: { now: number | null; secondary?: F
             className="hero-zoom absolute inset-0 size-full object-cover brightness-[0.85]"
           />
         ) : (
-          <div className="absolute inset-0 origin-bottom scale-[2] [mask-image:linear-gradient(to_bottom,transparent_0%,transparent_30%,black_62%)] lg:scale-[1.22]">
-            <Image src={r.cover.src} alt="" fill sizes="100vw" preload className="hero-zoom object-cover object-bottom brightness-[0.6]" />
-          </div>
+          <Image src={r.cover.src} alt="" fill sizes="100vw" preload className="hero-zoom object-cover brightness-[0.6]" />
         )}
       </div>
-      {/* scrims: the cover needs a heavy one on the copy side (its lettering); the video loop can breathe more */}
+      {/* scrim: dark only where the copy sits (bottom on phones, bottom-left on desktop) */}
       <div
         aria-hidden="true"
-        className={`absolute inset-0 -z-10 ${
-          r.heroVideo
-            ? "bg-[radial-gradient(70%_55%_at_70%_80%,color-mix(in_oklab,var(--h)_14%,transparent),transparent_70%),linear-gradient(to_bottom,rgb(11_11_13/0.45),rgb(11_11_13/0.25)_30%,rgb(11_11_13/0.7)_62%,var(--color-forge))] lg:bg-[radial-gradient(70%_55%_at_70%_80%,color-mix(in_oklab,var(--h)_14%,transparent),transparent_70%),linear-gradient(90deg,rgb(11_11_13/0.15)_0%,rgb(11_11_13/0.3)_36%,rgb(11_11_13/0.7)_58%,rgb(11_11_13/0.8)_100%),linear-gradient(to_bottom,rgb(11_11_13/0.45),transparent_25%,transparent_70%,var(--color-forge))]"
-            : "bg-[radial-gradient(70%_55%_at_70%_80%,color-mix(in_oklab,var(--h)_14%,transparent),transparent_70%),linear-gradient(to_bottom,rgb(11_11_13/0.6),rgb(11_11_13/0.35)_30%,rgb(11_11_13/0.8)_62%,var(--color-forge))] lg:bg-[radial-gradient(70%_55%_at_70%_80%,color-mix(in_oklab,var(--h)_14%,transparent),transparent_70%),linear-gradient(90deg,rgb(11_11_13/0.3)_0%,rgb(11_11_13/0.42)_36%,rgb(11_11_13/0.9)_56%,rgb(11_11_13/0.95)_100%),linear-gradient(to_bottom,rgb(11_11_13/0.5),transparent_25%,transparent_70%,var(--color-forge))]"
-        }`}
+        className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,var(--color-forge)_0%,rgb(11_11_13/0.75)_28%,rgb(11_11_13/0.2)_58%,rgb(11_11_13/0.45)_100%)] lg:bg-[linear-gradient(to_top,var(--color-forge)_0%,rgb(11_11_13/0.55)_30%,transparent_60%,rgb(11_11_13/0.4)_100%),linear-gradient(90deg,rgb(11_11_13/0.6)_0%,rgb(11_11_13/0.25)_40%,transparent_65%)]"
       />
 
-      <div className="grid flex-1 grid-cols-1 items-center gap-6 px-[var(--g)] pb-8 pt-20 lg:grid-cols-12 lg:gap-12 lg:pb-10 lg:pt-28">
-        <div className="flex justify-center lg:col-span-5 lg:justify-start">
-          <div className="release-sleeve relative" style={{ "--ratio": 1, aspectRatio: "1" } as React.CSSProperties}>
-            {/* the record, sliding out of the sleeve; its label is the cover */}
-            <span aria-hidden="true" className="release-vinyl absolute inset-y-[3%] right-0 aspect-square rounded-full">
-              <span className="release-groove absolute inset-0 rounded-full" />
-              <span className="absolute inset-[34%] overflow-hidden rounded-full border-[3px] border-scale">
-                <Image src={r.cover.src} alt="" fill sizes="8rem" className="object-cover object-[50%_22%]" />
-              </span>
-              <span className="absolute inset-[48.5%] rounded-full bg-scale" />
-            </span>
-            <div className="win-poster relative size-full">
-              <div className="relative size-full overflow-hidden rounded-[3px] border border-anvil shadow-[0_40px_90px_-30px_rgb(0_0_0/0.95)]">
-                <Image src={r.cover.src} alt={r.cover.alt[lang]} fill preload sizes="(max-width: 1024px) 80vw, 36vw" className="object-cover" />
-              </div>
-              <span aria-hidden="true" className="win-stamp stencil pointer-events-none absolute -left-[5%] bottom-[5%] z-10">
-                {t.hero.releaseStamp}
-              </span>
-            </div>
-          </div>
-        </div>
+      <div className="hero-exit flex flex-1 flex-col justify-end px-[var(--g)] pb-10 pt-28 lg:pb-14">
+        <h1
+          id="hero-title"
+          className="win-name stencil drop text-[clamp(4.5rem,15vw,9.5rem)] leading-[0.8] text-iron [--wdth:62]"
+        >
+          {t.hero.outNow}
+          <span className="sr-only">: {r.title}, {r.artist.name}</span>
+        </h1>
 
-        <div className="hero-exit min-w-0 lg:col-span-7 lg:pl-[6%]">
-          <h1 id="hero-title" className="readout flex items-center gap-3 text-[0.7rem] text-iron/90">
-            <Image src="/brand/logo-512.webp" alt="" width={28} height={28} className="size-7" />
-            <span>
-              Forest Media Récords <span className="text-steel">{t.hero.presents}</span>
-            </span>
-          </h1>
-
-          <h2 className="win-name stencil drop mt-5 text-[clamp(4rem,9vw,7.5rem)] leading-[0.8] text-iron [--wdth:62] lg:mt-6">
-            {r.title}
-          </h2>
-
-          {r.videoSoon && <VideoCountdown r={r} />}
-
-          <p className="mt-5 flex items-center gap-3">
-            <span aria-hidden="true" className="heat-bar inline-block h-1.5 w-10 shrink-0 rounded-full" />
-            <span className="stencil text-[clamp(1.25rem,2.2vw,1.75rem)] leading-none text-white-heat [--wdth:80]">
-              {t.hero.releaseOfficial}
-            </span>
+        <div className="mt-6 w-full max-w-[40rem] rounded-[3px] border border-iron/15 bg-forge/55 p-4 backdrop-blur-md sm:p-5">
+          <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1" aria-hidden="true">
+            <span className="stencil text-[2rem] leading-none text-iron [--wdth:70]">{r.title}</span>
+            <span className="readout text-[0.68rem] text-iron/80">{r.artist.name}</span>
           </p>
-          <p className="readout mt-4 text-[0.72rem] text-iron/90 sm:text-[0.8rem]">
-            {r.artist.name} <span className="text-steel">·</span> {t.releases.kinds[r.kind]}
-          </p>
-          <p className="mt-3 max-w-[34rem] text-[1.0625rem] leading-relaxed text-iron/85">{t.hero.releaseNote}</p>
-
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <a href={listenUrl(r)} target="_blank" rel="noreferrer" className="btn btn-hot">
-              <Spotify className="size-5" />
+          <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            {watch && (
+              <a href={watch} target="_blank" rel="noreferrer" className="btn btn-hot justify-center">
+                <YouTube className="size-5" />
+                {t.hero.releaseWatch}
+                <ArrowUpRight className="size-4" />
+              </a>
+            )}
+            <a href={listenUrl(r)} target="_blank" rel="noreferrer" className="btn btn-steel justify-center">
+              <Spotify className="size-5 text-ember" />
               {t.hero.releaseListen}
               <ArrowUpRight className="size-4" />
             </a>
-            <a href="#demos" className="btn btn-steel max-w-full whitespace-normal py-3 text-center leading-tight sm:whitespace-nowrap">
-              {t.hero.ctaJoin}
-            </a>
-            <a href="#agenda" className="readout inline-flex min-h-11 items-center gap-2 px-2 text-xs text-iron/80 hover:text-white-heat">
-              {t.hero.allEvents} <ArrowDown className="size-4 text-ember" />
-            </a>
           </div>
         </div>
-      </div>
-      {secondary && (
-        <div className="relative z-10">
-          <SecondaryHeat e={secondary} now={now} />
+
+        <div className="mt-4">
+          <a href="#demos" className="btn btn-steel max-w-full whitespace-normal py-3 text-center leading-tight sm:whitespace-nowrap">
+            {t.hero.ctaJoin}
+          </a>
         </div>
-      )}
+      </div>
     </section>
   );
 }
@@ -1271,7 +1233,7 @@ export default function Hero() {
     if (champ && rival) return <ChampionTakeover champ={champ} rival={rival} />;
     if (x && y) return <FinalTakeover e={tiraderasFinal} players={[x, y]} />;
   }
-  if (releasing) return <ReleaseTakeover now={now} secondary={secondary} />;
+  if (releasing) return <ReleaseTakeover />;
   if (welcoming) return <WelcomeTakeover now={now} secondary={secondary} />;
   if (winner) return <WinnerTakeover now={now} secondary={secondary} />;
 

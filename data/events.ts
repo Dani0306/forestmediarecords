@@ -171,8 +171,8 @@ export const events: ForgeEvent[] = [
     type: "stream",
     // on the hero again from Thursday 10 Dec 2026 (team), the day of the final: it takes over the
     // first screen, flyer led large with the countdown, until the event ends (start + 2 h, no `end`
-    // given). Set it back to `false` afterwards and the F.M.R release takeover returns.
-    main: true,
+    // given). Back to `false` on 2026-12-11: the F.M.R release takeover returns.
+    main: false,
     title: {
       es: "Gran final de Tiraderas · Soyjosema vs Coptero",
       en: "Tiraderas grand final · Soyjosema vs Coptero",

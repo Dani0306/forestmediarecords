@@ -51,7 +51,8 @@ export const tiraderas = {
     beat: { soyjosema: "Pablomeji4", Coptero: "Cuartiz" } as Record<string, string>,
     /** Once `bracket.champion` is set, the final's hero turns into the champion's and stays on the
      *  first screen until this moment (Medellín time), then the usual hero returns. */
-    championHeroUntil: "2026-12-13T23:59:00-05:00",
+    // ended early on 2026-12-11 (team): the F.M.R hero is back and the tournament is summed up in the Kick section
+    championHeroUntil: "2026-12-11T00:00:00-05:00",
   },
   /** Six since 2026-11-14: the six confirmed competitors, no open place. */
   players: 6,
