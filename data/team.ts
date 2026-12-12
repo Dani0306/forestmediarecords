@@ -24,7 +24,7 @@ import { streamers } from "./streamers";
  *   someone: ask the team for it.
  */
 
-export const TEAM_GROUPS = ["direccion", "artistas", "produccion", "streaming", "estrategia", "desarrollo"] as const;
+export const TEAM_GROUPS = ["direccion", "administracion", "artistas", "produccion", "streaming", "estrategia", "desarrollo"] as const;
 export type TeamGroup = (typeof TEAM_GROUPS)[number];
 export type TeamTag = "founder" | "cofounder";
 export type TeamFactKey = "born" | "origin" | "raised" | "base" | "city" | "genres" | "areas" | "joined";
@@ -108,6 +108,33 @@ const entries: Entry[] = [
     group: "direccion",
     tag: "cofounder",
     role: { es: "Cofundador y streamer", en: "Co-founder and streamer" },
+  },
+  {
+    from: "own",
+    key: "andrea-daza",
+    name: "Andrea Daza Giraldo",
+    mark: "AD",
+    group: "administracion",
+    role: {
+      es: "Gerente de Administración y Asuntos Legales",
+      en: "Administration and Legal Affairs Manager",
+    },
+    facts: {
+      areas: {
+        es: "Estructura legal y corporativa · Documentación · Calendario general · Seguimiento de proyectos",
+        en: "Legal and corporate structure · Documentation · Company calendar · Project tracking",
+      },
+    },
+    bio: {
+      es: [
+        "Andrea Daza Giraldo es administradora de empresas y Gerente de Administración y Asuntos Legales de Forest Media Récords. Organiza y mantiene la estructura legal, corporativa y administrativa de la compañía, apoya la definición y optimización de su estructura empresarial y sus procesos internos, gestiona y actualiza la documentación corporativa, legal y administrativa, y hace seguimiento a los asuntos legales relacionados con artistas, productores, streamers y colaboradores.",
+        "También planifica y actualiza el calendario general de la compañía (lanzamientos, grabaciones, streams, reuniones, colaboraciones y eventos), elabora los cronogramas de producción y coordina las agendas con artistas, productores y colaboradores. Sigue cada proyecto desde su planificación hasta su ejecución, coordinando responsables, entregables y fechas de cumplimiento; monitorea su avance, identifica pendientes y detecta posibles retrasos, y articula la comunicación entre las partes involucradas para garantizar el cumplimiento de compromisos y objetivos.",
+      ],
+      en: [
+        "Andrea Daza Giraldo is a business administrator and the Administration and Legal Affairs Manager at Forest Media Récords. She organises and maintains the company's legal, corporate and administrative structure, helps define and streamline its business structure and internal processes, manages and updates its corporate, legal and administrative documents, and follows up on legal matters involving artists, producers, streamers and collaborators.",
+        "She also plans and updates the company's general calendar (releases, recording sessions, streams, meetings, collaborations and events), draws up production schedules and coordinates diaries with artists, producers and collaborators. She follows each project from planning to delivery, coordinating owners, deliverables and deadlines; she tracks progress, flags open items and spots possible delays, and keeps everyone involved talking to each other so commitments and goals are met.",
+      ],
+    },
   },
   { from: "artist", slug: "lentino", fullName: "Luis Lentino", mark: "LT", group: "artistas" },
   { from: "artist", slug: "renzo", fullName: "Renzo Scoppettone", mark: "RS", group: "artistas" },
