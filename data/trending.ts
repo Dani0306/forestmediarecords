@@ -59,8 +59,8 @@ export type Trend = {
   sample?: boolean;
 };
 
-// the winner card goes to the winner's own Instagram (same link as `winnerUrl` in data/kick.ts)
-const FP3_WINNER = "https://www.instagram.com/el2ble_b/";
+// the Futuras Promesas 4 card opens the full session on YouTube (the event's `replay` in data/events.ts)
+const FP4_SESSION = "https://youtu.be/p_ai7crPUf0";
 
 export const trending: Trend[] = [
   // the official F.M.R video (premiered 2026-11-22): number 1. Same 9.8 s silent loop as the
@@ -101,6 +101,27 @@ export const trending: Trend[] = [
     alt: FMR.cover.alt,
     focus: "50% 35%",
     href: listenUrl(FMR),
+  },
+  // soyjosema, champion of the Mundial de Tiraderas 2026 (final on 2026-12-10): number 3 (team, 2026-12-11).
+  // His photo is the one in the Kick section; the card goes to his Kick channel.
+  {
+    id: "mundial-tiraderas-campeon",
+    kind: "kick",
+    title: {
+      es: "soyjosema gana el Mundial de Tiraderas",
+      en: "soyjosema wins the Mundial de Tiraderas",
+    },
+    meta: {
+      es: "Le ganó a Coptero en la gran final · 10 de diciembre",
+      en: "Beat Coptero in the grand final · December 10",
+    },
+    media: { kind: "image", src: "/tiraderas/participants/soyjosema.avif", width: 1200, height: 1600 },
+    alt: {
+      es: "soyjosema, campeón del Mundial de Tiraderas 2026, sentado en el puesto del conductor de un carro con la puerta abierta, con el pulgar arriba",
+      en: "soyjosema, 2026 Mundial de Tiraderas champion, sitting in the driver's seat of a car with the door open, giving a thumbs up",
+    },
+    focus: "55% 25%",
+    href: "https://kick.com/soyjosema",
   },
   // Leykan's new song "Por Deporte" (2026-11-19), the same silent loop as the video hero
   {
@@ -230,46 +251,30 @@ export const trending: Trend[] = [
     },
     focus: "50% 24%",
   },
-  // the second single sits right behind the video cards
+  // Futuras Promesas #4 (2026-11-07): Leykan won, Lowkey was the guest judge. Last slot (10);
+  // it replaced the Futuras Promesas #3 winner card on 2026-12-11 (team).
   {
-    id: "la-vuelta",
-    kind: "music",
-    title: { es: "La Vuelta", en: "La Vuelta" },
-    meta: {
-      es: "Lentino · Nuevo sencillo",
-      en: "Lentino · New single",
-    },
-    media: { kind: "image", src: "/releases/lavuelta-cover.webp", width: 736, height: 736 },
-    alt: {
-      es: "Portada de La Vuelta: Lentino sentado junto a una mujer en un muro con Medellín y el metrocable al atardecer detrás",
-      en: "La Vuelta cover art: Lentino seated beside a woman on a wall, with Medellín and the cable car at sunset behind them",
-    },
-    focus: "50% 40%",
-    href: "https://open.spotify.com/album/3ws3s3R0QX9qb5ZpiCylkZ",
-  },
-  // Futuras Promesas #3 (2026-10-07), the latest edition, follows the new-song teaser
-  {
-    id: "futuras-promesas-3-ganador",
+    id: "futuras-promesas-4-ganador",
     kind: "kick",
     title: {
-      es: "2BLE B gana Futuras Promesas #3",
-      en: "2BLE B wins Futuras Promesas #3",
+      es: "Leykan gana Futuras Promesas #4",
+      en: "Leykan wins Futuras Promesas #4",
     },
     meta: {
-      es: "Barranquilla · El talento también es del Caribe",
-      en: "Barranquilla · Talent is from the Caribbean too",
+      es: "Jurado invitado: Lowkey · 7 de noviembre",
+      en: "Guest judge: Lowkey · November 7",
     },
     media: {
       kind: "image",
-      src: "/futuras-promesas/ft3-ganador.avif",
-      width: 1254,
-      height: 1254,
+      src: "/futuras-promesas/ft4-leykan.webp",
+      width: 738,
+      height: 1107,
     },
     alt: {
-      es: "Afiche del ganador de Futuras Promesas #3: 2BLE B, de Barranquilla, frente al malecón de noche",
-      en: "Futuras Promesas #3 winner poster: 2BLE B from Barranquilla, in front of the riverfront at night",
+      es: "Afiche de Futuras Promesas 4 con Leykan, el ganador, con gorra y gafas",
+      en: "Futuras Promesas 4 poster with Leykan, the winner, in a cap and glasses",
     },
     focus: "50% 30%",
-    href: FP3_WINNER,
+    href: FP4_SESSION,
   },
 ];
