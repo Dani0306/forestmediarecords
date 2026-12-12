@@ -1,6 +1,6 @@
 ---
 type: feature
-status: shipped
+status: built
 date: 2026-12-09
 code: "app/not-found.tsx, components/NotFoundPage.tsx"
 tags:

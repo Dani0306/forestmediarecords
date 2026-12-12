@@ -13,7 +13,8 @@ import { ArrowUpRight, Broadcast, Instagram } from "./icons";
  * "Lo más reciente en Kick": the latest event on Kick leads, over a blurred glow of its lead
  * poster, then upcoming streams and the channels. While the latest edition in `data/kick.ts`
  * is Futuras Promesas 4, its full case board leads (components/FuturasPromesas.tsx; its own
- * section came off the page on 2026-12-06); any newer edition gets the poster showcase.
+ * section came off the page on 2026-12-06); any newer edition gets the poster showcase, with its
+ * `summary` under the meta line (the Mundial de Tiraderas 2026 since 2026-12-11).
  */
 export default function KickSection() {
   const { t, lang } = useLang();
@@ -129,6 +130,11 @@ export default function KickSection() {
                 {t.kick.presents} · {ed.format[lang]}
                 {ed.when && <> · <span className="text-iron">{ed.when[lang]}</span></>}
               </p>
+              {ed.summary && (
+                <p className="mt-6 max-w-[34rem] text-[1.0625rem] leading-relaxed text-iron/85">
+                  {ed.summary[lang]}
+                </p>
+              )}
 
               <dl className="mt-10">
                 {ed.winner && (
@@ -140,11 +146,15 @@ export default function KickSection() {
                           href={ed.winnerUrl}
                           target="_blank"
                           rel="noreferrer"
-                          aria-label={`${ed.winner} ${t.roster.on} Instagram`}
+                          aria-label={`${ed.winner} ${t.roster.on} ${ed.winnerKind === "kick" ? "Kick" : "Instagram"}`}
                           className="stencil inline-flex items-start gap-2 text-[clamp(2.5rem,4.5vw,3.75rem)] leading-none text-ember [--wdth:72] hover:text-glow focus-visible:text-glow"
                         >
                           {ed.winner}
-                          <Instagram className="mt-1 size-5 shrink-0 text-iron/70" />
+                          {ed.winnerKind === "kick" ? (
+                            <Broadcast className="mt-1 size-5 shrink-0 text-iron/70" />
+                          ) : (
+                            <Instagram className="mt-1 size-5 shrink-0 text-iron/70" />
+                          )}
                         </a>
                       ) : (
                         <span className="stencil block text-[clamp(2.5rem,4.5vw,3.75rem)] leading-none text-ember [--wdth:72]">

@@ -240,15 +240,16 @@ function teamInfo() {
 
 function kick() {
   return section(
-    "Futuras Promesas (concurso de talento en Kick)",
+    "Eventos en Kick: Futuras Promesas (concurso de talento) y Mundial de Tiraderas",
     [
-      "Futuras Promesas es una sesión de streaming en Kick, presentada por Forest Media Récords, donde compiten artistas. En el sitio está en la sección \"Lo más reciente en Kick\" (#kick), con el tablero de la última edición y la sesión completa en YouTube. Las ediciones más recientes van primero:",
+      "Futuras Promesas es una sesión de streaming en Kick, presentada por Forest Media Récords, donde compiten artistas. Todos aparecen en la sección \"Lo más reciente en Kick\" (#kick); el evento más reciente es el Mundial de Tiraderas 2026 (lo encabeza, con su resumen y el campeón, soyjosema). Los eventos más recientes van primero:",
       ...editions.map((e) =>
         [
           `### ${e.name} ${e.edition}`,
           e.when && `- Fecha: ${e.when.es}.`,
           e.winner &&
-            `- Ganador: ${e.winner}${e.winnerFrom ? ` (${e.winnerFrom})` : ""}${e.winnerUrl ? `, Instagram ${e.winnerUrl}` : ""}.`,
+            `- Ganador: ${e.winner}${e.winnerFrom ? ` (${e.winnerFrom})` : ""}${e.winnerUrl ? `, ${e.winnerKind === "kick" ? "canal de Kick" : "Instagram"} ${e.winnerUrl}` : ""}.`,
+          e.summary && `- Resumen: ${e.summary.es}`,
           e.guest && `- ${e.guest.role.es}: ${e.guest.name} (invitado especial de esta edición).`,
           e.lineup.length > 0 && `- Participantes: ${e.lineup.join(", ")}.`,
           e.slots &&
@@ -280,7 +281,7 @@ function tiraderasInfo() {
     `- Ronda 1 (ya se jugó): avanzaron ${b.round1.through.join(" y ")}; ${b.round1.players.filter((n) => !b.round1.through.includes(n)).join(", ")} quedó eliminado.`,
     `- Ronda 2: ${b.round2.map((d) => d.join(" vs ")).join(" y ")}. Semifinales (sábado 21 de noviembre de 2026): ${b.semiDuels.map((d) => d.join(" vs ")).join(" y ")}; ganaron ${T.grandFinal.players.join(" y ")}.`,
     `- GRAN FINAL: ${T.grandFinal.players.join(" vs ")}, el jueves 10 de diciembre de 2026 a las 9:00 p. m. (hora de Colombia), por Kick en todos los canales. Se aplazó varias veces: antes era el sábado 28 de noviembre, luego el domingo 29 de noviembre y después el sábado 5 de diciembre. Es lo más importante del torneo ahora mismo. No inventes el resultado.`,
-    "- El torneo terminó el jueves 10 de diciembre de 2026. La sección del Mundial de Tiraderas ya no está en el sitio; el campeón aparece al inicio de la página (hero). Hubo una encuesta «¿Quién gana la gran final?» que ya cerró.",
+    "- El torneo terminó el jueves 10 de diciembre de 2026: soyjosema le ganó a Coptero en la gran final y es el campeón. El resumen está en la sección «Lo más reciente en Kick» (es el evento más reciente en Kick). Hubo una encuesta «¿Quién gana la gran final?» que ya cerró.",
     b.champion ? `- Campeón: ${b.champion}.` : "",
   ].filter(Boolean));
 }

@@ -2,6 +2,7 @@
  * Kick showcase content. Everything here is taken from the official
  * posters (public/kick/, public/trending/); only facts printed on them.
  * Add the next edition at the TOP of `editions`: the first one leads the Kick section.
+ * Exception: the Mundial de Tiraderas lead uses the champion's photo (no printed winner poster).
  */
 export type KickPoster = {
   src: string;
@@ -19,11 +20,15 @@ export type KickEdition = {
   /** Date and time as printed on the poster. */
   when?: { es: string; en: string };
   winner?: string;
-  /** The winner's own profile (Instagram), linked from their name. */
+  /** The winner's own profile, linked from their name (Instagram unless `winnerKind` says otherwise). */
   winnerUrl?: string;
+  /** Which icon the winner link carries. Default "instagram". */
+  winnerKind?: "instagram" | "kick";
   /** Where the winner is from, when the poster says. */
   winnerFrom?: string;
   motto?: { es: string; en: string };
+  /** What happened, in a short paragraph, once the event is over. Only facts the team gave. */
+  summary?: { es: string; en: string };
   /** A guest invited for this edition (e.g. the guest judge), as the poster prints it. */
   guest?: { name: string; role: { es: string; en: string } };
   /** Competitors' names; empty when the poster doesn't print them. */
@@ -36,7 +41,45 @@ export type KickEdition = {
 };
 
 export const editions: KickEdition[] = [
-  // the latest edition (data/futurasPromesas.ts has the full announcement); its winner's poster leads
+  // the latest Kick event since 2026-12-11 (team): the whole tournament, summed up; facts from data/tiraderas.ts
+  {
+    id: "mundial-tiraderas",
+    name: "Mundial de Tiraderas",
+    edition: "2026",
+    format: { es: "Torneo de tiraderas en Kick", en: "Tiraderas tournament on Kick" },
+    when: { es: "Gran final · 10 de diciembre", en: "Grand final · December 10" },
+    winner: "soyjosema",
+    winnerUrl: "https://kick.com/soyjosema",
+    winnerKind: "kick",
+    summary: {
+      es: "Seis streamers se enfrentaron en tiraderas en Kick, con LeoLugoLive como anfitrión y Jaycol, Trianiss y LeoLugoLive en el jurado, que calificó letra, ritmo y creatividad. Tras el sorteo, el face off y dos rondas de duelos, soyjosema le ganó a Pablomeji4 y Coptero a Cuartiz en las semifinales. En la gran final del jueves 10 de diciembre, soyjosema le ganó a Coptero y se coronó campeón del Mundial de Tiraderas 2026.",
+      en: "Six streamers faced off in tiraderas (diss tracks) on Kick, hosted by LeoLugoLive, with Jaycol, Trianiss and LeoLugoLive on the panel scoring lyrics, rhythm and creativity. After the draw, the face off and two rounds of duels, soyjosema beat Pablomeji4 and Coptero beat Cuartiz in the semifinals. In the grand final on Thursday 10 December, soyjosema beat Coptero and was crowned 2026 Mundial de Tiraderas champion.",
+    },
+    lineup: ["soyjosema", "Coptero", "Cuartiz", "Pablomeji4", "Cang5", "Emvy_29"],
+    posters: [
+      {
+        src: "/tiraderas/participants/soyjosema.avif",
+        width: 1200,
+        height: 1600,
+        label: { es: "Campeón", en: "Champion" },
+        alt: {
+          es: "soyjosema, campeón del Mundial de Tiraderas 2026, sentado en el puesto del conductor de un carro con la puerta abierta, con el pulgar arriba.",
+          en: "soyjosema, 2026 Mundial de Tiraderas champion, sitting in the driver's seat of a car with the door open, giving a thumbs up.",
+        },
+      },
+      {
+        src: "/tiraderas/final-story-v4.webp",
+        width: 1080,
+        height: 1920,
+        label: { es: "Gran final", en: "Grand final" },
+        alt: {
+          es: "Afiche oficial de la gran final del Mundial de Tiraderas: soyjosema contra Coptero (una nutria con gorra y capota), jueves 10 de diciembre, 9:00 PM, Kick, todos los canales.",
+          en: "Official Mundial de Tiraderas grand final poster: soyjosema vs Coptero (an otter in a cap and hood), Thursday 10 December, 9:00 PM, Kick, all channels.",
+        },
+      },
+    ],
+  },
+  // Futuras Promesas 4 (data/futurasPromesas.ts has the full announcement); its case board shows only while it leads
   {
     id: "futuras-promesas-4",
     name: "Futuras Promesas",
@@ -79,16 +122,6 @@ export const editions: KickEdition[] = [
         },
       },
     ],
-  },
-  // the Mundial de Tiraderas has no printed poster yet: its two stream screenshots stand in (face off and draw)
-  {
-    id: "mundial-tiraderas",
-    name: "Mundial de Tiraderas",
-    edition: "Face off",
-    format: { es: "Competencia de tiraderas en Kick", en: "Tiraderas competition on Kick" },
-    when: { es: "23 de octubre · 7:30 PM", en: "October 23 · 7:30 PM" },
-    lineup: ["Cang5", "Pablomeji4", "Cuartiz", "ElFerpo2", "Emvy_29", "soyjosema"],
-    posters: [], // images removed 2026-12-08: only the newest edition's posters are drawn
   },
   {
     id: "futuras-promesas-3",
