@@ -55,7 +55,7 @@ const es = {
     videoPremiereLabel: "Estreno oficial",
     videoPremiereDone: "Estreno oficial · ya salió",
     videoToday: "hoy",
-    videoOut: "Ya disponible",
+    videoOut: "FMR #1 - Ya disponible",
     videoWatch: "Ver el video oficial",
     videoPlatforms: "Se estrena en todas las plataformas",
     releaseNote:
@@ -764,7 +764,7 @@ const en: Dict = {
     videoPremiereLabel: "Official premiere",
     videoPremiereDone: "Official premiere · out now",
     videoToday: "today",
-    videoOut: "Out now",
+    videoOut: "FMR #1 - Out now",
     videoWatch: "Watch the official video",
     videoPlatforms: "Premiering on every platform",
     releaseNote:
