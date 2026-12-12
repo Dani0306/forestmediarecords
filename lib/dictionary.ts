@@ -47,7 +47,7 @@ const es = {
     winnerWatch: "Ver en YouTube",
     winnerFile: "Ver el expediente",
     releaseOfficial: "Lo más nuevo de Forest Media Récords",
-    releaseStamp: "Ya disponible",
+    releaseStamp: "FMR #1 - Ya disponible",
     videoLabel: "Video oficial",
     videoSoon: "Muy pronto",
     videoNote: "En todas las plataformas · fecha y hora por confirmar",
@@ -62,7 +62,7 @@ const es = {
       "La canción oficial del sello ya está en todas las plataformas digitales.",
     releaseListen: "Escuchar en Spotify",
     releaseWatch: "Ver el video en YouTube",
-    outNow: "Ya disponible",
+    outNow: "FMR #1 - Ya disponible",
     welcomeEyebrow: "Bienvenido a Forest Media Récords",
     welcomeStamp: "Bienvenido",
     welcomeNote:
@@ -365,7 +365,8 @@ const es = {
   halloween: { greeting: "Feliz Halloween" },
   top: {
     title: "Lo más escuchado",
-    intro: "Las tres canciones que más suenan de Lentino, RS el Italiano y Leykan.",
+    intro:
+      "Las tres canciones que más suenan de Lentino, RS el Italiano y Leykan.",
     plays: "reproducciones",
     preview: "Escuchar avance",
     pause: "Pausar",
@@ -756,7 +757,7 @@ const en: Dict = {
     winnerWatch: "Watch on YouTube",
     winnerFile: "See the case file",
     releaseOfficial: "The newest Forest Media Récords release",
-    releaseStamp: "Out now",
+    releaseStamp: "FMR #1 - Out now",
     videoLabel: "Official video",
     videoSoon: "Coming soon",
     videoNote: "On all platforms · date and time to be confirmed",
@@ -771,7 +772,7 @@ const en: Dict = {
       "The label's official song is out now on every streaming platform.",
     releaseListen: "Listen on Spotify",
     releaseWatch: "Watch the video on YouTube",
-    outNow: "Out now",
+    outNow: "FMR #1 - Out now",
     welcomeEyebrow: "Welcome to Forest Media Récords",
     welcomeStamp: "Welcome",
     welcomeNote:
@@ -1073,7 +1074,8 @@ const en: Dict = {
   halloween: { greeting: "Happy Halloween" },
   top: {
     title: "Most played",
-    intro: "The three songs fans play most from Lentino, RS el Italiano and Leykan.",
+    intro:
+      "The three songs fans play most from Lentino, RS el Italiano and Leykan.",
     plays: "plays",
     preview: "Play preview",
     pause: "Pause",
