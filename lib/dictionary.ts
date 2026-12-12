@@ -616,6 +616,7 @@ const es = {
     areas: "áreas",
     groups: {
       direccion: "Dirección",
+      administracion: "Administración y asuntos legales",
       artistas: "Artistas",
       produccion: "Producción musical",
       streaming: "Streaming",
@@ -1288,6 +1289,7 @@ const en: Dict = {
     areas: "areas",
     groups: {
       direccion: "Leadership",
+      administracion: "Administration and legal affairs",
       artistas: "Artists",
       produccion: "Music production",
       streaming: "Streaming",
