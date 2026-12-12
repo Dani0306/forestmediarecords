@@ -41,7 +41,8 @@ const es = {
     lineup: "Ver line-up y jurado",
     winnerEyebrow: "Ganador de Futuras Promesas 4",
     winnerStamp: "Ganador",
-    winnerNote: "Cinco artistas compitieron en directo en Kick, con Lowkey como jurado invitado.",
+    winnerNote:
+      "Cinco artistas compitieron en directo en Kick, con Lowkey como jurado invitado.",
     winnerAlso: "También compitieron",
     winnerWatch: "Ver en YouTube",
     winnerFile: "Ver el expediente",
@@ -57,13 +58,15 @@ const es = {
     videoOut: "Ya disponible",
     videoWatch: "Ver el video oficial",
     videoPlatforms: "Se estrena en todas las plataformas",
-    releaseNote: "La canción oficial del sello ya está en todas las plataformas digitales.",
+    releaseNote:
+      "La canción oficial del sello ya está en todas las plataformas digitales.",
     releaseListen: "Escuchar en Spotify",
     releaseWatch: "Ver el video en YouTube",
-    outNow: "Out now",
+    outNow: "Ya disponible",
     welcomeEyebrow: "Bienvenido a Forest Media Récords",
     welcomeStamp: "Bienvenido",
-    welcomeNote: "Ya hace parte de Forest Media Récords. Esta es la forja donde empieza su siguiente etapa.",
+    welcomeNote:
+      "Ya hace parte de Forest Media Récords. Esta es la forja donde empieza su siguiente etapa.",
     welcomeListen: "Escuchar en Spotify",
     welcomeMeet: "Conocer al artista",
     watchLive: "Ver en vivo",
@@ -155,7 +158,13 @@ const es = {
     done: "Finalizado",
     bracket: "Cuadro del torneo",
     bracketHint: "Desliza para ver el cuadro completo",
-    stages: { round1: "Ronda 1", round2: "Ronda 2", semis: "Semifinales", final: "Final", champion: "Campeón" },
+    stages: {
+      round1: "Ronda 1",
+      round2: "Ronda 2",
+      semis: "Semifinales",
+      final: "Final",
+      champion: "Campeón",
+    },
     semisDrawn: "Cruces por sorteo",
     tbd: "Por sortear",
     tbdLater: "Por definir",
@@ -166,7 +175,8 @@ const es = {
     making: "Cómo se hacen",
     watch: "Ver en Kick",
     watchYoutube: "Ver en YouTube",
-    adminHint: "Modo admin: toca a quien gana cada duelo de la ronda 2, a quienes llegan a la final y al campeón (otra vez para quitarlo)",
+    adminHint:
+      "Modo admin: toca a quien gana cada duelo de la ronda 2, a quienes llegan a la final y al campeón (otra vez para quitarlo)",
     adminShared: "se guarda para todos",
     adminLocal: "solo se ve en este navegador",
     watchDraw: "Ver el sorteo",
@@ -340,7 +350,8 @@ const es = {
     guest: "Jurado invitado",
     guestShort: "jurado invitado",
     guestStamp: "Invitado especial",
-    guestNote: "Lowkey llega como invitado especial para esta edición: escucha y califica a los participantes en vivo.",
+    guestNote:
+      "Lowkey llega como invitado especial para esta edición: escucha y califica a los participantes en vivo.",
     profile: "Ver perfil",
     done: "Finalizado · el ganador se anuncia muy pronto",
     winner: "Ganador",
@@ -354,8 +365,7 @@ const es = {
   halloween: { greeting: "Feliz Halloween" },
   top: {
     title: "Lo más escuchado",
-    intro:
-      "Las tres canciones que más suenan de Lentino y RS el Italiano.",
+    intro: "Las tres canciones que más suenan de Lentino y RS el Italiano.",
     plays: "reproducciones",
     preview: "Escuchar avance",
     pause: "Pausar",
@@ -462,12 +472,22 @@ const es = {
   },
   support: {
     title: "Apoya a Forest",
-    logoAlt: "Logo de Forest Media Récords: un disco de vinilo con el monograma FR, una cabeza de venado y raíces",
+    logoAlt:
+      "Logo de Forest Media Récords: un disco de vinilo con el monograma FR, una cabeza de venado y raíces",
     lede: "Forest Media Récords desarrolla artistas desde Medellín. Si crees en lo que hacemos, aquí nos ayudas a hacerlo mejor.",
     messages: [
-      { title: "No importa el monto", body: "Todo suma, y todo termina convertido en música." },
-      { title: "Todo va a la producción", body: "Cada aporte se invierte en equipos y herramientas para grabar, producir y crear contenido." },
-      { title: "Tú pones la chispa", body: "Nosotros ponemos el trabajo. Sigamos." },
+      {
+        title: "No importa el monto",
+        body: "Todo suma, y todo termina convertido en música.",
+      },
+      {
+        title: "Todo va a la producción",
+        body: "Cada aporte se invierte en equipos y herramientas para grabar, producir y crear contenido.",
+      },
+      {
+        title: "Tú pones la chispa",
+        body: "Nosotros ponemos el trabajo. Sigamos.",
+      },
     ],
     suggested: "Ideas, por si ayudan",
     sample: "Ejemplo",
@@ -479,10 +499,15 @@ const es = {
       holder: "A nombre de",
       copy: "Copiar llave",
       copied: "Llave copiada",
-      copyFailed: "No pudimos copiarla automáticamente: la llave quedó seleccionada, cópiala desde ahí.",
+      copyFailed:
+        "No pudimos copiarla automáticamente: la llave quedó seleccionada, cópiala desde ahí.",
       stamp: "Copiada",
       stepsLabel: "Cómo hacerlo",
-      steps: ["Abre tu banco o billetera", "Elige transferir con llave", "Pega la llave y envía lo que quieras"],
+      steps: [
+        "Abre tu banco o billetera",
+        "Elige transferir con llave",
+        "Pega la llave y envía lo que quieras",
+      ],
       qr: "O escanea el código desde tu app",
       qrAlt: "Código QR de la llave Bre-B de Forest Media Récords",
       qrSample: "QR de ejemplo",
@@ -505,7 +530,8 @@ const es = {
     next: {
       title: "Ya tienes la llave",
       body: "Pégala en tu banco o billetera y envía lo que quieras. Después, cuéntanos por WhatsApp.",
-      message: "¡Hola! Acabo de hacer un aporte a Forest Media Récords y te comparto el comprobante. Si se puede, me gustaría aparecer en la lista como: ",
+      message:
+        "¡Hola! Acabo de hacer un aporte a Forest Media Récords y te comparto el comprobante. Si se puede, me gustaría aparecer en la lista como: ",
     },
     board: {
       title: "Quienes más apoyan",
@@ -605,7 +631,8 @@ const es = {
     pause: "Pausar",
     spotify: "Escuchar en Spotify",
     youtube: "Ver en YouTube",
-    failed: "No se pudo cargar el fragmento. Escúchala completa con el enlace de arriba.",
+    failed:
+      "No se pudo cargar el fragmento. Escúchala completa con el enlace de arriba.",
     explicit: "Explícita",
     sample: "Ejemplo",
     coverOf: "Portada de",
@@ -723,7 +750,8 @@ const en: Dict = {
     lineup: "See the line-up and judge",
     winnerEyebrow: "Futuras Promesas 4 winner",
     winnerStamp: "Winner",
-    winnerNote: "Five artists competed live on Kick, with Lowkey as the guest judge.",
+    winnerNote:
+      "Five artists competed live on Kick, with Lowkey as the guest judge.",
     winnerAlso: "Also competing",
     winnerWatch: "Watch on YouTube",
     winnerFile: "See the case file",
@@ -739,13 +767,15 @@ const en: Dict = {
     videoOut: "Out now",
     videoWatch: "Watch the official video",
     videoPlatforms: "Premiering on every platform",
-    releaseNote: "The label's official song is out now on every streaming platform.",
+    releaseNote:
+      "The label's official song is out now on every streaming platform.",
     releaseListen: "Listen on Spotify",
     releaseWatch: "Watch the video on YouTube",
     outNow: "Out now",
     welcomeEyebrow: "Welcome to Forest Media Récords",
     welcomeStamp: "Welcome",
-    welcomeNote: "He is now part of Forest Media Récords. This is the forge where his next chapter starts.",
+    welcomeNote:
+      "He is now part of Forest Media Récords. This is the forge where his next chapter starts.",
     welcomeListen: "Listen on Spotify",
     welcomeMeet: "Meet the artist",
     watchLive: "Watch live",
@@ -836,7 +866,13 @@ const en: Dict = {
     done: "Finished",
     bracket: "Tournament bracket",
     bracketHint: "Swipe to see the whole bracket",
-    stages: { round1: "Round 1", round2: "Round 2", semis: "Semifinals", final: "Final", champion: "Champion" },
+    stages: {
+      round1: "Round 1",
+      round2: "Round 2",
+      semis: "Semifinals",
+      final: "Final",
+      champion: "Champion",
+    },
     semisDrawn: "Match-ups drawn",
     tbd: "To be drawn",
     tbdLater: "To be decided",
@@ -847,7 +883,8 @@ const en: Dict = {
     making: "How they're made",
     watch: "Watch on Kick",
     watchYoutube: "Watch on YouTube",
-    adminHint: "Admin mode: tap who wins each Round 2 duel, who reaches the final, and the champion (tap again to clear)",
+    adminHint:
+      "Admin mode: tap who wins each Round 2 duel, who reaches the final, and the champion (tap again to clear)",
     adminShared: "saved for everyone",
     adminLocal: "only visible in this browser",
     watchDraw: "Watch the draw",
@@ -1021,7 +1058,8 @@ const en: Dict = {
     guest: "Guest judge",
     guestShort: "guest judge",
     guestStamp: "Special guest",
-    guestNote: "Lowkey joins as a special guest for this edition: listening to and scoring the competitors live.",
+    guestNote:
+      "Lowkey joins as a special guest for this edition: listening to and scoring the competitors live.",
     profile: "View profile",
     done: "Finished · the winner is announced soon",
     winner: "Winner",
@@ -1035,8 +1073,7 @@ const en: Dict = {
   halloween: { greeting: "Happy Halloween" },
   top: {
     title: "Most played",
-    intro:
-      "The three songs fans play most from Lentino and RS el Italiano.",
+    intro: "The three songs fans play most from Lentino and RS el Italiano.",
     plays: "plays",
     preview: "Play preview",
     pause: "Pause",
@@ -1138,12 +1175,22 @@ const en: Dict = {
   },
   support: {
     title: "Support Forest",
-    logoAlt: "Forest Media Récords logo: a vinyl record with the FR monogram, a stag head and roots",
+    logoAlt:
+      "Forest Media Récords logo: a vinyl record with the FR monogram, a stag head and roots",
     lede: "Forest Media Récords develops artists from Medellín. If you believe in what we do, this is where you help us do it better.",
     messages: [
-      { title: "The amount doesn't matter", body: "It all adds up, and it all ends up as music." },
-      { title: "It all goes into production", body: "Every contribution is invested in gear and tools to record, produce and create content." },
-      { title: "You bring the spark", body: "We bring the work. Let's keep going." },
+      {
+        title: "The amount doesn't matter",
+        body: "It all adds up, and it all ends up as music.",
+      },
+      {
+        title: "It all goes into production",
+        body: "Every contribution is invested in gear and tools to record, produce and create content.",
+      },
+      {
+        title: "You bring the spark",
+        body: "We bring the work. Let's keep going.",
+      },
     ],
     suggested: "Ideas, if they help",
     sample: "Example",
@@ -1155,10 +1202,15 @@ const en: Dict = {
       holder: "Account holder",
       copy: "Copy key",
       copied: "Key copied",
-      copyFailed: "We couldn't copy it automatically: the key is selected, copy it from there.",
+      copyFailed:
+        "We couldn't copy it automatically: the key is selected, copy it from there.",
       stamp: "Copied",
       stepsLabel: "How to do it",
-      steps: ["Open your bank or wallet", "Choose transfer with a key", "Paste the key and send what you like"],
+      steps: [
+        "Open your bank or wallet",
+        "Choose transfer with a key",
+        "Paste the key and send what you like",
+      ],
       qr: "Or scan the code from your app",
       qrAlt: "QR code of Forest Media Récords' Bre-B key",
       qrSample: "Sample QR",
@@ -1181,7 +1233,8 @@ const en: Dict = {
     next: {
       title: "You have the key",
       body: "Paste it in your bank or wallet and send what you like. Then let us know on WhatsApp.",
-      message: "Hi! I just sent support to Forest Media Récords and I'm sharing the receipt. If possible, I'd like to appear on the list as: ",
+      message:
+        "Hi! I just sent support to Forest Media Récords and I'm sharing the receipt. If possible, I'd like to appear on the list as: ",
     },
     board: {
       title: "Top supporters",
