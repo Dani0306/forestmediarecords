@@ -365,7 +365,7 @@ const es = {
   halloween: { greeting: "Feliz Halloween" },
   top: {
     title: "Lo más escuchado",
-    intro: "Las tres canciones que más suenan de Lentino y RS el Italiano.",
+    intro: "Las tres canciones que más suenan de Lentino, RS el Italiano y Leykan.",
     plays: "reproducciones",
     preview: "Escuchar avance",
     pause: "Pausar",
@@ -1073,7 +1073,7 @@ const en: Dict = {
   halloween: { greeting: "Happy Halloween" },
   top: {
     title: "Most played",
-    intro: "The three songs fans play most from Lentino and RS el Italiano.",
+    intro: "The three songs fans play most from Lentino, RS el Italiano and Leykan.",
     plays: "plays",
     preview: "Play preview",
     pause: "Pause",

@@ -187,15 +187,16 @@ function Thumb({ song, artist }: { song?: TopSong; artist: string }) {
   return <span aria-hidden="true" className="top-empty block size-14 shrink-0 rounded-[3px]" />;
 }
 
-/** Number one: the sleeve with its record peeking out (it turns while playing), then the song. */
+/** Number one: the sleeve with its record peeking out (it turns while playing), then the song;
+ *  side by side only when the chart is wide enough (container query), stacked otherwise. */
 function Lead({ song, artist, id, player }: { song?: TopSong; artist: string; id: string; player: Player }) {
   const { t } = useLang();
   const [tilt, tiltHandlers] = useTilt(9);
   const playing = player.playing === id;
 
   return (
-    <article data-heat={HEAT[0]} data-playing={playing || undefined} className="top-card relative flex flex-col gap-6 sm:flex-row sm:items-end">
-      <div className="top-sleeve-wrap group relative w-[min(62%,13rem)] shrink-0 sm:mr-[3.25rem]" {...tiltHandlers}>
+    <article data-heat={HEAT[0]} data-playing={playing || undefined} className="top-card relative flex flex-col gap-6 @[34rem]:flex-row @[34rem]:items-end">
+      <div className="top-sleeve-wrap group relative w-[min(62%,13rem)] shrink-0 @[34rem]:mr-[3.25rem]" {...tiltHandlers}>
         <Record song={song} mirror={false} />
         <div ref={tilt} className="top-sleeve relative z-10 aspect-square overflow-hidden rounded-[3px] bg-forge-3">
           <CoverArt song={song} artist={artist} rank={0} sizes="(max-width: 640px) 62vw, 13rem" />
@@ -283,7 +284,7 @@ function Chart({ side, index, player }: { side: TopSide; index: number; player: 
     <div
       role="group"
       aria-labelledby={`top-${side.artist}`}
-      className="top-band drop relative isolate overflow-hidden rounded-[3px] border border-anvil p-5 sm:p-7"
+      className="top-band drop @container relative isolate overflow-hidden rounded-[3px] border border-anvil p-5 sm:p-7"
     >
       {/* the number one's cover, blown up into the chart's light */}
       {lead?.cover && (
@@ -322,7 +323,7 @@ function Chart({ side, index, player }: { side: TopSide; index: number; player: 
   );
 }
 
-/** Lo más escuchado: each artist's three most played songs, as two compact charts side by side. */
+/** Lo más escuchado: each artist's three most played songs, as compact charts side by side (three across on wide screens when there are three artists). */
 export default function TopSongs({ sides = topSongs }: { sides?: TopSide[] }) {
   const { t } = useLang();
   // one player for every preview on the page (shared with "La joya oculta")
@@ -348,7 +349,7 @@ export default function TopSongs({ sides = topSongs }: { sides?: TopSide[] }) {
           <p className="max-w-[34rem] text-[1.0625rem] leading-relaxed text-iron/80 lg:col-span-5">{t.top.intro}</p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 lg:mt-16 lg:grid-cols-2">
+        <div className={`mt-12 grid grid-cols-1 gap-6 lg:mt-16 lg:grid-cols-2 ${sides.length === 3 ? "xl:grid-cols-3 lg:[&>*:last-child]:col-span-2 xl:[&>*:last-child]:col-span-1" : ""}`}>
           {sides.map((s, i) => (
             <Chart key={s.artist} side={s} index={i} player={player} />
           ))}

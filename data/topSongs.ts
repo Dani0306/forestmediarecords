@@ -79,4 +79,29 @@ export const topSongs: TopSide[] = [
       },
     ],
   },
+  {
+    // from the team (2026-12-11), in their order; titles, explicit flags and the 640 px covers
+    // as Spotify lists them (the team's 300 px covers matched and went to the Trash)
+    artist: "leykan",
+    songs: [
+      {
+        title: "Clase Sport",
+        cover: { src: "/top/leykan/clase-sport.webp", width: 640, height: 640 },
+        spotify: "https://open.spotify.com/track/130bJczhCJIImDtBepCCRR",
+        explicit: true,
+      },
+      {
+        title: "Por Deporte, Vol. 2",
+        cover: { src: "/top/leykan/por-deporte-vol-2.webp", width: 640, height: 640 },
+        spotify: "https://open.spotify.com/track/0I33VZw2RYmrpaRDHzPbst",
+        explicit: true,
+      },
+      {
+        title: "Th9mps9n9",
+        cover: { src: "/top/leykan/th9mps9n9.webp", width: 640, height: 640 },
+        spotify: "https://open.spotify.com/track/7JOBPFPNnTlirs2vjR9bm1",
+        explicit: true,
+      },
+    ],
+  },
 ];
