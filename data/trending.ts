@@ -120,7 +120,7 @@ export const trending: Trend[] = [
       es: "soyjosema, campeón del Mundial de Tiraderas 2026, sentado en el puesto del conductor de un carro con la puerta abierta, con el pulgar arriba",
       en: "soyjosema, 2026 Mundial de Tiraderas champion, sitting in the driver's seat of a car with the door open, giving a thumbs up",
     },
-    focus: "55% 25%",
+    focus: "55% 0%",
     href: "https://kick.com/soyjosema",
   },
   // Leykan's new song "Por Deporte" (2026-11-19), the same silent loop as the video hero
