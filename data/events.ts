@@ -189,6 +189,17 @@ export const events: ForgeEvent[] = [
     posterLead: true,
     // section: "#tiraderas" (the section is off the page since 2026-12-10)
   },
+  // from the team (2026-12-13): the FMR artists sing at KHORA PERREO on Thursday 17 December, 9 PM.
+  // Info only for now (no poster, no section); no ticket link given.
+  {
+    id: "khora-perreo",
+    type: "concert",
+    main: false,
+    title: { es: "FMR en KHORA PERREO", en: "FMR at KHORA PERREO" },
+    artists: ["lentino", "renzo", "leykan", "lowkey"],
+    start: "2026-12-17T21:00:00-05:00",
+    place: { es: "KHORA PERREO · Medellín", en: "KHORA PERREO · Medellín" },
+  },
 ];
 
 export const eventEnd = (e: ForgeEvent) =>

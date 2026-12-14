@@ -32,3 +32,4 @@ Redesigned 2026-10-27 as the **heat rod** ([[Agenda as a heat rod timeline]]): t
 
 ## Decisions
 [[Agenda as a heat rod timeline]] (replaces [[Agenda as photo carousel]]), [[Performance pass]]
+- 2026-12-13: first real concert in the agenda, "FMR en KHORA PERREO" (17 Dec, 9 PM, Medellín; `khora-perreo` in `data/events.ts`), info only: no poster (the card falls back to the lead artist's photo), no link.

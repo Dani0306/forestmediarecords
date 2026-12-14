@@ -51,3 +51,4 @@ Section title "Nuestros Artistas". One artist at a time:
 - 2026-11-15: Leykan's profile is real now (see [[2026-11-15]]); photos `leykan-2.avif` and `leykan-3.avif`. Still empty: his latest release.
 
 - 2026-11-21: Lentino: `lentino-6.webp` first; `lentino-7.webp` (3D avatar) replaces `lentino-fmr-2.avif`.
+- 2026-12-13: the roster card's "Próxima fecha" names the venue under the date for concerts (streams are all on Kick, so they stay as date and type).
