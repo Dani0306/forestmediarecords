@@ -267,6 +267,8 @@ function Stage({ a, index }: { a: Artist; index: number }) {
                       {nextDate.day} {nextDate.month}
                     </span>{" "}
                     <span className="text-iron">· {t.types[next.type]}</span>
+                    {/* a live show says where; streams are all on Kick */}
+                    {next.type === "concert" && <span className="mt-1 block text-iron/80">{next.place[lang]}</span>}
                   </a>
                 ) : (
                   <span className="text-steel">{t.roster.none}</span>
