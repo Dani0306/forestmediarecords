@@ -16,7 +16,7 @@ export function icsHref(e: ForgeEvent, lang: Lang) {
     `DTSTART:${stamp(new Date(e.start).getTime())}`,
     `DTEND:${stamp(eventEnd(e))}`,
     `SUMMARY:${esc(e.title[lang])}`,
-    `LOCATION:${esc(e.place[lang])}`,
+    `LOCATION:${esc((e.address ?? e.place)[lang])}`,
     e.url ? `URL:${e.url}` : "",
     "END:VEVENT",
     "END:VCALENDAR",

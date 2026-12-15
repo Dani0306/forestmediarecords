@@ -20,11 +20,15 @@ export type ForgeEvent = {
   type: EventType;
   title: { es: string; en: string };
   artists: string[]; // artist slugs
+  /** Performers who are not on the label's roster, by name as printed on the poster. */
+  guests?: string[];
   start: string;
   /** Defaults to start + 2h when omitted. */
   end?: string;
   /** Venue name for live shows; for streams use "Kick". */
   place: { es: string; en: string };
+  /** Street address, for the calendar file and the chat assistant; `place` stays short for the cards. */
+  address?: { es: string; en: string };
   url?: string; // tickets, Kick channel or release link
   /** Recording of a finished event (Kick VOD, YouTube). Streams without one fall back to the Kick channel. */
   replay?: string;
@@ -42,6 +46,13 @@ export type ForgeEvent = {
    * phones), even if that pushes the countdown below the fold. Needs `poster`.
    */
   posterLead?: boolean;
+  /** Alt text for `image` when it is the event's own artwork (defaults to the title). */
+  imageAlt?: { es: string; en: string };
+  /**
+   * Silent loop behind the takeover. With it the hero is stripped down to the video, the poster,
+   * the date, the countdown and two buttons. Needs `poster`.
+   */
+  heroVideo?: { webm: string; mp4: string; poster: string };
   /** More posters of the same event (same shape as `image`), fanned behind it in the takeover. */
   gallery?: string[];
   /** In-page section that covers the event in depth (e.g. "#tiraderas"): the hero strip links to it. */
@@ -189,16 +200,33 @@ export const events: ForgeEvent[] = [
     posterLead: true,
     // section: "#tiraderas" (the section is off the page since 2026-12-10)
   },
-  // from the team (2026-12-13): the FMR artists sing at KHORA PERREO on Thursday 17 December, 9 PM.
-  // Info only for now (no poster, no section); no ticket link given.
+  // FMR Club, the label's first official event (team, 2026-12-13; poster 2026-12-15). Title, line-up
+  // and address as printed on the poster. It leads the hero over the F.M.R video until it ends
+  // (start + 2 h: no end time given), then the F.M.R release takeover returns. No ticket link given.
   {
     id: "khora-perreo",
     type: "concert",
-    main: false,
-    title: { es: "FMR en KHORA PERREO", en: "FMR at KHORA PERREO" },
-    artists: ["lentino", "renzo", "leykan", "lowkey"],
+    main: true,
+    title: { es: "FMR Club", en: "FMR Club" },
+    artists: ["lentino", "leykan", "renzo"],
+    guests: ["Falo KLK", "Cheese Wiz", "Kameron Gray"],
     start: "2026-12-17T21:00:00-05:00",
     place: { es: "KHORA PERREO · Medellín", en: "KHORA PERREO · Medellín" },
+    address: {
+      es: "KHORA PERREO, Provenza, Cra 35 # 7-83, segundo piso de Perro Negro, Medellín",
+      en: "KHORA PERREO, Provenza, Cra 35 # 7-83, second floor of Perro Negro, Medellín",
+    },
+    image: "/main-event/final-flayer.jpeg",
+    imageAlt: {
+      es: "Afiche de FMR Club en KHORA PERREO: Lentino, Leykan, Falo KLK, RS el Italiano, Cheese Wiz y Kameron Gray entre luces rojas. Jueves 17 de diciembre, 9:00 PM, Provenza, Cra 35 # 7-83, segundo piso de Perro Negro",
+      en: "FMR Club poster at KHORA PERREO: Lentino, Leykan, Falo KLK, RS el Italiano, Cheese Wiz and Kameron Gray under red lights. Thursday, December 17, 9:00 PM, Provenza, Cra 35 # 7-83, second floor of Perro Negro",
+    },
+    poster: { width: 756, height: 1344 },
+    heroVideo: {
+      webm: "/hero/hero-fmr-video.webm",
+      mp4: "/hero/hero-fmr-video.mp4",
+      poster: "/hero/hero-fmr-video-poster.webp",
+    },
   },
 ];
 

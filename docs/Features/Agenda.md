@@ -33,3 +33,4 @@ Redesigned 2026-10-27 as the **heat rod** ([[Agenda as a heat rod timeline]]): t
 ## Decisions
 [[Agenda as a heat rod timeline]] (replaces [[Agenda as photo carousel]]), [[Performance pass]]
 - 2026-12-13: first real concert in the agenda, "FMR en KHORA PERREO" (17 Dec, 9 PM, Medellín; `khora-perreo` in `data/events.ts`), info only: no poster (the card falls back to the lead artist's photo), no link.
+- 2026-12-15: `khora-perreo` is now "FMR Club", as on the poster, and the main event. Lowkey came off the line-up (team: follow the poster). New optional event fields: `guests` (performers off the roster: Falo KLK, Cheese Wiz, Kameron Gray), `address` (calendar file and chat assistant), `imageAlt`, `heroVideo`.

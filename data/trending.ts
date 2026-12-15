@@ -1,8 +1,12 @@
 import { cantina } from "./cantina";
+import { events } from "./events";
 import { listenUrl, releases } from "./releases";
 
 // the official song's release entry: the trending card reuses its cover text and Spotify link
 const FMR = releases.find((r) => r.slug === "fmr")!;
+
+// the event's entry: the trending card reuses its poster and alt text
+const CLUB = events.find((e) => e.id === "khora-perreo")!;
 
 /**
  * "En tendencia": the latest productions and projects, hottest first.
@@ -63,7 +67,22 @@ export type Trend = {
 const FP4_SESSION = "https://youtu.be/p_ai7crPUf0";
 
 export const trending: Trend[] = [
-  // the official F.M.R video (premiered 2026-11-22): number 1. Same 9.8 s silent loop as the
+  // FMR Club, the label's first official event (data/events.ts, `khora-perreo`): number 1 (team, 2026-12-15).
+  // The "Avance de FMR" teaser left to keep ten cards, with the champion at 3 and Futuras Promesas 4 at 10.
+  {
+    id: "fmr-club",
+    kind: "event",
+    title: { es: "FMR Club", en: "FMR Club" },
+    meta: {
+      es: "Jueves 17 de diciembre · 9 PM · KHORA PERREO",
+      en: "Thursday, December 17 · 9 PM · KHORA PERREO",
+    },
+    media: { kind: "image", src: CLUB.image!, width: CLUB.poster!.width, height: CLUB.poster!.height },
+    alt: CLUB.imageAlt!,
+    focus: "50% 54%",
+    href: "#agenda",
+  },
+  // the official F.M.R video (premiered 2026-11-22): number 2. Same 9.8 s silent loop as the
   // release hero (cut from the video), so a visitor who saw the hero downloads nothing new.
   {
     id: "fmr-video-oficial",
@@ -88,20 +107,6 @@ export const trending: Trend[] = [
     focus: "50% 40%",
     href: FMR.videoUrl,
   },
-  // "F.M.R", the label's official song (2026-11-20), same cover and link as the hero
-  {
-    id: "fmr-oficial",
-    kind: "music",
-    title: { es: "F.M.R", en: "F.M.R" },
-    meta: {
-      es: "Lentino × RS el Italiano · Canción oficial · Ya disponible",
-      en: "Lentino × RS el Italiano · Official song · Out now",
-    },
-    media: { kind: "image", src: "/releases/fmr-cover.webp", width: 1200, height: 1200 },
-    alt: FMR.cover.alt,
-    focus: "50% 35%",
-    href: listenUrl(FMR),
-  },
   // soyjosema, champion of the Mundial de Tiraderas 2026 (final on 2026-12-10): number 3 (team, 2026-12-11).
   // His photo is the one in the Kick section; the card goes to his Kick channel.
   {
@@ -122,6 +127,20 @@ export const trending: Trend[] = [
     },
     focus: "55% 0%",
     href: "https://kick.com/soyjosema",
+  },
+  // "F.M.R", the label's official song (2026-11-20), same cover and link as the hero
+  {
+    id: "fmr-oficial",
+    kind: "music",
+    title: { es: "F.M.R", en: "F.M.R" },
+    meta: {
+      es: "Lentino × RS el Italiano · Canción oficial · Ya disponible",
+      en: "Lentino × RS el Italiano · Official song · Out now",
+    },
+    media: { kind: "image", src: "/releases/fmr-cover.webp", width: 1200, height: 1200 },
+    alt: FMR.cover.alt,
+    focus: "50% 35%",
+    href: listenUrl(FMR),
   },
   // Leykan's new song "Por Deporte" (2026-11-19), the same silent loop as the video hero
   {
@@ -198,32 +217,6 @@ export const trending: Trend[] = [
     },
     focus: "50% 50%",
     href: "https://open.spotify.com/album/3LZ7e2bQOGNzNAcOou2R4L",
-  },
-  // the "FMR" teaser (new song) leads
-  {
-    id: "fmr-avance",
-    kind: "video",
-    title: {
-      es: "Avance de «FMR»",
-      en: "“FMR” teaser",
-    },
-    meta: {
-      es: "Nueva canción · Forest Media Récords",
-      en: "New song · Forest Media Récords",
-    },
-    media: {
-      kind: "video",
-      src: "/trending/fmr.webm",
-      mp4: "/trending/fmr.mp4",
-      poster: "/trending/fmr.webp",
-      width: 1280,
-      height: 720,
-    },
-    alt: {
-      es: "Un artista con gorra negra y camiseta sin mangas se mueve frente a la cámara en un parqueadero de noche, en el avance de «FMR»",
-      en: "An artist in a black cap and sleeveless shirt moves in front of the camera in a parking garage at night, in the “FMR” teaser",
-    },
-    focus: "50% 35%",
   },
   // behind the scenes of the "FMR" shoot (2026-10-23): a portrait phone clip, so the card crops it
   {
