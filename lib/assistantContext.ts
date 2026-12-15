@@ -382,13 +382,12 @@ function eventLine(e: ForgeEvent, now: number) {
   const start = new Date(e.start).getTime();
   const end = eventEnd(e);
   const state = now >= start && now < end ? " [EN VIVO AHORA]" : "";
-  const who = e.artists
-    .map((slug) => artists.find((a) => a.slug === slug)?.name)
+  const who = [...e.artists.map((slug) => artists.find((a) => a.slug === slug)?.name), ...(e.guests ?? [])]
     .filter(Boolean)
     .join(", ");
   return (
     `- ${fmtDate(start)}, ${fmtTime(start)}: ${e.title.es} (${TYPE[e.type]}). ` +
-    `Lugar: ${e.place.es}.` +
+    `Lugar: ${(e.address ?? e.place).es}.` +
     (who ? ` Con: ${who}.` : "") +
     (e.main ? " Evento principal." : "") +
     (e.url ? ` Enlace: ${e.url}.` : e.type === "stream" ? ` Se ve en ${site.kick.url}.` : "") +

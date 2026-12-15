@@ -405,6 +405,111 @@ function EventTakeover({
 }
 
 /**
+ * Event takeover over a video (`heroVideo` on the event): the loop fills the screen, the poster
+ * lies on it whole, and the countdown runs beside it (under it on phones). The poster already
+ * prints the title, the line-up and the venue, so nothing here repeats them big.
+ */
+function VideoEventTakeover({ e, now: slowNow }: { e: ForgeEvent; now: number | null }) {
+  const { t, lang } = useLang();
+  const now = useNow(1000) ?? slowNow;
+  const heat = now === null ? "white" : heatOf(e, now);
+  const live = heat === "live";
+  const date = formatDateParts(e.start, lang);
+  const photo = eventPhoto(e)!;
+  const video = e.heroVideo!;
+  const ratio = e.poster!.width / e.poster!.height;
+  const startMs = new Date(e.start).getTime();
+  const rel =
+    now === null
+      ? null
+      : dayKey(startMs) === dayKey(now)
+        ? t.hero.today
+        : dayKey(startMs) === dayKey(now + 24 * 3600_000)
+          ? t.hero.tomorrow
+          : null;
+  const url = e.url ?? "";
+
+  return (
+    <section
+      id="top"
+      aria-labelledby="hero-title"
+      data-heat={heat}
+      className="hero-gutter hero-scope relative isolate flex min-h-[100svh] flex-col overflow-hidden"
+    >
+      <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden">
+        <LoopVideo
+          mp4={video.mp4}
+          webm={video.webm}
+          poster={video.poster}
+          className="hero-zoom absolute inset-0 size-full object-cover brightness-[0.85]"
+        />
+      </div>
+      {/* scrim: an even veil so the poster leads, darker under the clock */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,var(--color-forge)_0%,rgb(11_11_13/0.82)_32%,rgb(11_11_13/0.4)_62%,rgb(11_11_13/0.6)_100%)] lg:bg-[linear-gradient(to_top,var(--color-forge)_0%,rgb(11_11_13/0.62)_45%,rgb(11_11_13/0.35)_75%,rgb(11_11_13/0.55)_100%)]"
+      />
+
+      <div className="flex flex-1 flex-col items-center justify-center gap-5 px-[var(--g)] pb-8 pt-20 lg:flex-row lg:gap-16 lg:pb-10 lg:pt-24">
+        <div
+          className="takeover-poster takeover-poster-video relative shrink-0 overflow-hidden rounded-[3px] bg-forge-3 shadow-[0_40px_90px_-30px_rgb(0_0_0/0.95)]"
+          style={{ "--ratio": ratio, aspectRatio: String(ratio) } as React.CSSProperties}
+        >
+          <Image
+            src={photo.src}
+            alt={photo.alt[lang]}
+            fill
+            preload
+            sizes="(max-width: 1024px) 70vw, 34vw"
+            className="object-cover"
+          />
+        </div>
+
+        <div className="hero-exit w-full min-w-0 max-w-[44rem]">
+          <h1 id="hero-title" className="sr-only">
+            {e.title[lang]}, {e.place[lang]}
+          </h1>
+          <p className="readout flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.72rem] leading-relaxed text-iron sm:text-[0.85rem]">
+            {rel && (
+              <span className="rounded-[2px] px-1.5 py-0.5 text-scale" style={{ background: "var(--h)" }}>
+                {rel}
+              </span>
+            )}
+            <span>
+              {date.weekday} {date.day} {date.month} · {date.time}
+            </span>
+            <span aria-hidden="true" className="hidden text-steel sm:inline">
+              ·
+            </span>
+            {/* phones: the venue takes its own line instead of running into the time */}
+            <span className="w-full sm:w-auto">{e.place[lang]}</span>
+          </p>
+
+          <div className="mt-4 lg:mt-8">
+            <BigCountdown e={e} url={url} />
+          </div>
+
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:mt-8">
+            {!live && (
+              <a href={icsHref(e, lang)} download={`${e.id}.ics`} className="btn btn-hot justify-center">
+                <CalendarPlus className="size-5" />
+                {t.agenda.addCal}
+              </a>
+            )}
+            <a
+              href="#demos"
+              className="btn btn-steel max-w-full justify-center whitespace-normal py-3 text-center leading-tight sm:whitespace-nowrap"
+            >
+              {t.hero.ctaJoin}
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/**
  * The grand final's takeover ("Cartelera", picked by the team 2026-12-10): no images, only type.
  * The face-off IS the poll: two huge names across a glowing VS, each one a ballot ("Votar").
  * After a vote (or once voting closes at the start) each name shows its share and one bar splits
@@ -1224,6 +1329,7 @@ export default function Hero() {
       if (champ && rival) return <ChampionTakeover champ={champ} rival={rival} />;
       return <FinalTakeover e={main} players={[pair[0], pair[1]]} />;
     }
+    if (main.heroVideo && main.poster) return <VideoEventTakeover e={main} now={now} />;
     return <EventTakeover e={main} now={now} secondary={secondary} />;
   }
   if (crowned && tiraderasFinal) {

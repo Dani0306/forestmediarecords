@@ -1311,6 +1311,15 @@ a {
     width: min(100%, calc((100svh - 10rem) * var(--ratio)));
   }
 }
+/* `heroVideo` events: the poster is large, but the clock stays on the phone's first screen */
+.takeover-poster.takeover-poster-video {
+  width: min(100%, calc(48svh * var(--ratio)));
+}
+@media (min-width: 1024px) {
+  .takeover-poster.takeover-poster-video {
+    width: min(100%, calc((100svh - 9rem) * var(--ratio)));
+  }
+}
 /* winner takeover: the winner's print is set down slightly askew, a "Ganador"
    stamp is pressed across it, the name lands like struck metal */
 .win-poster {

@@ -44,8 +44,7 @@ const watchUrl = (e: ForgeEvent) =>
 /** Where to watch a finished event: its recording, else (streams) the Kick channel. */
 const replayUrl = (e: ForgeEvent) => e.replay || (e.type === "stream" && hasKick ? site.kick.url : "");
 const names = (e: ForgeEvent) =>
-  e.artists
-    .map((s) => artists.find((a) => a.slug === s)?.name)
+  [...e.artists.map((s) => artists.find((a) => a.slug === s)?.name), ...(e.guests ?? [])]
     .filter(Boolean)
     .join(", ");
 

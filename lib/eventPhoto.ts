@@ -45,5 +45,5 @@ export function eventPhoto(e: ForgeEvent): EventPhoto | undefined {
   // Futuras Promesas posters (the guest judge's and the competitors')
   const fp = [futurasPromesas.guest.poster, ...futurasPromesas.competitors.map((c) => c.poster)].find((p) => p.src === e.image);
   if (fp) return { src: e.image, alt: fp.alt };
-  return { src: e.image, alt: { es: e.title.es, en: e.title.en } };
+  return { src: e.image, alt: e.imageAlt ?? e.title };
 }
