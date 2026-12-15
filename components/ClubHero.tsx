@@ -1,7 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import { artists } from "@/data/artists";
 import { eventEnd, heatOf, type ForgeEvent } from "@/data/events";
+import { eventPhoto } from "@/lib/eventPhoto";
 import { icsHref } from "@/lib/ics";
 import { formatCountdown, useLang, useNow } from "@/lib/i18n";
 import { ArrowUpRight, CalendarPlus } from "./icons";
@@ -71,9 +73,9 @@ function ClubClock({ e }: { e: ForgeEvent }) {
 }
 
 /**
- * FMR Club's own first screen (`customHero: "fmr-club"` in data/events.ts), made only of type.
- * A hot plate with the name struck edge to edge, and a black plate under it with the clock in the
- * same heat. The name's size and letter widths in globals.css (`.club-name`) are measured for
+ * FMR Club's own first screen (`customHero: "fmr-club"` in data/events.ts), made of type
+ * and its poster. A hot plate with the name struck across it, a black plate under it with the clock
+ * in the same heat, and the poster standing at the right across both (beside the date on phones). The name's size and letter widths in globals.css (`.club-name`) are measured for
  * these two words: another event needs its own numbers.
  */
 export default function ClubHero({ e, now: slowNow }: { e: ForgeEvent; now: number | null }) {
@@ -93,6 +95,7 @@ export default function ClubHero({ e, now: slowNow }: { e: ForgeEvent; now: numb
           : null;
   const date = rel ? `${rel}, ${longDate(e.start, lang, false)}` : longDate(e.start, lang, true);
   const lineup = [...e.artists.map((s) => artists.find((a) => a.slug === s)?.name), ...(e.guests ?? [])].filter(Boolean);
+  const photo = eventPhoto(e);
   const address = (e.address ?? e.place)[lang];
 
   return (
@@ -102,7 +105,8 @@ export default function ClubHero({ e, now: slowNow }: { e: ForgeEvent; now: numb
       data-heat={heat}
       className="hero-gutter hero-scope club relative flex min-h-[100svh] flex-col overflow-clip"
     >
-      <div className="club-plate relative isolate flex flex-1 flex-col justify-between gap-5 px-[var(--g)] pb-5 pt-[5.25rem] text-scale lg:gap-8 lg:pb-9 lg:pt-[6.25rem] lg:[@media(max-height:820px)]:gap-6 lg:[@media(max-height:820px)]:pb-7 lg:[@media(max-height:820px)]:pt-[5.5rem]">
+      {/* z-10: the poster hangs from this plate and crosses onto the black one */}
+      <div className="club-plate relative isolate z-10 flex flex-1 flex-col justify-between gap-4 px-[var(--g)] pb-5 pt-[5.25rem] text-scale">
         <div className="club-fit">
           <h1 id="hero-title" className="club-name stencil" aria-label={e.title[lang]}>
             {e.title[lang].split(" ").map((w) => (
@@ -113,37 +117,48 @@ export default function ClubHero({ e, now: slowNow }: { e: ForgeEvent; now: numb
           </h1>
         </div>
 
-        <div className="club-in grid grid-cols-1 gap-x-12 gap-y-4 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <p className="text-[0.9375rem] font-medium leading-snug sm:text-[1.25rem] lg:text-[1.375rem]">{t.hero.clubLead}</p>
-            <p className="stencil mt-2 text-[1.75rem] leading-[0.95] [--wdth:76] sm:text-[2.25rem] lg:mt-3 lg:text-[clamp(2.25rem,3.4vw,3.25rem)]">
-              <span className="block">{date}</span>
-              <span className="block">
-                {clock(e.start)}, {e.place[lang].split(" · ")[0]}
-              </span>
-            </p>
+        <div className="flex justify-between gap-4 sm:gap-8">
+          <div className="flex min-w-0 flex-1 flex-col justify-between gap-4 lg:flex-row lg:flex-wrap lg:items-end lg:gap-x-6 lg:gap-y-3">
+            <div className="club-in lg:contents">
+              <p className="text-[0.9375rem] font-medium leading-snug sm:text-[1.25rem] lg:basis-full">{t.hero.clubLead}</p>
+              <p className="stencil mt-2 text-[1.5rem] leading-[0.95] [--wdth:76] sm:text-[2.25rem] lg:mt-0 lg:text-[clamp(1.75rem,2.8vw,2.75rem)]">
+                <span className="block">{date}</span>
+                {/* phones: the venue on its own line, so it never breaks in two */}
+                <span className="block lg:inline">
+                  {clock(e.start)}
+                  <span className="hidden lg:inline">, </span>
+                </span>
+                <span className="block lg:inline">{e.place[lang].split(" · ")[0]}</span>
+              </p>
+            </div>
+            <ul
+              aria-label={t.hero.clubLineup}
+              className="club-in stencil grid shrink-0 gap-y-1.5 text-[1.0625rem] leading-none [--wdth:80] sm:gap-y-2 sm:text-[1.5rem] lg:grid-cols-[auto_auto] lg:gap-x-7 lg:gap-y-2.5 lg:text-[clamp(1.0625rem,1.5vw,1.5rem)]"
+            >
+              {lineup.map((n) => (
+                <li key={n}>{n}</li>
+              ))}
+            </ul>
           </div>
-          <ul
-            aria-label={t.hero.clubLineup}
-            className="stencil grid grid-cols-2 gap-x-6 gap-y-1.5 text-[1.125rem] leading-none [--wdth:80] sm:gap-y-2 sm:text-[1.5rem] lg:col-span-5 lg:gap-y-3 lg:text-[1.625rem]"
-          >
-            {lineup.map((n) => (
-              <li key={n}>{n}</li>
-            ))}
-          </ul>
+          {photo && e.poster && (
+            <div
+              className="club-poster relative shrink-0 overflow-hidden rounded-[3px] bg-scale"
+              style={{ aspectRatio: `${e.poster.width} / ${e.poster.height}` }}
+            >
+              <Image src={photo.src} alt={photo.alt[lang]} fill preload sizes="(max-width: 1023px) 50vw, 36vw" className="object-cover" />
+            </div>
+          )}
         </div>
       </div>
 
-      <div className="club-in grid grid-cols-1 gap-x-12 gap-y-5 bg-forge px-[var(--g)] pb-6 pt-5 lg:grid-cols-12 lg:items-center lg:pb-10 lg:pt-9 lg:[@media(max-height:820px)]:pb-6 lg:[@media(max-height:820px)]:pt-6">
-        <div className="lg:col-span-7">
+      <div className="club-lower bg-forge px-[var(--g)] pb-6 pt-5">
+        <div className="club-in">
           <ClubClock e={e} />
-        </div>
-        <div className="flex flex-col gap-3 lg:col-span-5">
           <a
             href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`}
             target="_blank"
             rel="noreferrer"
-            className="group inline-flex min-h-11 items-center justify-between gap-3 text-[0.9375rem] leading-snug text-iron underline decoration-iron/35 hover:text-white-heat hover:decoration-current lg:text-base"
+            className="group mt-3 flex min-h-11 items-center justify-between gap-3 text-[0.9375rem] leading-snug text-iron underline decoration-iron/35 hover:text-white-heat hover:decoration-current lg:justify-start lg:text-base"
           >
             <span>
               {address}
@@ -151,15 +166,20 @@ export default function ClubHero({ e, now: slowNow }: { e: ForgeEvent; now: numb
             </span>
             <ArrowUpRight className="size-5 shrink-0 text-[var(--h)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
-          {!live && (
-            <a href={icsHref(e, lang)} download={`${e.id}.ics`} className="btn btn-hot">
-              <CalendarPlus className="size-5" />
-              {t.agenda.addCal}
+          <div className="mt-3 flex flex-col gap-3 lg:flex-row lg:flex-wrap">
+            {!live && (
+              <a href={icsHref(e, lang)} download={`${e.id}.ics`} className="btn btn-hot lg:flex-1 lg:whitespace-nowrap">
+                <CalendarPlus className="size-5" />
+                {t.agenda.addCal}
+              </a>
+            )}
+            <a
+              href="#demos"
+              className="btn btn-steel whitespace-normal px-3 text-center text-[0.9rem] leading-tight tracking-[0.04em] sm:text-[1.0625rem] lg:flex-1 lg:whitespace-nowrap"
+            >
+              {t.hero.ctaJoin}
             </a>
-          )}
-          <a href="#demos" className="btn btn-steel whitespace-normal px-3 text-center text-[0.9rem] leading-tight tracking-[0.04em] sm:text-[1.0625rem]">
-            {t.hero.ctaJoin}
-          </a>
+          </div>
         </div>
       </div>
     </section>
