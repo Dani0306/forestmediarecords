@@ -48,11 +48,8 @@ export type ForgeEvent = {
   posterLead?: boolean;
   /** Alt text for `image` when it is the event's own artwork (defaults to the title). */
   imageAlt?: { es: string; en: string };
-  /**
-   * Silent loop behind the takeover. With it the hero is stripped down to the video, the poster,
-   * the date, the countdown and two buttons. Needs `poster`.
-   */
-  heroVideo?: { webm: string; mp4: string; poster: string };
+  /** A first screen designed for this event alone (components/ClubHero.tsx), in place of the standard takeover. */
+  customHero?: "fmr-club";
   /** More posters of the same event (same shape as `image`), fanned behind it in the takeover. */
   gallery?: string[];
   /** In-page section that covers the event in depth (e.g. "#tiraderas"): the hero strip links to it. */
@@ -201,7 +198,7 @@ export const events: ForgeEvent[] = [
     // section: "#tiraderas" (the section is off the page since 2026-12-10)
   },
   // FMR Club, the label's first official event (team, 2026-12-13; poster 2026-12-15). Title, line-up
-  // and address as printed on the poster. It leads the hero over the F.M.R video until it ends
+  // and address as printed on the poster. It leads the site with a hero of its own, type only, until it ends
   // (start + 2 h: no end time given), then the F.M.R release takeover returns. No ticket link given.
   {
     id: "khora-perreo",
@@ -222,11 +219,7 @@ export const events: ForgeEvent[] = [
       en: "FMR Club poster at KHORA PERREO: Lentino, Leykan, Falo KLK, RS el Italiano, Cheese Wiz and Kameron Gray under red lights. Thursday, December 17, 9:00 PM, Provenza, Cra 35 # 7-83, second floor of Perro Negro",
     },
     poster: { width: 756, height: 1344 },
-    heroVideo: {
-      webm: "/hero/hero-fmr-video.webm",
-      mp4: "/hero/hero-fmr-video.mp4",
-      poster: "/hero/hero-fmr-video-poster.webp",
-    },
+    customHero: "fmr-club",
   },
 ];
 
