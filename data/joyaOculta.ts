@@ -54,19 +54,20 @@ export type JoyaWeek = {
 };
 
 export const joyaOculta: JoyaWeek = {
-  // second gem, Thursday 10 December: a week runs Thursday to Wednesday; the next is Thursday 17
-  from: "2026-12-10",
-  to: "2026-12-16",
+  // third gem, Thursday 17 December (shipped on Friday 18): a week runs Thursday to Wednesday; the next is Thursday 24
+  from: "2026-12-17",
+  to: "2026-12-23",
   song: {
-    artist: "lentino",
-    // as the cover and the video print it (the video is "Vista Medallo (Freestyle)")
-    title: "Vista Medallo",
-    // the cover the team sent, cropped to a square
-    cover: { src: "/joya/2026-12-10/vista-medallo-cover.webp", width: 640, height: 640 },
-    // 1:28.5 → 1:58.5 of the song (a hit lands at 1:29.5 after a quiet gap), cut by Claude; the team can ask for another
-    clip: "/joya/2026-12-10/vista-medallo-fragmento.mp3",
-    // not on Spotify (from the team, 2026-12-10): YouTube is the main link
-    youtube: "https://www.youtube.com/watch?v=bb6wwnmV1yE",
+    artist: "leykan",
+    // as the team sent it and the cover prints it (the file credits Leykan, Proxxent and RT)
+    title: "Clase Sport",
+    // the 640 px artwork inside the team's MP3 (sharper than the 300 px WebP they sent)
+    cover: { src: "/joya/2026-12-17/clase-sport-cover.webp", width: 640, height: 640 },
+    // 1:46.5 → 2:16.5 of the song (the beat drops back in at 1:47.5 after a quiet break), cut by Claude; the team can ask for another
+    clip: "/joya/2026-12-17/clase-sport-fragmento.mp3",
+    // the cover carries a Parental Advisory label
+    explicit: true,
+    // no Spotify or YouTube link yet: add them when the team sends them (until then the section shows no buttons)
   },
 };
 
