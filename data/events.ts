@@ -50,6 +50,11 @@ export type ForgeEvent = {
   imageAlt?: { es: string; en: string };
   /** A first screen designed for this event alone (components/ClubHero.tsx), in place of the standard takeover. */
   customHero?: "fmr-club";
+  /**
+   * After the event ends its custom hero stays until this date to thank the people who came, with a
+   * poll on how it went (app/api/event-vote/route.ts). Needs `customHero`.
+   */
+  thanksUntil?: string;
   /** More posters of the same event (same shape as `image`), fanned behind it in the takeover. */
   gallery?: string[];
   /** In-page section that covers the event in depth (e.g. "#tiraderas"): the hero strip links to it. */
@@ -220,6 +225,9 @@ export const events: ForgeEvent[] = [
     },
     poster: { width: 756, height: 1344 },
     customHero: "fmr-club",
+    // the team (2026-12-18): it was a success; the hero thanks everyone who came and asks how it
+    // went, for a week. Then the F.M.R release takeover returns.
+    thanksUntil: "2026-12-25T00:00:00-05:00",
   },
 ];
 
@@ -274,3 +282,7 @@ export const nextMain = (now: number) => upcoming(now).find((e) => e.main);
 /** The next secondary event (`main: false`), or undefined. */
 export const nextSecondary = (now: number) =>
   upcoming(now).find((e) => !e.main);
+
+/** An event that has ended and is still thanking the people who came (`thanksUntil`), or undefined. */
+export const thanking = (now: number) =>
+  events.find((e) => e.customHero && e.thanksUntil && eventEnd(e) <= now && now < new Date(e.thanksUntil).getTime());

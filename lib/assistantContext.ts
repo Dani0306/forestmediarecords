@@ -392,6 +392,10 @@ function eventLine(e: ForgeEvent, now: number) {
     (e.main ? " Evento principal." : "") +
     (e.url ? ` Enlace: ${e.url}.` : e.type === "stream" ? ` Se ve en ${site.kick.url}.` : "") +
     (e.sample ? " (FECHA Y DETALLES POR CONFIRMAR)" : "") +
+    // an event thanking its crowd: the team says it went well, and the site asks how it was
+    (e.thanksUntil && now >= end && now < new Date(e.thanksUntil).getTime()
+      ? " Ya pasó y fue un éxito: el equipo agradece a todos los que fueron. En la portada del sitio se puede votar del 1 al 10 qué tal estuvo."
+      : "") +
     state
   );
 }
