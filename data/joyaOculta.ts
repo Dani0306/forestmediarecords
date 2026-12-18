@@ -63,7 +63,7 @@ export const joyaOculta: JoyaWeek = {
     title: "Clase Sport",
     // the 640 px artwork inside the team's MP3 (sharper than the 300 px WebP they sent)
     cover: { src: "/joya/2026-12-17/clase-sport-cover.webp", width: 640, height: 640 },
-    // 1:46.5 → 2:16.5 of the song (the beat drops back in at 1:47.5 after a quiet break), cut by Claude; the team can ask for another
+    // 1:27.7 → 1:57.7: the chorus ("Clase Sport, moñas indoor…", at the team's request, 2026-12-18) through the drop; cut by Claude
     clip: "/joya/2026-12-17/clase-sport-fragmento.mp3",
     // the cover carries a Parental Advisory label
     explicit: true,
