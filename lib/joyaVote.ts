@@ -1,5 +1,6 @@
 /**
- * Client side of the song-of-the-week poll (app/api/joya-vote/route.ts). Never throws: every call
+ * Client side of the 1-to-10 polls: the song of the week (app/api/joya-vote/route.ts) and an
+ * event's thank-you poll (app/api/event-vote/route.ts), picked by `api`. Never throws: every call
  * resolves to a plain result the component can show. Whether this browser already voted comes
  * from the server (its httpOnly cookie), which is also what enforces one vote.
  */
@@ -29,9 +30,14 @@ export type VoteResult =
   | { status: "ok" | "already"; voted: Choice; tally: Tally; total: number }
   | { status: "limit" | "error" };
 
-export async function loadPoll(week: string): Promise<PollState | null> {
+/** Where a poll lives: its route and the name of the field that says which poll (week or event). */
+export type PollApi = { url: string; field: "week" | "event" };
+export const JOYA_API: PollApi = { url: "/api/joya-vote", field: "week" };
+export const EVENT_API: PollApi = { url: "/api/event-vote", field: "event" };
+
+export async function loadPoll(week: string, api: PollApi = JOYA_API): Promise<PollState | null> {
   try {
-    const res = await fetch(`/api/joya-vote?week=${encodeURIComponent(week)}`, { cache: "no-store" });
+    const res = await fetch(`${api.url}?${api.field}=${encodeURIComponent(week)}`, { cache: "no-store" });
     if (!res.ok) return null;
     return (await res.json()) as PollState;
   } catch {
@@ -39,12 +45,12 @@ export async function loadPoll(week: string): Promise<PollState | null> {
   }
 }
 
-export async function sendVote(week: string, choice: Choice, website = ""): Promise<VoteResult> {
+export async function sendVote(week: string, choice: Choice, website = "", api: PollApi = JOYA_API): Promise<VoteResult> {
   try {
-    const res = await fetch("/api/joya-vote", {
+    const res = await fetch(api.url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ week, choice, website }),
+      body: JSON.stringify({ [api.field]: week, choice, website }),
     });
     const data = (await res.json().catch(() => ({}))) as {
       voted?: Choice;

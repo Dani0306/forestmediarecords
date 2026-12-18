@@ -74,13 +74,14 @@ export const trending: Trend[] = [
     kind: "event",
     title: { es: "FMR Club", en: "FMR Club" },
     meta: {
-      es: "Jueves 17 de diciembre · 9 PM · KHORA PERREO",
-      en: "Thursday, December 17 · 9 PM · KHORA PERREO",
+      es: "Fue un éxito · 17 de diciembre · KHORA PERREO",
+      en: "A big success · December 17 · KHORA PERREO",
     },
     media: { kind: "image", src: CLUB.image!, width: CLUB.poster!.width, height: CLUB.poster!.height },
     alt: CLUB.imageAlt!,
     focus: "50% 54%",
-    href: "#agenda",
+    // the hero asks how it went (2026-12-18): the card leads there
+    href: "#top",
   },
   // the official F.M.R video (premiered 2026-11-22): number 2. Same 9.8 s silent loop as the
   // release hero (cut from the video), so a visitor who saw the hero downloads nothing new.

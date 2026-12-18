@@ -9,6 +9,7 @@ import {
   heatOf,
   nextMain,
   nextSecondary,
+  thanking,
   type ForgeEvent,
   type Heat,
 } from "@/data/events";
@@ -1191,11 +1192,13 @@ export default function Hero() {
   const main = nextMain(now ?? Number(process.env.BUILD_TIME));
   // the winner of the last Futuras Promesas leads while no main event is coming
   const clock = now ?? Number(process.env.BUILD_TIME);
-  const crowned = !main && championOn(clock);
+  // an event that just happened thanks the people who came, for as long as `thanksUntil` says
+  const thanks = main ? undefined : thanking(clock);
+  const crowned = !main && !thanks && championOn(clock);
   const releasing = !main && !crowned && Boolean(spotlight);
   const welcoming = !main && !crowned && !releasing && welcomeOn(clock);
   const winner = !main && !crowned && !releasing && !welcoming && winnerOn(clock);
-  const takeover = Boolean(main) || crowned || releasing || welcoming || winner;
+  const takeover = Boolean(main) || Boolean(thanks) || crowned || releasing || welcoming || winner;
   const secondary = nextSecondary(now ?? Number(process.env.BUILD_TIME));
 
   useEffect(() => {
@@ -1228,6 +1231,7 @@ export default function Hero() {
     if (main.customHero === "fmr-club") return <ClubHero e={main} now={now} />;
     return <EventTakeover e={main} now={now} secondary={secondary} />;
   }
+  if (thanks) return <ClubHero e={thanks} now={now} thanks />;
   if (crowned && tiraderasFinal) {
     const [x, y] = T.grandFinal.players.map(participantByName);
     const champ = [x, y].find((z) => z && z.name.toLowerCase() === T.bracket.champion.toLowerCase());

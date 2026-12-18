@@ -6,7 +6,9 @@ import { eventEnd, heatOf, type ForgeEvent } from "@/data/events";
 import { eventPhoto } from "@/lib/eventPhoto";
 import { icsHref } from "@/lib/ics";
 import { formatCountdown, useLang, useNow } from "@/lib/i18n";
+import { EVENT_API } from "@/lib/joyaVote";
 import { ArrowUpRight, CalendarPlus } from "./icons";
+import Poll, { type PollForced } from "./joya/Poll";
 
 const TZ = "America/Bogota";
 const dayKey = (ms: number) => new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(ms);
@@ -74,15 +76,28 @@ function ClubClock({ e }: { e: ForgeEvent }) {
 
 /**
  * FMR Club's own first screen (`customHero: "fmr-club"` in data/events.ts), made of type
- * and its poster. A hot plate with the name struck across it, a black plate under it with the clock
+ * and its poster. Before and during the event it counts down; after it (`thanks`, until the event's
+ * `thanksUntil`) it thanks everyone who came and asks how it went (a 1-to-10 poll). A hot plate with the name struck across it, a black plate under it with the clock
  * in the same heat, and the poster standing at the right across both (beside the date on phones). The name's size and letter widths in globals.css (`.club-name`) are measured for
  * these two words: another event needs its own numbers.
  */
-export default function ClubHero({ e, now: slowNow }: { e: ForgeEvent; now: number | null }) {
+export default function ClubHero({
+  e,
+  now: slowNow,
+  thanks = false,
+  pollForced,
+}: {
+  e: ForgeEvent;
+  now: number | null;
+  /** After the event (`thanksUntil`): thank everyone who came and ask how it went, in place of the clock. */
+  thanks?: boolean;
+  /** Previews a state of the thank-you poll (/preview/club-thanks?poll=…). */
+  pollForced?: PollForced;
+}) {
   const { t, lang } = useLang();
   // 1s clock so the buttons and the plate change at the very second the countdown hits zero
   const now = useNow(1000) ?? slowNow;
-  const heat = now === null ? "white" : heatOf(e, now);
+  const heat = thanks ? "cold" : now === null ? "white" : heatOf(e, now);
   const live = heat === "live";
   const start = new Date(e.start).getTime();
   const rel =
@@ -120,15 +135,23 @@ export default function ClubHero({ e, now: slowNow }: { e: ForgeEvent; now: numb
         <div className="flex justify-between gap-4 sm:gap-8">
           <div className="flex min-w-0 flex-1 flex-col justify-between gap-4 lg:flex-row lg:flex-wrap lg:items-end lg:gap-x-6 lg:gap-y-3">
             <div className="club-in lg:contents">
-              <p className="text-[0.9375rem] font-medium leading-snug sm:text-[1.25rem] lg:basis-full">{t.hero.clubLead}</p>
+              <p className="text-[0.9375rem] font-medium leading-snug sm:text-[1.25rem] lg:basis-full">
+                {thanks ? t.hero.clubThanksLead : t.hero.clubLead}
+              </p>
               <p className="stencil mt-2 text-[1.5rem] leading-[0.95] [--wdth:76] sm:text-[2.25rem] lg:mt-0 lg:text-[clamp(1.75rem,2.8vw,2.75rem)]">
-                <span className="block">{date}</span>
-                {/* phones: the venue on its own line, so it never breaks in two */}
-                <span className="block lg:inline">
-                  {clock(e.start)}
-                  <span className="hidden lg:inline">, </span>
-                </span>
-                <span className="block lg:inline">{e.place[lang].split(" · ")[0]}</span>
+                {thanks ? (
+                  <span className="block max-w-[14ch] lg:max-w-none">{t.hero.clubThanks}</span>
+                ) : (
+                  <>
+                    <span className="block">{date}</span>
+                    {/* phones: the venue on its own line, so it never breaks in two */}
+                    <span className="block lg:inline">
+                      {clock(e.start)}
+                      <span className="hidden lg:inline">, </span>
+                    </span>
+                    <span className="block lg:inline">{e.place[lang].split(" · ")[0]}</span>
+                  </>
+                )}
               </p>
             </div>
             <ul
@@ -153,21 +176,38 @@ export default function ClubHero({ e, now: slowNow }: { e: ForgeEvent; now: numb
 
       <div className="club-lower bg-forge px-[var(--g)] pb-6 pt-5">
         <div className="club-in">
-          <ClubClock e={e} />
-          <a
-            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`}
-            target="_blank"
-            rel="noreferrer"
-            className="group mt-3 flex min-h-11 items-center justify-between gap-3 text-[0.9375rem] leading-snug text-iron underline decoration-iron/35 hover:text-white-heat hover:decoration-current lg:justify-start lg:text-base"
-          >
-            <span>
-              {address}
-              <span className="sr-only">. {t.hero.clubMap}</span>
-            </span>
-            <ArrowUpRight className="size-5 shrink-0 text-[var(--h)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </a>
-          <div className="mt-3 flex flex-col gap-3 lg:flex-row lg:flex-wrap">
-            {!live && (
+          {thanks ? (
+            <>
+              <p className="text-[1rem] leading-relaxed text-iron/90">{t.hero.clubThanksNote}</p>
+              {/* hidden until the store answers that the poll is open (app/api/event-vote) */}
+              <Poll
+                week={e.id}
+                title={e.title[lang]}
+                api={EVENT_API}
+                copy={t.hero.clubPoll}
+                forced={pollForced}
+                className="mt-4 border-t border-iron/15 pt-4"
+              />
+            </>
+          ) : (
+            <>
+              <ClubClock e={e} />
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`}
+                target="_blank"
+                rel="noreferrer"
+                className="group mt-3 flex min-h-11 items-center justify-between gap-3 text-[0.9375rem] leading-snug text-iron underline decoration-iron/35 hover:text-white-heat hover:decoration-current lg:justify-start lg:text-base"
+              >
+                <span>
+                  {address}
+                  <span className="sr-only">. {t.hero.clubMap}</span>
+                </span>
+                <ArrowUpRight className="size-5 shrink-0 text-[var(--h)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+            </>
+          )}
+          <div className={`flex flex-col gap-3 lg:flex-row lg:flex-wrap ${thanks ? "mt-4 lg:max-w-[32rem]" : "mt-3"}`}>
+            {!live && !thanks && (
               <a href={icsHref(e, lang)} download={`${e.id}.ics`} className="btn btn-hot lg:flex-1 lg:whitespace-nowrap">
                 <CalendarPlus className="size-5" />
                 {t.agenda.addCal}

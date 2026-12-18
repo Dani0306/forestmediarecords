@@ -91,6 +91,8 @@ function TrendCard({ item, rank, count }: { item: Trend; rank: number; count: nu
   const internalLabel = (href: string) =>
     href === "#artistas"
       ? t.trending.artist
+      : href === "#top"
+        ? t.trending.vote
       : href.startsWith("#")
         ? t.trending.agenda
         : /youtube\.com|youtu\.be/.test(href)

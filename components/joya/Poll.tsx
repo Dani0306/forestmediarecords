@@ -3,7 +3,8 @@
 import { useEffect, useId, useState } from "react";
 import type { Heat } from "@/data/events";
 import { useLang } from "@/lib/i18n";
-import { BANDS, bandOf, loadPoll, sendVote, type BandId, type Tally } from "@/lib/joyaVote";
+import type { Dict } from "@/lib/dictionary";
+import { BANDS, bandOf, JOYA_API, loadPoll, sendVote, type BandId, type PollApi, type Tally } from "@/lib/joyaVote";
 
 export type PollForced = "open" | "sending" | "voted" | "already" | "error" | "limit";
 
@@ -24,9 +25,24 @@ type Notice = null | "thanks" | "already" | "error" | "limit";
  * Before voting the results stay hidden so they don't sway anyone. Not rendered until the store
  * is configured and the week's song is out. `forced` previews a state (?poll=…).
  */
-export default function Poll({ week, title, forced }: { week: string; title: string; forced?: PollForced }) {
+export default function Poll({
+  week,
+  title,
+  forced,
+  api = JOYA_API,
+  copy,
+  className = "mt-8 max-w-[36rem] border-t border-iron/15 pt-6",
+}: {
+  week: string;
+  title: string;
+  forced?: PollForced;
+  /** Another poll on the same 1-to-10 model (an event's thank-you poll); the song of the week by default. */
+  api?: PollApi;
+  copy?: Dict["joya"]["poll"];
+  className?: string;
+}) {
   const { t, lang } = useLang();
-  const p = t.joya.poll;
+  const p = copy ?? t.joya.poll;
   const id = useId();
   const [phase, setPhase] = useState<Phase>(
     forced ? (forced === "voted" || forced === "already" ? "results" : forced === "sending" ? "sending" : "vote") : "hidden",
@@ -53,7 +69,7 @@ export default function Poll({ week, title, forced }: { week: string; title: str
       if (touched || location.hash !== "#votar") return;
       requestAnimationFrame(() => document.getElementById("votar")?.scrollIntoView({ block: "start" }));
     };
-    void loadPoll(week).then((state) => {
+    void loadPoll(week, api).then((state) => {
       if (!alive || !state || !state.configured || !state.open) return;
       if (state.voted && state.tally) {
         setVoted(state.voted);
@@ -68,6 +84,7 @@ export default function Poll({ week, title, forced }: { week: string; title: str
       alive = false;
       inputs.forEach((e) => window.removeEventListener(e, mark));
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `api` is a constant per poll
   }, [week, forced]);
 
   if (phase === "hidden") return null;
@@ -77,7 +94,7 @@ export default function Poll({ week, title, forced }: { week: string; title: str
     setVoted(score);
     setPhase("sending");
     setNotice(null);
-    const res = await sendVote(week, score);
+    const res = await sendVote(week, score, "", api);
     if (res.status === "ok" || res.status === "already") {
       setVoted(res.voted);
       setTally(res.tally);
@@ -104,7 +121,7 @@ export default function Poll({ week, title, forced }: { week: string; title: str
   const number = (n: number) => new Intl.NumberFormat(lang === "es" ? "es-CO" : "en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(n);
 
   return (
-    <div role="group" aria-labelledby={`${id}-q`} className="mt-8 max-w-[36rem] border-t border-iron/15 pt-6">
+    <div role="group" aria-labelledby={`${id}-q`} className={className}>
       <p id={`${id}-q`} className="stencil text-[clamp(1.5rem,2.6vw,1.9rem)] leading-[0.95] text-iron [--wdth:80]">
         {p.question.replace("{title}", title)}
       </p>
