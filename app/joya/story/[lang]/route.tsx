@@ -255,7 +255,10 @@ export async function GET(_req: Request, { params }: RouteContext<"/joya/story/[
             {song.title.toUpperCase()}
           </div>
           <span style={{ marginTop: 18, fontSize: 30, letterSpacing: 5, color: C.glow }}>{artist.toUpperCase()}</span>
-          <span style={{ marginTop: 34, fontSize: 22, letterSpacing: 4, color: C.steel }}>{t.listen.replace("{platform}", song.spotify ? "Spotify" : "YouTube").toUpperCase()}</span>
+          {/* no Spotify or YouTube link yet: no "listen on" line */}
+          {(song.spotify || song.youtube) && (
+            <span style={{ marginTop: 34, fontSize: 22, letterSpacing: 4, color: C.steel }}>{t.listen.replace("{platform}", song.spotify ? "Spotify" : "YouTube").toUpperCase()}</span>
+          )}
         </div>
       </div>
     ),
