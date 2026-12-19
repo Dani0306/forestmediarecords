@@ -37,6 +37,7 @@ Things the code can't answer. Move answers into the relevant note, then tick the
 - [ ] Team: the rest of the staff (name, position, bio) ([[Team]])
 - [ ] Team: who else co-founded Forest besides Leonardo Lugo, if anyone? ([[Team]])
 - [ ] Joya oculta: confirm the 30 s previews are cleared for the site (the artists' own songs) ([[Joya oculta]])
+- [ ] Hero: how long "Feliz Navidad" leads the first screen, and its release date and Spotify link, if any ([[Hero]])
 - [ ] Joya oculta: Spotify and YouTube links for Leykan's "Clase Sport" (week of 17 December); until then the section has no listen button ([[Joya oculta]])
 
 ## Answered (2026-10-06)

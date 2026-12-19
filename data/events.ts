@@ -225,9 +225,9 @@ export const events: ForgeEvent[] = [
     },
     poster: { width: 756, height: 1344 },
     customHero: "fmr-club",
-    // the team (2026-12-18): it was a success; the hero thanks everyone who came and asks how it
-    // went, for a week. Then the F.M.R release takeover returns.
-    thanksUntil: "2026-12-25T00:00:00-05:00",
+    // the team (2026-12-18): it was a success; the hero thanked everyone who came and asked how it
+    // went. Closed on 2026-12-19, when "Feliz Navidad" took the first screen (it was to run to 25 Dec).
+    thanksUntil: "2026-12-19T12:00:00-05:00",
   },
 ];
 

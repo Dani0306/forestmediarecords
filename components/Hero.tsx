@@ -38,6 +38,8 @@ import {
   YouTube,
 } from "./icons";
 import ClubHero from "./ClubHero";
+import LoopVideo from "./LoopVideo";
+import SongHero from "./SongHero";
 
 /** The label's YouTube channel: the video hero's second button. */
 const youtube = site.socials.find((s) => s.id === "youtube")?.url;
@@ -752,30 +754,6 @@ const winnerOn = (now: number) =>
   now >= eventEnd(fpEvent!) &&
   now < new Date(FP.winnerHeroUntil).getTime();
 
-/**
- * A silent background loop: plays only while on screen and never under reduced motion
- * (then it rests on its poster). The AV1 WebM goes first; Safari and older iPhones take the MP4.
- */
-function LoopVideo({ mp4, webm, poster, className }: { mp4: string; webm?: string; poster: string; className?: string }) {
-  const ref = useRef<HTMLVideoElement>(null);
-  useEffect(() => {
-    const v = ref.current;
-    if (!v || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const io = new IntersectionObserver(
-      ([entry]) => (entry.isIntersecting ? v.play().catch(() => {}) : v.pause()),
-      { threshold: 0.05 },
-    );
-    io.observe(v);
-    return () => io.disconnect();
-  }, []);
-  return (
-    <video ref={ref} className={className} poster={poster} muted loop playsInline preload="auto" tabIndex={-1}>
-      {webm && <source src={webm} type='video/webm; codecs="av01.0.05M.08"' />}
-      <source src={mp4} type="video/mp4" />
-    </video>
-  );
-}
-
 /** The release that leads the first screen (`heroRelease` in `data/releases.ts`), if any. */
 const spotlight = releases.find((r) => r.slug === heroRelease);
 
@@ -1239,7 +1217,7 @@ export default function Hero() {
     if (champ && rival) return <ChampionTakeover champ={champ} rival={rival} />;
     if (x && y) return <FinalTakeover e={tiraderasFinal} players={[x, y]} />;
   }
-  if (releasing) return <ReleaseTakeover />;
+  if (releasing && spotlight) return spotlight.minimal ? <SongHero r={spotlight} /> : <ReleaseTakeover />;
   if (welcoming) return <WelcomeTakeover now={now} secondary={secondary} />;
   if (winner) return <WinnerTakeover now={now} secondary={secondary} />;
 
