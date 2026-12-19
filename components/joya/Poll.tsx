@@ -24,6 +24,8 @@ type Notice = null | "thanks" | "already" | "error" | "limit";
  * the count beside it, and the same plates holding each band's share, the leading one lit.
  * Before voting the results stay hidden so they don't sway anyone. Not rendered until the store
  * is configured and the week's song is out. `forced` previews a state (?poll=…).
+ * `line` is the hero's version: the question and one row of ten keys, then one line with the result.
+ * It keeps its height while loading and after the vote, so the copy above it never jumps.
  */
 export default function Poll({
   week,
@@ -32,6 +34,7 @@ export default function Poll({
   api = JOYA_API,
   copy,
   className = "mt-8 max-w-[36rem] border-t border-iron/15 pt-6",
+  line = false,
 }: {
   week: string;
   title: string;
@@ -40,6 +43,7 @@ export default function Poll({
   api?: PollApi;
   copy?: Dict["joya"]["poll"];
   className?: string;
+  line?: boolean;
 }) {
   const { t, lang } = useLang();
   const p = copy ?? t.joya.poll;
@@ -87,7 +91,7 @@ export default function Poll({
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `api` is a constant per poll
   }, [week, forced]);
 
-  if (phase === "hidden") return null;
+  if (phase === "hidden") return line ? <div aria-hidden="true" className={`min-h-[4.75rem] ${className}`} /> : null;
 
   const vote = async (score: number) => {
     if (phase !== "vote") return;
@@ -119,6 +123,71 @@ export default function Poll({
   const lead: BandId = [...BANDS].reverse().reduce((best, b) => (bandCount(b.id) > bandCount(best.id) ? b : best)).id;
   const [before, after] = p.verdict[lead].replace("{pct}", String(pct(bandCount(lead)))).split("{band}");
   const number = (n: number) => new Intl.NumberFormat(lang === "es" ? "es-CO" : "en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(n);
+
+  const problem = (notice === "error" || notice === "limit") && (
+    <p role="alert" className={line ? "text-[0.875rem] leading-snug text-glow" : "readout mt-3 text-[0.62rem] leading-relaxed text-steel"}>
+      {notice === "limit" ? p.limit : p.error}
+    </p>
+  );
+  const sendingNote = phase === "sending" && (
+    <p role="status" className="sr-only">
+      {p.sending}
+    </p>
+  );
+
+  if (line) {
+    return (
+      <div role="group" aria-labelledby={`${id}-q`} className={`poll-in min-h-[4.75rem] ${className}`}>
+        {done ? (
+          <div role="status" data-heat={HEAT[bandOf(Math.round(average) || 1)]} className="poll-in flex min-h-[4.75rem] items-center gap-4">
+            <p className="flex shrink-0 items-start gap-1.5">
+              <span className="stencil text-[3.5rem] leading-[0.8] [--wdth:64]" style={{ color: "var(--h)" }}>
+                {number(average)}
+              </span>
+              <span className="readout text-[0.75rem] text-iron/80">
+                /10<span className="sr-only"> · {p.average}</span>
+              </span>
+            </p>
+            <p id={`${id}-q`} className="text-[0.9375rem] leading-snug text-iron/90">
+              {notice === "already" ? p.already : p.thanks}
+              <span className="block tabular-nums">
+                {p.votes.replace("{n}", String(total))}
+                {voted !== null && ` · ${p.yours}: ${voted}`}
+              </span>
+            </p>
+          </div>
+        ) : (
+          <>
+            <div className="flex min-h-6 flex-wrap items-baseline gap-x-3">
+              <p id={`${id}-q`} className="text-[0.9375rem] leading-snug text-iron">
+                {p.question.replace("{title}", title)}
+              </p>
+              {problem}
+            </div>
+            <div className="mt-2 grid grid-cols-10 gap-1">
+              {Array.from({ length: 10 }, (_, k) => k + 1).map((n) => (
+                <button
+                  key={n}
+                  type="button"
+                  data-heat={HEAT[bandOf(n)]}
+                  onClick={() => void vote(n)}
+                  disabled={phase === "sending"}
+                  aria-pressed={voted === n}
+                  aria-label={`${n} · ${p.bands[bandOf(n)]}`}
+                  className={`poll-key stencil grid h-11 cursor-pointer place-items-center rounded-[2px] border border-iron/25 bg-forge/70 text-[1.25rem] leading-none text-iron [--wdth:70] disabled:cursor-default ${
+                    phase === "sending" && voted !== n ? "opacity-40" : ""
+                  }`}
+                >
+                  {n}
+                </button>
+              ))}
+            </div>
+          </>
+        )}
+        {sendingNote}
+      </div>
+    );
+  }
 
   return (
     <div role="group" aria-labelledby={`${id}-q`} className={className}>
@@ -219,16 +288,8 @@ export default function Poll({
         })}
       </div>
 
-      {(notice === "error" || notice === "limit") && (
-        <p role="alert" className="readout mt-3 text-[0.62rem] leading-relaxed text-steel">
-          {notice === "limit" ? p.limit : p.error}
-        </p>
-      )}
-      {phase === "sending" && (
-        <p role="status" className="sr-only">
-          {p.sending}
-        </p>
-      )}
+      {problem}
+      {sendingNote}
     </div>
   );
 }

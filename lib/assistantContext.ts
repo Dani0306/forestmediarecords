@@ -1,7 +1,7 @@
 import { artists } from "@/data/artists";
 import { eventEnd, events, type ForgeEvent } from "@/data/events";
 import { editions } from "@/data/kick";
-import { listenUrl, releases } from "@/data/releases";
+import { heroRelease, listenUrl, releases } from "@/data/releases";
 import { site } from "@/data/site";
 import { topSongs } from "@/data/topSongs";
 import { streamers } from "@/data/streamers";
@@ -154,10 +154,10 @@ function roster() {
 
 function releasesInfo() {
   return section("Lanzamientos", [
-    "Música reciente del sello, la más nueva primero. Aparece en \"En tendencia\"; cada una se escucha en Spotify:",
+    "Música reciente del sello, la más nueva primero:",
     ...releases.map(
       (r) =>
-        `- «${r.title}», de ${r.artist.name}: ${r.official ? "la canción oficial de Forest Media Récords, ya disponible en todas las plataformas" : "sencillo"}${r.date ? `, lanzado el ${fmtDate(new Date(r.date).getTime())}` : ""}${r.explicit ? " (contenido explícito)" : ""}. ${r.spotify ? `Spotify: ${r.spotify}` : `Enlace directo en Spotify muy pronto; mientras tanto, el perfil del artista: ${listenUrl(r)}`}`,
+        `- «${r.title}», de ${r.artist.name}: ${r.official ? "la canción oficial de Forest Media Récords, ya disponible en todas las plataformas" : "sencillo"}${r.date ? `, lanzado el ${fmtDate(new Date(r.date).getTime())}` : ""}${r.explicit ? " (contenido explícito)" : ""}. ${r.slug === heroRelease ? `Encabeza la portada del sitio${r.poll ? ", donde se puede calificar del 1 al 10" : ""}. ` : ""}${r.videoUrl ? `Video en YouTube: ${r.videoUrl}. ` : ""}${r.spotify ? `Spotify: ${r.spotify}` : r.videoUrl ? `Para escucharla, el video; no hay enlace de Spotify de la canción (perfil del artista: ${listenUrl(r)})` : `Enlace directo en Spotify muy pronto; mientras tanto, el perfil del artista: ${listenUrl(r)}`}`,
     ),
   ]);
 }

@@ -26,6 +26,7 @@ const es = {
     lede: "Forest Media Récords es una compañía musical de Medellín dedicada a desarrollar artistas: producción, contenido, streams y shows en vivo, con el apoyo de Kick.",
     ctaJoin: "Forma parte de Forest Media Récords",
     ctaYouTube: "Ver en YouTube",
+    songPoll: "Califícala del 1 al 10",
     ctaDemo: "Envía tu demo",
     next: "Proximo Gran Evento",
     alsoNext: "Próximo en agenda",
@@ -353,7 +354,6 @@ const es = {
     spotify: "Escuchar en Spotify",
     instagram: "Ver en Instagram",
     agenda: "Ver en la agenda",
-    vote: "Votar",
     artist: "Conocer al artista",
     kinds: {
       video: "Video",
@@ -763,6 +763,7 @@ const en: Dict = {
     lede: "Forest Media Récords is a music company from Medellín devoted to developing artists: production, content, streams and live shows, supported by Kick.",
     ctaJoin: "Become part of Forest Media Récords",
     ctaYouTube: "Watch on YouTube",
+    songPoll: "Rate it from 1 to 10",
     ctaDemo: "Send your demo",
     next: "Next Main Event",
     alsoNext: "Next on the agenda",
@@ -1089,7 +1090,6 @@ const en: Dict = {
     spotify: "Listen on Spotify",
     instagram: "See on Instagram",
     agenda: "See in the agenda",
-    vote: "Vote",
     artist: "Meet the artist",
     kinds: {
       video: "Video",

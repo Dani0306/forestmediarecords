@@ -80,8 +80,7 @@ export const trending: Trend[] = [
     media: { kind: "image", src: CLUB.image!, width: CLUB.poster!.width, height: CLUB.poster!.height },
     alt: CLUB.imageAlt!,
     focus: "50% 54%",
-    // the hero asks how it went (2026-12-18): the card leads there
-    href: "#top",
+    // no link: its poll on the hero closed on 2026-12-19
   },
   // the official F.M.R video (premiered 2026-11-22): number 2. Same 9.8 s silent loop as the
   // release hero (cut from the video), so a visitor who saw the hero downloads nothing new.
