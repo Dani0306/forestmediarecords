@@ -76,6 +76,7 @@ Design quality is a core requirement of this site, not an extra. Visitors should
 - **States are part of the design.** Loading, empty, error and success states are designed, not afterthoughts. Async UI gets a preview switch in the URL like the existing ones (`?chat=preview|thinking|error`, `?<form>=sent|error` via `previewState()` in `lib/sendForm.ts`), so each state can be reviewed without triggering the real action.
 - **Reference images:** if the user gives one, reproduce it exactly (layout, spacing, type, colour, states), then make it responsive without restyling beyond the reference.
 - **No component or animation library** unless the user asks. Icons are hand-drawn SVGs in `components/icons.tsx`.
+- **The hero has one default design** (Daniel, 2026-12-19): the "Feliz Navidad" layout, for every song and event. Follow `prompts/hero-design.md` whenever the first screen changes.
 - **Keep the hero's join button.** "Forma parte de Forest Media Récords" (`hero.ctaJoin`) stays in every hero mode.
 
 ---

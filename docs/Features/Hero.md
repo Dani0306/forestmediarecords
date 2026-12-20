@@ -76,3 +76,4 @@ RS el Italiano's "Feliz Navidad" (Freestyle) leads the first screen (`heroReleas
 - **To go back to F.M.R**: `heroRelease = "fmr"`. Preview: `/preview/feliz-navidad?poll=open|sending|voted|already|error|limit`.
 
 - 2026-12-19 ([[Home led by two actions, no permanent Kick content]]): the video hero's "Nuevo en Spotify" pill and the links to removed sections are gone; "Ver toda la agenda" shows only with an upcoming event. Every mode leaves room for the phone bar (`.hero-gutter`).
+- 2026-12-19: the "Feliz Navidad" hero is the **default design** for every song and event (Daniel). The reusable brief, with reference screenshots, is `prompts/hero-design.md`. Events still use their older heroes in the code until the next one is built.
