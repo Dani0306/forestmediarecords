@@ -2,7 +2,7 @@
 type: feature
 status: built
 date: 2026-11-04
-code: "components/FuturasPromesas.tsx, data/futurasPromesas.ts"
+code: "data/futurasPromesas.ts"
 tags:
   - feature
   - kick
@@ -14,7 +14,7 @@ related:
 
 # Futuras Promesas 4
 
-**Code:** `components/FuturasPromesas.tsx`, `data/futurasPromesas.ts`, event `futuras-promesas-4` in `data/events.ts`
+**Code:** components/FuturasPromesas.tsx (removed), `data/futurasPromesas.ts`, event `futuras-promesas-4` in `data/events.ts`
 
 ## What it does
 The label's next Kick showcase, announced in its own section right after the [[Hero]] (anchor `#futuras-promesas`) and as the site's main event (`main: true`), so the hero is taken over until it ends. See [[Futuras Promesas 4 as a case board]].
@@ -46,5 +46,7 @@ The label's next Kick showcase, announced in its own section right after the [[H
 - [ ] Remove the section after the event, or turn it into the results
 
 - 2026-11-12: the YouTube recording (https://youtu.be/p_ai7crPUf0) replaces the Kick button in the hero winner takeover ("Ver en YouTube") and is the event's `replay` in the agenda.
-- 2026-12-06: no longer its own section (team): the case board is now the lead of "Lo más reciente en Kick" ([[Kick section]]), as a block (`FuturasPromesasBoard` in `components/FuturasPromesas.tsx`, h3, `#futuras-promesas` kept for old links). Its header adds a hot "Ver la sesión completa" (YouTube replay, `replay` on the event in `data/events.ts`) beside a steel "Ver en Kick". See [[The Kick section leads with the latest Kick event]].
+- 2026-12-06: no longer its own section (team): the case board is now the lead of "Lo más reciente en Kick" ([[Kick section]]), as a block (`FuturasPromesasBoard` in components/FuturasPromesas.tsx (removed), h3, `#futuras-promesas` kept for old links). Its header adds a hot "Ver la sesión completa" (YouTube replay, `replay` on the event in `data/events.ts`) beside a steel "Ver en Kick". See [[The Kick section leads with the latest Kick event]].
 - 2026-12-11: the case board is off the page: the Mundial de Tiraderas 2026 is now the latest Kick event and leads the [[Kick section]]. FP4 stays in `data/kick.ts` as an earlier edition; the board comes back if FP4 is moved to the top again.
+
+- 2026-12-19: its board left with the [[Kick section]] ([[Home led by two actions, no permanent Kick content]]).

@@ -128,107 +128,107 @@ export default function SiteNav() {
 
   return (
     <>
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-anvil bg-forge">
-      <a
-        href="#main"
-        className="readout absolute left-4 top-2 z-10 -translate-y-24 bg-ember px-3 py-2 text-xs text-scale focus:translate-y-0"
-      >
-        {t.skip}
-      </a>
-      <nav className="mx-auto flex h-16 max-w-[1440px] items-center gap-6 px-4 lg:max-xl:gap-4 sm:px-6 lg:px-10">
-        <Link
-          href="/"
-          aria-label={t.nav.home}
-          className="group flex shrink-0 items-center gap-3"
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-anvil bg-forge">
+        <a
+          href="#main"
+          className="readout absolute left-4 top-2 z-10 -translate-y-24 bg-ember px-3 py-2 text-xs text-scale focus:translate-y-0"
         >
-          <Image
-            src="/brand/logo-512.webp"
-            alt=""
-            width={40}
-            height={40}
-            className="size-10 group-hover:spin-slow"
-            fetchPriority="high"
-          />
-          <span className="flex items-baseline gap-2">
-            <span className="stencil text-[1.6rem] [--wdth:72]">Forest</span>
-            <span className="readout sm:hidden text-[0.625rem] text-steel inline">
-              MD
-            </span>
-            <span className="readout hidden text-[0.625rem] text-steel sm:inline lg:max-xl:hidden">
-              Media Récords
-            </span>
-          </span>
-        </Link>
-
-        <ul className="ml-auto hidden items-center lg:flex">
-          {links.map((l) => (
-            <li key={l.href}>
-              <Link href={l.href} className={LINK}>
-                {l.label}
-              </Link>
-            </li>
-          ))}
-          <More links={more} />
-        </ul>
-
-        <div className="ml-auto flex items-center gap-3 lg:ml-0">
-          <LangSwitch className="hidden sm:flex" />
-          <HeaderActions className="hidden lg:flex" />
-          <button
-            type="button"
-            className="btn btn-steel min-h-11 px-3 lg:hidden"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            onClick={() => setOpen(true)}
+          {t.skip}
+        </a>
+        <nav className="mx-auto flex h-16 max-w-[1440px] items-center gap-6 px-4 lg:max-xl:gap-4 sm:px-6 lg:px-10">
+          <Link
+            href="/"
+            aria-label={t.nav.home}
+            className="group flex shrink-0 items-center gap-3"
           >
-            <Menu />
-            <span className="sr-only">{t.nav.menu}</span>
-          </button>
-        </div>
-      </nav>
+            <Image
+              src="/brand/logo-512.webp"
+              alt=""
+              width={40}
+              height={40}
+              className="size-10 group-hover:spin-slow"
+              fetchPriority="high"
+            />
+            <span className="flex items-baseline gap-2">
+              <span className="stencil text-[1.6rem] [--wdth:72]">Forest</span>
+              <span className="readout sm:hidden text-[0.625rem] text-steel inline">
+                MD
+              </span>
+              <span className="readout hidden text-[0.625rem] text-steel sm:inline lg:max-xl:hidden">
+                Media Récords
+              </span>
+            </span>
+          </Link>
 
-      {open && (
-        <div
-          id="mobile-menu"
-          role="dialog"
-          aria-modal="true"
-          aria-label={t.nav.menu}
-          className="fixed inset-0 z-50 flex flex-col bg-forge px-4 pb-8 pt-4 sm:px-6 lg:hidden"
-        >
-          <div className="flex h-12 items-center justify-between">
-            <LangSwitch />
-            <button
-              type="button"
-              className="btn btn-steel min-h-11 px-3"
-              onClick={() => setOpen(false)}
-              autoFocus
-            >
-              <Close />
-              <span className="sr-only">{t.nav.close}</span>
-            </button>
-          </div>
-          <ul className="mt-6 flex flex-col overflow-y-auto overscroll-contain">
-            {menu.map((l) => (
-              <li key={l.href} className="border-b border-anvil">
-                <Link
-                  href={l.href}
-                  onClick={() => setOpen(false)}
-                  className={`flex items-baseline py-3.5 hover:text-white-heat ${l.hot ? "text-ember" : "text-iron"}`}
-                >
-                  <span className="stencil text-[clamp(1.9rem,9vw,2.5rem)] leading-none [--wdth:76]">
-                    {l.label}
-                  </span>
+          <ul className="ml-auto hidden items-center lg:flex">
+            {links.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className={LINK}>
+                  {l.label}
                 </Link>
               </li>
             ))}
+            <More links={more} />
           </ul>
-          <p className="readout mt-auto pt-6 text-xs text-steel">
-            Medellín · Colombia
-          </p>
-        </div>
-      )}
-    </header>
-    <ActionBar />
+
+          <div className="ml-auto flex items-center gap-3 lg:ml-0">
+            <LangSwitch className="hidden sm:flex" />
+            <HeaderActions className="hidden lg:flex" />
+            <button
+              type="button"
+              className="btn btn-steel min-h-11 px-3 lg:hidden"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              onClick={() => setOpen(true)}
+            >
+              <Menu />
+              <span className="sr-only">{t.nav.menu}</span>
+            </button>
+          </div>
+        </nav>
+
+        {open && (
+          <div
+            id="mobile-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label={t.nav.menu}
+            className="fixed inset-0 z-50 flex flex-col bg-forge px-4 pb-8 pt-4 sm:px-6 lg:hidden"
+          >
+            <div className="flex h-12 items-center justify-between">
+              <LangSwitch />
+              <button
+                type="button"
+                className="btn btn-steel min-h-11 px-3"
+                onClick={() => setOpen(false)}
+                autoFocus
+              >
+                <Close />
+                <span className="sr-only">{t.nav.close}</span>
+              </button>
+            </div>
+            <ul className="mt-6 flex flex-col overflow-y-auto overscroll-contain">
+              {menu.map((l) => (
+                <li key={l.href} className="border-b border-anvil">
+                  <Link
+                    href={l.href}
+                    onClick={() => setOpen(false)}
+                    className={`flex items-baseline py-3.5 hover:text-white-heat ${l.hot ? "text-ember" : "text-iron"}`}
+                  >
+                    <span className="stencil text-[clamp(1.9rem,9vw,2.5rem)] leading-none [--wdth:76]">
+                      {l.label}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="readout mt-auto pt-6 text-xs text-steel">
+              Medellín · Colombia
+            </p>
+          </div>
+        )}
+      </header>
+      <ActionBar />
     </>
   );
 }

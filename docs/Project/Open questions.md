@@ -37,6 +37,9 @@ Things the code can't answer. Move answers into the relevant note, then tick the
 - [ ] Team: the rest of the staff (name, position, bio) ([[Team]])
 - [ ] Team: who else co-founded Forest besides Leonardo Lugo, if anyone? ([[Team]])
 - [ ] Joya oculta: confirm the 30 s previews are cleared for the site (the artists' own songs) ([[Joya oculta]])
+- [ ] Kick: does the agreement require a visible credit? The site shows none since 2026-12-19 ([[Home led by two actions, no permanent Kick content]])
+- [ ] Trianiss's bio still says he streams mainly on Kick: a new text from the team, if it should change ([[Team]])
+- [ ] Legal pages name Kick as an external site; suggested wording "plataformas de streaming" ([[Legal pages]])
 - [ ] Hero: how long "Feliz Navidad" leads the first screen, and its release date and Spotify link, if any ([[Hero]])
 - [ ] Joya oculta: Spotify and YouTube links for Leykan's "Clase Sport" (week of 17 December); until then the section has no listen button ([[Joya oculta]])
 

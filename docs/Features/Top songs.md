@@ -14,7 +14,7 @@ related:
 
 # Top songs
 
-**Code:** `components/TopSongs.tsx`, `data/topSongs.ts`, preview `app/preview/lo-mas-escuchado/page.tsx` (dev only, 404 in production)
+**Code:** `components/TopSongs.tsx`, `data/topSongs.ts`, preview app/preview/lo-mas-escuchado/page.tsx (removed) (dev only, 404 in production)
 
 ## What it does
 "Lo más escuchado" / "Most played", right after [[Artists]], anchor `#mas-escuchadas`. Redesigned 2026-10-27 ([[Top songs as sleeve bands]]): the first version (two record sides with a switch) felt too plain, and the team wanted both artists on screen without switching.
@@ -39,3 +39,5 @@ Rank is the order the team sent the links in.
 - [ ] Optional 15–30 s MP3 previews in the same folder for the play buttons
 - 2026-12-06: compacted at the team's request (2,553 → 871 px desktop, 2,675 → 1,671 px phone): two charts side by side, number one as a sleeve with its record, two and three as rows; the name ticker and giant numerals removed. Prompt 010.
 - 2026-12-11: **Leykan** added as a third chart (team): 1. "Clase Sport", 2. "Por Deporte, Vol. 2", 3. "Th9mps9n9", all explicit; Spotify links, titles and 640 px covers as Spotify lists them (`public/top/leykan/`; the team's 300 px covers matched and went to the Trash). Three charts sit three across from `xl` (the third spans both columns at `lg`); number one stacks its sleeve over the song whenever the chart is narrower than 34rem (container query), which also fixes the "Escuchar en Spotify" button being clipped at two columns. Intro now names all three artists.
+
+- 2026-12-19 ([[Home led by two actions, no permanent Kick content]]): no longer a section. `SongStrip` in `components/TopSongs.tsx` shows the chosen artist's top 3 inside [[Artists]]; artists without songs show nothing.

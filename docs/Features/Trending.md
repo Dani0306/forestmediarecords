@@ -2,7 +2,7 @@
 type: feature
 status: built
 date: 2026-10-06
-code: "components/Trending.tsx"
+code: ""
 tags:
   - feature
 related:
@@ -12,14 +12,16 @@ related:
 
 # Trending
 
-**Code:** `components/Trending.tsx`, `data/trending.ts`, clips in `public/trending/`
+> [!warning] Removed from the site on 2026-12-19 ([[Home led by two actions, no permanent Kick content]]). The code is in git history before that date.
+
+**Code:** components/Trending.tsx (removed), data/trending.ts (removed), clips in `public/trending/`
 
 ## What it does
 "En tendencia" / "Trending", caption "En Forest Media Récords". Sits between the [[Agenda]] and [[Artists]], anchor `#tendencia` (nav from 1280px wide, always in the mobile menu and footer).
-- Items in `data/trending.ts`, ranked by order: the first takes the big slot. Rank colours the numeral by heat.
+- Items in data/trending.ts (removed), ranked by order: the first takes the big slot. Rank colours the numeral by heat.
 - Media is a short loop (`kind: "video"`, WebM + poster) or a still (`kind: "image"`).
 - Videos play on hover (mouse), when centred in view (touch), or from the "Ver avance" button; under reduced motion only the button plays them. The heat line shows playback progress.
-- Items with `href` get a link. The four Futuras Promesas cards (#3 and #2, winner and line-up) link to the full sessions on YouTube since 2026-10-13 (#3 `N9ULbUEwrAA`, #2 `xcGN1dQ535c`; constants `FP3`/`FP2` in `data/trending.ts`), labelled "Ver en YouTube"; the two winner cards go to the winner's Instagram instead ("Ver en Instagram": 2BLE B instagram.com/el2ble_b, Jhanky instagram.com/jhanky.10).
+- Items with `href` get a link. The four Futuras Promesas cards (#3 and #2, winner and line-up) link to the full sessions on YouTube since 2026-10-13 (#3 `N9ULbUEwrAA`, #2 `xcGN1dQ535c`; constants `FP3`/`FP2` in data/trending.ts (removed)), labelled "Ver en YouTube"; the two winner cards go to the winner's Instagram instead ("Ver en Instagram": 2BLE B instagram.com/el2ble_b, Jhanky instagram.com/jhanky.10).
 - Details sit on a lean glass band so the picture keeps most of the card: the action is a 44px icon button beside the title (labelled only on the lead card on desktop), and the meta line is one line on the smaller cards. The photo grade is lighter than in the rest of the site (grayscale 85%, duotone 60%) and still heats to true colour on hover, focus or while a clip plays.
 
 ## Current items (2026-10-21)
@@ -59,7 +61,7 @@ Items with an `href` starting with `#` show "Ver en la agenda" and stay on the p
 
 - 2026-11-20: "F.M.R" cover is number 1 (`fmr-oficial`).
 
-- 2026-11-21: photo strip "La FMR gang haciendo el avance de «FMR»" under the mosaic (`fmrGang` in `data/trending.ts`, four prints, iron-photo grade).
+- 2026-11-21: photo strip "La FMR gang haciendo el avance de «FMR»" under the mosaic (`fmrGang` in data/trending.ts (removed), four prints, iron-photo grade).
 
 - 2026-11-23: "F.M.R · Video oficial" is number 1. Video cards can carry an `href`: the link leads, the preview becomes an icon (desktop lead) or is dropped (icon mode).
 - 2026-11-26: "La Cantina de Trianiss" is number 2 (`cantina-de-trianiss`, image card, links to kick.com/trianiss); see [[Cantina de Trianiss]].

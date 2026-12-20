@@ -25,3 +25,5 @@ States (2026-10-06): sending (pulsing dot, "Enviando…"), **error** (cherry ale
 
 ## Decisions
 [[Placeholder content policy]]
+
+- 2026-12-19 ([[Home led by two actions, no permanent Kick content]]): second on the page, right after the hero.

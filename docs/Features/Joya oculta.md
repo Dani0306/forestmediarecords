@@ -45,3 +45,5 @@ related:
 
 ## Decisions
 - [[Weekly previews are our own clips]]
+
+- 2026-12-19 ([[Home led by two actions, no permanent Kick content]]): now after the studio (and the agenda, when there is one).

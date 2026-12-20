@@ -2,7 +2,7 @@
 type: feature
 status: built
 date: 2026-10-05
-code: "components/KickSection.tsx"
+code: ""
 tags:
   - feature
 related:
@@ -12,7 +12,9 @@ related:
 
 # Kick section
 
-**Code:** `components/KickSection.tsx`, `data/kick.ts`
+> [!warning] Removed from the site on 2026-12-19 ([[Home led by two actions, no permanent Kick content]]). The code is in git history before that date.
+
+**Code:** components/KickSection.tsx (removed), `data/kick.ts`
 
 ## What it does
 Since 2026-11-04 the section leads with **Futuras Promesas #4** (7 Nov, 9:00 PM; Colmaill × Leykan; a "Jurado invitado" row with Lowkey; posters: the guest judge in front, Colmaill behind). See [[Futuras Promesas 4]]. The Tiraderas edition's line-up no longer lists Carlogato and Edisson.

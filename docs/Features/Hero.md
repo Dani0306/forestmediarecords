@@ -74,3 +74,5 @@ RS el Italiano's "Feliz Navidad" (Freestyle) leads the first screen (`heroReleas
 - **YouTube link** without the radio-mix parameters the team pasted. No Spotify link given.
 - **FMR Club's thank-you hero ended early** (`thanksUntil` 2026-12-19 noon instead of 25 Dec), and its vote with it; the votes stay in the store.
 - **To go back to F.M.R**: `heroRelease = "fmr"`. Preview: `/preview/feliz-navidad?poll=open|sending|voted|already|error|limit`.
+
+- 2026-12-19 ([[Home led by two actions, no permanent Kick content]]): the video hero's "Nuevo en Spotify" pill and the links to removed sections are gone; "Ver toda la agenda" shows only with an upcoming event. Every mode leaves room for the phone bar (`.hero-gutter`).

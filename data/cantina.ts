@@ -1,4 +1,6 @@
 /**
+ * NOT ON THE SITE since 2026-12-19. Kept as the record of the event.
+ *
  * La Cantina de Trianiss: the FMR Gang's night in Trianiss's cantina, live on Kick
  * (Friday 2026-11-27, 21:00). It already happened: its own section came off the page on
  * 2026-11-29 and it lives on as the number 4 card in "En tendencia" (`data/trending.ts`),

@@ -1,20 +1,18 @@
 /**
- * "Lo más escuchado": each artist's three most played songs, as one band per
- * artist. Order is rank: the first song is number one.
+ * "Lo más escuchado": each artist's three most played songs, as a strip under
+ * their stage in "Nuestros artistas". Order is rank: the first song is number one.
  *
  * Fill these in with the team's real numbers; never guess a song's rank or plays.
- * The section stays hidden while every artist is empty. An artist with fewer
- * than three songs shows the missing slots as "Por anunciar".
+ * An artist without songs shows no strip.
  *
  * - `cover`: square artwork in `public/top/<artist>/` (WebP or AVIF, ~640 px
- *   or more). Without one the sleeve is printed with the title instead.
+ *   or more). Without one the row has no picture.
  * - `preview`: a 15–30 s MP3 clip in `public/top/`. With one, the song gets a
- *   play button and the record spins at 33⅓ while it plays.
+ *   play button.
  * - `plays`: as the team reports it, already formatted ("1,2 M"). Optional.
  *
  * Songs and links from the team (2026-10-27). Titles as Spotify and YouTube
- * list them; RS el Italiano's covers are Spotify's 640 px artwork. To see the
- * design with sample songs: `npm run dev` → /preview/lo-mas-escuchado
+ * list them; RS el Italiano's covers are Spotify's 640 px artwork.
  */
 export type TopSong = {
   title: string;
