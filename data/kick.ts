@@ -1,4 +1,6 @@
 /**
+ * NOT ON THE SITE since 2026-12-19 (no permanent Kick content). Kept as the record of past editions.
+ *
  * Kick showcase content. Everything here is taken from the official
  * posters (public/kick/, public/trending/); only facts printed on them.
  * Add the next edition at the TOP of `editions`: the first one leads the Kick section.

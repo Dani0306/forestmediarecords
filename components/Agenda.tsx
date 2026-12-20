@@ -6,7 +6,6 @@ import { artists } from "@/data/artists";
 import {
   eventEnd,
   heatOf,
-  past,
   upcoming,
   type EventType,
   type ForgeEvent,
@@ -21,8 +20,6 @@ import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, CalendarPlus } from "./
 type Filter = "all" | EventType;
 const TYPES: EventType[] = ["concert", "stream", "showcase", "release"];
 const DAY = 24 * 3600_000;
-/** Finished events kept on the rod, for context: the last few heats, cooled. */
-const PAST_ON_ROD = 3;
 
 const LG = "(min-width: 1024px)";
 const subscribe = (cb: () => void) => {
@@ -670,9 +667,8 @@ export default function Agenda() {
   const panelId = useId();
   const tabId = useId();
 
-  // the rod: the last few finished heats, cooled, then everything coming
-  const recent = past(now).slice(0, PAST_ON_ROD).reverse();
-  const all = [...recent, ...upcoming(now)];
+  // only what is coming: with nothing on the calendar the section is not on the page
+  const all = upcoming(now);
   const kinds = TYPES.filter((k) => all.some((e) => e.type === k));
   const list = all.filter((e) => filter === "all" || e.type === filter);
   const nextIndex = list.findIndex((e) => eventEnd(e) > now);
@@ -713,6 +709,8 @@ export default function Agenda() {
     },
   });
 
+  if (!current) return null;
+
   return (
     <section id="agenda" aria-labelledby="agenda-title" className="relative overflow-clip border-t border-anvil">
       <div className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
@@ -744,7 +742,6 @@ export default function Agenda() {
           </div>
         </div>
 
-        {current ? (
           <div className="mt-12 lg:mt-10">
             {desktop ? (
               <>
@@ -779,15 +776,6 @@ export default function Agenda() {
               </>
             )}
           </div>
-        ) : (
-          <div className="mt-12 flex flex-col items-start gap-5 border-y border-anvil py-14">
-            <p className="stencil max-w-[28ch] text-[2rem] leading-none text-steel [--wdth:80]">{t.agenda.emptyAll}</p>
-            <a href="#siguenos" className="btn btn-steel">
-              {t.agenda.follow}
-              <ArrowDown className="size-4" />
-            </a>
-          </div>
-        )}
       </div>
     </section>
   );

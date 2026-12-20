@@ -26,6 +26,7 @@ import {
 import { participantByName, tiraderas as T, type Participant } from "@/data/tiraderas";
 import { hasKick, site } from "@/data/site";
 import { eventPhoto } from "@/lib/eventPhoto";
+import { useHomeSections } from "@/lib/homeSections";
 import { icsHref } from "@/lib/ics";
 import { formatCountdown, formatDateParts, useLang, useNow } from "@/lib/i18n";
 import {
@@ -46,7 +47,6 @@ const youtube = site.socials.find((s) => s.id === "youtube")?.url;
 
 /** The video hero's shortcuts: the actions worth finding in the first screen. Order is priority. */
 const QUICK = [
-  ...(releases.length > 0 ? [{ href: "#tendencia", id: "music" } as const] : []),
   { href: "#agenda", id: "agenda" },
   { href: "#estudio", id: "studio" },
 ] as const;
@@ -381,15 +381,6 @@ function EventTakeover({
             >
               {t.hero.ctaJoin}
             </a>
-            {/* an event with its own section (Futuras Promesas) points there first */}
-            {e.id === "futuras-promesas-4" && (
-              <a
-                href="#futuras-promesas"
-                className="readout inline-flex min-h-11 items-center gap-2 px-2 text-xs text-iron hover:text-white-heat"
-              >
-                {t.hero.lineup} <ArrowDown className="size-4 text-ember" />
-              </a>
-            )}
             <a
               href="#agenda"
               className="readout inline-flex min-h-11 items-center gap-2 px-2 text-xs text-iron/80 hover:text-white-heat"
@@ -845,6 +836,7 @@ const welcomeOn = (now: number) =>
  */
 function WelcomeTakeover({ now, secondary }: { now: number | null; secondary?: ForgeEvent }) {
   const { t, lang } = useLang();
+  const { agenda } = useHomeSections();
   const a = welcomed!;
   const [lead, second] = a.photos;
   const ratio = lead.width / lead.height;
@@ -925,9 +917,11 @@ function WelcomeTakeover({ now, secondary }: { now: number | null; secondary?: F
             <a href="#demos" className="btn btn-steel max-w-full whitespace-normal py-3 text-center leading-tight sm:whitespace-nowrap">
               {t.hero.ctaJoin}
             </a>
-            <a href="#agenda" className="readout inline-flex min-h-11 items-center gap-2 px-2 text-xs text-iron/80 hover:text-white-heat">
-              {t.hero.allEvents} <ArrowDown className="size-4 text-ember" />
-            </a>
+            {agenda && (
+              <a href="#agenda" className="readout inline-flex min-h-11 items-center gap-2 px-2 text-xs text-iron/80 hover:text-white-heat">
+                {t.hero.allEvents} <ArrowDown className="size-4 text-ember" />
+              </a>
+            )}
           </div>
         </div>
       </div>
@@ -947,6 +941,7 @@ function WelcomeTakeover({ now, secondary }: { now: number | null; secondary?: F
  */
 function WinnerTakeover({ now, secondary }: { now: number | null; secondary?: ForgeEvent }) {
   const { t, lang } = useLang();
+  const { agenda } = useHomeSections();
   const w = fpWinner!;
   const date = formatDateParts(fpEvent!.start, lang);
   const others = FP.competitors.filter((c) => c.name !== w.name).map((c) => c.name);
@@ -1020,12 +1015,11 @@ function WinnerTakeover({ now, secondary }: { now: number | null; secondary?: Fo
             <a href="#demos" className="btn btn-steel max-w-full whitespace-normal py-3 text-center leading-tight sm:whitespace-nowrap">
               {t.hero.ctaJoin}
             </a>
-            <a href="#futuras-promesas" className="readout inline-flex min-h-11 items-center gap-2 px-2 text-xs text-iron hover:text-white-heat">
-              {t.hero.winnerFile} <ArrowDown className="size-4 text-ember" />
-            </a>
-            <a href="#agenda" className="readout inline-flex min-h-11 items-center gap-2 px-2 text-xs text-iron/80 hover:text-white-heat">
-              {t.hero.allEvents} <ArrowDown className="size-4 text-ember" />
-            </a>
+            {agenda && (
+              <a href="#agenda" className="readout inline-flex min-h-11 items-center gap-2 px-2 text-xs text-iron/80 hover:text-white-heat">
+                {t.hero.allEvents} <ArrowDown className="size-4 text-ember" />
+              </a>
+            )}
           </div>
         </div>
       </div>
@@ -1163,6 +1157,8 @@ const FAN = [-1, 1, -0.7, 0.55, -0.4];
 
 export default function Hero() {
   const { t } = useLang();
+  const { agenda } = useHomeSections();
+  const quick = QUICK.filter((q) => q.id !== "agenda" || agenda);
   // which events lead only changes when one starts or ends; a slow clock is enough
   const now = useNow(30_000);
   const video = useRef<HTMLVideoElement>(null);
@@ -1256,17 +1252,6 @@ export default function Hero() {
 
       <div className="relative z-10 grid flex-1 grid-cols-1 content-end gap-10 px-[var(--g)] pb-10 pt-28 lg:grid-cols-12 lg:items-end lg:gap-8 lg:pb-12">
         <div className="hero-exit lg:col-span-6 xl:col-span-7">
-          {releases.length > 0 && (
-            <a
-              href="#tendencia"
-              className="readout group mb-5 inline-flex min-h-11 max-w-full items-center gap-3 rounded-full border border-iron/25 bg-forge/55 py-1 pl-3 pr-4 text-[0.64rem] text-iron backdrop-blur-sm transition-colors hover:border-ember hover:text-white-heat"
-            >
-              <span aria-hidden="true" className="live-dot size-2 shrink-0 rounded-full bg-ember" />
-              <span className="text-ember">{t.hero.newMusic}</span>
-              <span className="truncate">{releases.map((r) => r.title).join(" · ")}</span>
-              <ArrowDown className="size-3.5 shrink-0 text-ember transition-transform group-hover:translate-y-0.5" />
-            </a>
-          )}
           <h1
             id="hero-title"
             className="stencil hot-type cool-in text-[clamp(3.25rem,13vw,6rem)] [--wdth:70] lg:text-[6rem]"
@@ -1306,11 +1291,11 @@ export default function Hero() {
         aria-label={t.hero.quick.label}
         className="relative z-10 border-t border-iron/15"
       >
-        <ul className="flex snap-x overflow-x-auto px-[var(--g)] [scrollbar-width:none] md:grid md:grid-cols-4 md:overflow-visible">
-          {QUICK.map((q, i) => (
+        <ul className="flex snap-x overflow-x-auto px-[var(--g)] [scrollbar-width:none] md:grid md:grid-flow-col md:auto-cols-fr md:overflow-visible">
+          {quick.map((q, i) => (
             <li
               key={q.id}
-              className={`shrink-0 snap-start max-md:w-[min(62vw,15rem)] ${i > 0 ? "border-l border-iron/10 pl-4 md:pl-6" : ""} ${i < QUICK.length - 1 ? "pr-4" : ""}`}
+              className={`shrink-0 snap-start max-md:w-[min(62vw,15rem)] ${i > 0 ? "border-l border-iron/10 pl-4 md:pl-6" : ""} ${i < quick.length - 1 ? "pr-4" : ""}`}
             >
               <a
                 href={q.href}

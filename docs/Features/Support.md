@@ -44,3 +44,5 @@ related:
 ## Decisions
 [[Support starts with Bre-B and PayPal, gateway later]] · [[Support section ships dark until the accounts exist]] · [[Top supporters are listed by consent and edited by hand]]
 - 2026-12-06: redesigned at the team's request for a more engaging, musical feel: the section opens on a muted loop of RS el Italiano singing in the studio (`public/support/rs-estudio-loop.*`, moved from trending), graded into the forge, with the title over it; reasons and the key plate below; the vinyl logo plate and Lowkey's side photo removed; the empty supporters board is one line. 1,844 → 1,656 px desktop, 3,090 → 1,969 px phone. Prompt 010.
+
+- 2026-12-19 ([[Home led by two actions, no permanent Kick content]]): a folded row at the end of the home (`components/MoreSections.tsx`); any link to `#apoyar` opens it. The row holds the title, and the studio clip does not load while it is closed.

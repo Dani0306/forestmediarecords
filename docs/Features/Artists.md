@@ -53,3 +53,5 @@ Section title "Nuestros Artistas". One artist at a time:
 - 2026-11-21: Lentino: `lentino-6.webp` first; `lentino-7.webp` (3D avatar) replaces `lentino-fmr-2.avif`.
 - 2026-12-13: the roster card's "Próxima fecha" names the venue under the date for concerts (streams are all on Kick, so they stay as date and type).
 - 2026-12-15: the next date of Lentino, RS el Italiano and Leykan is FMR Club (17 Dec); Lowkey is not on its line-up.
+
+- 2026-12-19 ([[Home led by two actions, no permanent Kick content]]): each artist's [[Top songs]] show as a strip under the stage, in the same tab panel.

@@ -21,10 +21,9 @@ A label hub for three audiences at once (from `PRODUCT.md`):
 ## What the page must do
 - Introduce the company and its mission in one line.
 - Show the **next main event** and the full **agenda** (concerts, streams, showcases, releases).
-- Show what's **trending**: the latest productions as video loops and photos ([[Trending]]).
+- Keep **"Envía tu música"** and **"Reserva el estudio"** in view everywhere ([[Demo form]], [[Studio]]).
 - Present the **artists** with photos, profile, bio and a listen button ([[Artists]]).
-- Present the **streamers**, LeoLugoLive and Trianiss ([[Streamers]]).
-- Make the **Kick** partnership visible, led by the Futuras Promesas showcase ([[Kick section]]).
+- Promote streams as temporary events, with no permanent Kick content ([[Home led by two actions, no permanent Kick content]]).
 - Explain how a music career is built with Forest ([[La forja]]).
 - Show **studio prices** and take **booking requests** ([[Studio]]).
 - Collect **demos** from artists ([[Demo form]]).

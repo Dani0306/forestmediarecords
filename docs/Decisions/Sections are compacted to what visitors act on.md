@@ -8,6 +8,8 @@ tags:
 
 # Sections are compacted to what visitors act on
 
+> [!note] The page order below was superseded on 2026-12-19 by [[Home led by two actions, no permanent Kick content]].
+
 ## Context
 The team found several sections too long or too dense: "Lo más escuchado", the studio booking, "Apoya a Forest" (and it didn't feel engaging), and "En tendencia" (23 items, many old). The page was about 25,000 px tall on desktop.
 

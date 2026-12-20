@@ -4,28 +4,25 @@ import Link from "next/link";
 import Image from "next/image";
 import { site } from "@/data/site";
 import { hasSupport } from "@/data/support";
-import { joyaLive, joyaOculta } from "@/data/joyaOculta";
-import { useLang, useNow } from "@/lib/i18n";
+import { useHomeSections } from "@/lib/homeSections";
+import { useLang } from "@/lib/i18n";
 import { OPEN_COOKIES } from "./CookieBanner";
-import { ArrowUpRight, Globe, Instagram, LinkedIn, Mail } from "./icons";
+import { ArrowUpRight, Globe, Instagram, LinkedIn, Mail, SoundCloud, YouTube } from "./icons";
+
+const SOCIAL = { instagram: Instagram, youtube: YouTube, soundcloud: SoundCloud };
 
 export default function SiteFooter() {
   const { t } = useLang();
-  // the "Joya oculta" link shows once the week's song is out (slow clock, build time first)
-  const now = useNow(60_000) ?? Number(process.env.BUILD_TIME);
+  const on = useHomeSections();
   const c = site.credits;
   const links = [
-    ...(joyaLive(joyaOculta, now) ? [{ href: "/#joya", label: t.nav.joya }] : []),
-    { href: "/#agenda", label: t.nav.agenda },
+    { href: "/#demos", label: t.actions.music },
+    { href: "/#estudio", label: t.actions.studio },
+    ...(on.agenda ? [{ href: "/#agenda", label: t.nav.agenda }] : []),
+    ...(on.joya ? [{ href: "/#joya", label: t.nav.joya }] : []),
     { href: "/#artistas", label: t.nav.artists },
-    { href: "/#tendencia", label: t.nav.trending },
-    { href: "/#estudio", label: t.nav.studio },
-    { href: "/#kick", label: t.nav.kick },
-    { href: "/#streamers", label: t.nav.streamers },
-    { href: "/#demos", label: t.nav.demos },
-    ...(hasSupport ? [{ href: "/#apoyar", label: t.nav.support }] : []),
-    { href: "/#siguenos", label: t.follow.title },
     { href: "/#equipo", label: t.nav.team },
+    ...(hasSupport ? [{ href: "/#apoyar", label: t.nav.support }] : []),
   ];
   return (
     <footer className="relative overflow-hidden border-t border-anvil bg-scale">
@@ -131,22 +128,36 @@ export default function SiteFooter() {
                 </Link>
               </li>
             ))}
-            {site.socials
-              .filter((s) => s.url)
-              .map((s) => (
-                <li key={s.id}>
+          </ul>
+        </nav>
+      </div>
+
+      {/* the label's networks: hot plates that sweep in on hover, as "Síguenos" had them */}
+      <div className="mx-auto max-w-[1440px] px-4 pb-12 sm:px-6 lg:px-10">
+        <ul aria-label={t.footer.socials} className="grid border-t border-anvil md:grid-cols-3">
+          {site.socials
+            .filter((s) => s.url)
+            .map((s) => {
+              const Icon = SOCIAL[s.id];
+              return (
+                <li key={s.id} className="border-b border-anvil md:border-l md:first:border-l-0">
                   <a
                     href={s.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="stencil flex min-h-11 items-center gap-1 text-[1.25rem] text-iron/80 [--wdth:84] hover:text-white-heat"
+                    className="follow-row group relative flex min-h-20 items-center gap-4 overflow-hidden py-4 md:px-4 lg:min-h-24 lg:px-6"
                   >
-                    {s.label} <ArrowUpRight className="size-4 text-ember" />
+                    <Icon className="follow-icon size-8 shrink-0" />
+                    <span className="min-w-0 flex-1">
+                      <span className="stencil block text-[clamp(1.9rem,3vw,2.75rem)] leading-[0.9] [--wdth:70]">{s.label}</span>
+                      <span className="follow-handle mt-1.5 block truncate text-[0.875rem]">{s.handle}</span>
+                    </span>
+                    <ArrowUpRight className="follow-cta size-5 shrink-0" />
                   </a>
                 </li>
-              ))}
-          </ul>
-        </nav>
+              );
+            })}
+        </ul>
       </div>
 
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
@@ -169,7 +180,6 @@ export default function SiteFooter() {
               {t.cookies.settings}
             </button>
           </span>
-          <span>{t.kick.supported}</span>
           <span>6.2442° N · 75.5812° W</span>
         </div>
       </div>

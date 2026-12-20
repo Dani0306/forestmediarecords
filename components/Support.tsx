@@ -176,16 +176,13 @@ export default function Support() {
   ) : null;
 
   return (
-    <section id="apoyar" aria-labelledby="apoyar-title" className="relative isolate overflow-clip border-t border-anvil">
+    <div className="relative isolate overflow-clip">
       {scene && <Scene scene={scene} />}
-      <div className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
+      <div className="mx-auto max-w-[1440px] px-4 pb-20 pt-6 sm:px-6 lg:px-10 lg:pb-28">
         {/* the band: one of our artists recording, the title stamped in its dark corner */}
         <div className="flex min-h-[15rem] flex-col justify-end gap-6 sm:min-h-[18rem] lg:min-h-[22rem] lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <h2 id="apoyar-title" className="stencil drop text-[clamp(3.25rem,8vw,6.5rem)] leading-[0.84] [--wdth:68]">
-              {s.title}
-            </h2>
-            <p className="mt-4 max-w-[30rem] text-[1.0625rem] leading-relaxed text-iron/90">{s.lede}</p>
+            <p className="max-w-[30rem] text-[1.0625rem] leading-relaxed text-iron/90">{s.lede}</p>
           </div>
           {scene && (
             <p data-heat="hot" className="readout flex items-center gap-3 text-[0.62rem] text-iron/85 lg:pb-2">
@@ -442,6 +439,6 @@ export default function Support() {
           </Link>
         </p>
       </div>
-    </section>
+    </div>
   );
 }

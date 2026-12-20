@@ -22,3 +22,5 @@ An AI assistant that answers visitors' questions about Forest. Floating launcher
 ## Open issues
 - [ ] **Design only**: Daniel wires `send` in `ChatLayout.tsx` to `getResponseFromConversation` (status thinking → append the answer → idle, or error)
 - [ ] Decide what the assistant knows (agenda, artists, prices, demo process) and how it is kept current with `data/`
+
+- 2026-12-19 ([[Home led by two actions, no permanent Kick content]]): the Kick, Tiraderas, Cantina and streamers blocks left the context, and replies no longer offer the Kick channel. The two streamers' bios now come from the team block. The button hides on phones while a form is on screen.

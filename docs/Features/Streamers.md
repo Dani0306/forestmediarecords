@@ -2,7 +2,7 @@
 type: feature
 status: built
 date: 2026-10-06
-code: "components/Streamers.tsx"
+code: ""
 tags:
   - feature
 related:
@@ -13,7 +13,9 @@ related:
 
 # Streamers
 
-**Code:** `components/Streamers.tsx`, `data/streamers.ts`
+> [!warning] Removed from the site on 2026-12-19 ([[Home led by two actions, no permanent Kick content]]). The code is in git history before that date.
+
+**Code:** components/Streamers.tsx (removed), `data/streamers.ts`
 
 ## What it does
 "Nuestros streamers" / "Our streamers", right after [[Artists]], anchor `#streamers` (desktop nav from 1280px; always in the menu and footer).

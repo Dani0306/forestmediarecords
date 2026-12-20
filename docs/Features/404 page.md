@@ -26,3 +26,5 @@ Any address the site doesn't have answers with status 404, noindex, and this pag
 
 ## Decisions
 - The idea was chosen by the team from three directions; the visual world stayed the forge (DESIGN.md "Missing Page").
+
+- 2026-12-19 ([[Home led by two actions, no permanent Kick content]]): the tracklist follows the new home order.

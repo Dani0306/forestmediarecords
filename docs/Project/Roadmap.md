@@ -10,6 +10,7 @@ tags:
 # Roadmap
 
 ## Content to replace (blocked on the team)
+- [x] Simpler home led by "Envía tu música" and "Reserva el estudio", no permanent Kick content (built 2026-12-19, waiting for Daniel's yes to publish; [[Home led by two actions, no permanent Kick content]])
 - [x] After a couple of days (team, 2026-12-10): put the F.M.R video back in the hero and bring the Mundial de Tiraderas champion back as a section (`<Tiraderas />` in `app/page.tsx`, its nav link and the video hero's shortcut). Done 2026-12-11: the F.M.R hero is back (stripped down) and the tournament lives in the Kick section as the latest Kick event, instead of its own section.
 - [ ] Real **events** in `data/events.ts` (all six are samples)
 - [x] **Kick** channel for the label: `leolugolive` (2026-10-06)

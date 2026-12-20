@@ -22,7 +22,7 @@ Your job is to understand the request, read the right docs and code, write a cle
 
 A bilingual (Spanish by default, English toggle) single-page label site with a few side routes:
 
-1. **The landing page** (`app/page.tsx`): hero, new releases, the Mundial de Tiraderas, Futuras Promesas, agenda, trending clips, roster, top songs, streamers, Kick, La forja, studio, demo form, follow us. Page order lives in `app/page.tsx` and `docs/Home.md`.
+1. **The landing page** (`app/page.tsx`): hero, demo form, studio, agenda (only with an upcoming event), joya oculta, artists with their top songs, and folded rows for the team and support. No permanent Kick content (2026-12-19). Page order lives in `app/page.tsx` and `docs/Home.md`.
 2. **Forms that send**: the demo submission and the studio booking request email the label through Resend.
 3. **A chat assistant** ("Pregúntanos") that answers visitors' questions from the site's own data via the OpenAI Responses API.
 4. **Live shared state**, where needed, in Upstash Redis (the Tiraderas winners, saved from `?admin`).

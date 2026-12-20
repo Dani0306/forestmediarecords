@@ -1,5 +1,6 @@
 /**
- * Agenda: concerts, Kick streams, showcases and releases.
+ * Agenda: concerts, streams, showcases and releases. The section and every link to it are on the
+ * site only while an event is upcoming or live.
  * Dates are ISO strings in Medellín time (UTC-5).
  *
  * Only real, confirmed events go here. `sample: true` would show an
@@ -12,6 +13,18 @@
  *                 With no main event left, the artist video hero comes back.
  *   main: false → a regular event: it shows in the agenda only.
  * Keep `main: true` for the one event that matters most.
+ *
+ * PROMOTING A STREAM (or any event) ON THE FIRST SCREEN. The site carries no permanent Kick
+ * content (team, 2026-12-19): a stream is promoted here, while it lasts.
+ *   1. Add the event with `type: "stream"`, `main: true` and its real `start`.
+ *   2. Give its real `end`. Without one it leaves the hero 2 hours after it starts, even if the
+ *      stream is still on.
+ *   3. `url`: the channel it goes out on. The button then reads "Ver en Kick"; without a `url` it
+ *      falls back to `site.kick.url`.
+ *   4. `image` + `poster` (its size in pixels): the poster, whole.
+ *   5. One main event at a time: set `main: false` on the others, or the soonest one wins.
+ *   6. When it ends it leaves on its own in every open browser, but the page is built with the
+ *      event in it: redeploy afterwards so the first paint no longer shows it.
  */
 export type EventType = "concert" | "stream" | "showcase" | "release";
 

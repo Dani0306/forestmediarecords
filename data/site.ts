@@ -32,13 +32,13 @@ export const site = {
   /** Contact WhatsApp: display form and the digits for wa.me links. */
   whatsapp: { display: "+57 304 464 6964", number: "573044646964" },
   kick: {
-    /** The Kick channel that supports Forest Media Récords; label streams go out here. */
+    /** Where label streams go out. Used only by stream events (data/events.ts): the site has no permanent Kick content. */
     url: "https://kick.com/leolugolive",
     handle: "leolugolive",
   },
   /**
-   * The label's social profiles: the "Síguenos" section and the footer.
-   * An empty `url` shows the platform as "Muy pronto" (not a link).
+   * The label's social profiles: the large links in the footer.
+   * One with an empty `url` is left out.
    */
   socials: [
     { id: "instagram", label: "Instagram", handle: "@forestmediarecords", url: "https://www.instagram.com/forestmediarecords/" },

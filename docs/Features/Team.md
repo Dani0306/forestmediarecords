@@ -34,3 +34,5 @@ Members today (11): Juan Maldonado López, "Forest" (Fundador y CEO) and Leonard
 
 ## Decisions
 - [[Team members reference artists and streamers]]
+
+- 2026-12-19 ([[Home led by two actions, no permanent Kick content]]): a folded row at the end of the home (`components/MoreSections.tsx`), closed by default; any link to `#equipo` opens it. Streamers lost their channel link.

@@ -24,3 +24,10 @@ Fixed nav: vinyl logo (`brand/logo-512.webp`, spins on hover), "FOREST" + "MEDIA
 
 ## Decisions
 none
+
+## Simplified, 2026-12-19 ([[Home led by two actions, no permanent Kick content]])
+- **Two actions always in view** (`components/QuickActions.tsx`, rendered by `SiteNav`): header buttons from 1024px; below that a fixed bar (`z-40`). An IntersectionObserver hides the bar while `#demos`, `#estudio` or the footer is on screen, and sets `data-form-on` on `<html>`, which also hides the chat button.
+- `--bar` in `app/globals.css` is the bar's height (0 on desktop, safe area included). `.hero-gutter`, the chat button and the cookie notice use it.
+- **Menu**: Artistas, Agenda and Joya oculta (only while they are on the page), and "Más" (Equipo, Apoyar). The phone menu lists everything, the two actions first. From 1024 to 1279px the small "Media Récords" leaves the logo, so every link fits with an event on.
+- `lib/homeSections.ts` (`useHomeSections()`) is the one place that says whether the agenda and the gem are on the page; header, footer, 404 and heroes use it.
+- **Footer**: Instagram, YouTube and SoundCloud large; the Kick line is gone.

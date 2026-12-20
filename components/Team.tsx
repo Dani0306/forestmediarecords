@@ -8,7 +8,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from "./icons";
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
- * "Nuestro equipo": the page's closing section. Every person is a tab of the same
+ * "Nuestro equipo": the content of its folded row (components/MoreSections.tsx holds the title). Every person is a tab of the same
  * size on one rail (their touchmark, the smith's initials in a die, over their name),
  * grouped under area labels; the chosen one's role, facts and full bio fill the plate
  * below. The first person in `data/team.ts` (the founder) is selected on load, which is
@@ -38,7 +38,13 @@ export default function Team() {
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
-    return () => ro.disconnect();
+    // in its folded row (MoreSections) there is nothing to measure until the row opens
+    const row = el.closest("details");
+    row?.addEventListener("toggle", measure);
+    return () => {
+      ro.disconnect();
+      row?.removeEventListener("toggle", measure);
+    };
   }, [measure]);
 
   // keep the chosen tab in view by scrolling the rail only, never the page
@@ -113,33 +119,15 @@ export default function Team() {
   );
 
   return (
-    <section
-      id="equipo"
-      aria-labelledby="team-title"
-      className="border-t border-anvil"
-    >
-      <div className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <h2
-              id="team-title"
-              className="stencil drop text-[clamp(3.5rem,11vw,6rem)] [--wdth:68]"
-            >
-              {t.team.title}
-            </h2>
-            <p className="readout mt-5 flex items-center gap-3 text-[0.72rem] text-iron/80">
-              <span aria-hidden="true" className="h-px w-10 bg-iron/40" />
-              {pad(n)} {t.team.people} · {pad(areas)} {t.team.areas}
-            </p>
-          </div>
-          <p className="max-w-[32rem] text-[1.0625rem] leading-relaxed text-iron/80 lg:col-span-5">
-            {t.team.intro}
-          </p>
-        </div>
+    <div className="mx-auto max-w-[1440px] px-4 pb-20 pt-2 sm:px-6 lg:px-10 lg:pb-28">
+        <p className="max-w-[32rem] text-[1.0625rem] leading-relaxed text-iron/80">{t.team.intro}</p>
+        <p className="readout mt-5 text-[0.72rem] text-iron/80">
+          {pad(n)} {t.team.people} · {pad(areas)} {t.team.areas}
+        </p>
 
         {/* the rail: one tab per person, the same size for everyone */}
         <div
-          className="team-rail mt-12 lg:mt-16 px-8 md:px-0"
+          className="team-rail mt-10 px-8 md:px-0"
           data-l={edges.l || undefined}
           data-r={edges.r || undefined}
         >
@@ -286,12 +274,9 @@ export default function Team() {
             {m.link && (
               <a
                 href={m.link.href}
-                {...(m.link.kind === "channel"
-                  ? { target: "_blank", rel: "noreferrer" }
-                  : {})}
                 className="readout mt-5 inline-flex min-h-11 items-center gap-2 text-xs text-ember hover:text-white-heat"
               >
-                {m.link.kind === "channel" ? t.team.toChannel : t.team.toRoster}
+                {t.team.toRoster}
                 <ArrowUpRight className="size-4" />
               </a>
             )}
@@ -301,7 +286,6 @@ export default function Team() {
             {counter}
           </div>
         </div>
-      </div>
-    </section>
+    </div>
   );
 }

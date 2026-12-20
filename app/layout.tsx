@@ -33,10 +33,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Forest Media Récords — Forjamos artistas en Medellín",
   description:
-    "Forest Media Récords es una compañía musical de Medellín dedicada a desarrollar artistas. Agenda de conciertos, streams en Kick, showcases y lanzamientos.",
+    "Forest Media Récords es una compañía musical de Medellín dedicada a desarrollar artistas. Envía tu música, reserva el estudio y conoce a nuestros artistas.",
   openGraph: {
     title: "Forest Media Récords",
-    description: "Forjamos artistas en Medellín. Con el apoyo de Kick.",
+    description: "Forjamos artistas en Medellín. Envía tu música o reserva el estudio.",
     images: ["/brand/logo.png"],
     locale: "es_CO",
     type: "website",
@@ -46,6 +46,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: "#0b0b0d",
   colorScheme: "dark",
+  // the phone's action bar reaches the screen edge and pads itself with env(safe-area-inset-bottom)
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
