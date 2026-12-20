@@ -3,8 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
-import { joyaLive, joyaOculta } from "@/data/joyaOculta";
-import { useLang, useNow } from "@/lib/i18n";
+import { useHomeSections } from "@/lib/homeSections";
+import { useLang } from "@/lib/i18n";
 import { ArrowLeft, ArrowRight } from "./icons";
 import SiteFooter from "./SiteFooter";
 import SiteNav from "./SiteNav";
@@ -31,16 +31,15 @@ function useAskedPath() {
 export default function NotFoundPage() {
   const { t } = useLang();
   const path = useAskedPath();
-  // the Joya link appears once the week's song is out (slow clock, build time first)
-  const now = useNow(60_000) ?? Number(process.env.BUILD_TIME);
+  const on = useHomeSections();
   const n = t.notFound;
 
   const tracks = [
-    { href: "/#agenda", label: t.nav.agenda },
+    { href: "/#demos", label: t.actions.music },
+    { href: "/#estudio", label: t.actions.studio },
+    ...(on.agenda ? [{ href: "/#agenda", label: t.nav.agenda }] : []),
+    ...(on.joya ? [{ href: "/#joya", label: t.nav.joya }] : []),
     { href: "/#artistas", label: t.nav.artists },
-    ...(joyaLive(joyaOculta, now) ? [{ href: "/#joya", label: t.nav.joya }] : []),
-    { href: "/#estudio", label: t.nav.studio },
-    { href: "/#demos", label: t.nav.demos },
   ];
 
   return (

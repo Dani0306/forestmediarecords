@@ -4,6 +4,8 @@ export type Lang = "es" | "en";
 
 const es = {
   skip: "Saltar al contenido",
+  // the home's two actions: header buttons, the phone bar, the menu and the footer
+  actions: { label: "Acciones principales", music: "Envía tu música", studio: "Reserva el estudio" },
   nav: {
     agenda: "Agenda",
     tiraderas: "Tiraderas",
@@ -16,6 +18,7 @@ const es = {
     support: "Apoyar",
     team: "Equipo",
     joya: "Joya oculta",
+    more: "Más",
     menu: "Menú",
     close: "Cerrar",
     language: "Idioma",
@@ -23,7 +26,7 @@ const es = {
   },
   hero: {
     lines: ["Forest", "Media", "Récords"],
-    lede: "Forest Media Récords es una compañía musical de Medellín dedicada a desarrollar artistas: producción, contenido, streams y shows en vivo, con el apoyo de Kick.",
+    lede: "Forest Media Récords es una compañía musical de Medellín dedicada a desarrollar artistas: producción, contenido y shows en vivo.",
     ctaJoin: "Forma parte de Forest Media Récords",
     ctaYouTube: "Ver en YouTube",
     songPoll: "Califícala del 1 al 10",
@@ -139,8 +142,8 @@ const es = {
       },
       {
         name: "Audiencia",
-        tag: "Kick · redes · comunidad",
-        body: "Streams en Kick, videos y redes: construimos una comunidad que te siga de lanzamiento en lanzamiento.",
+        tag: "Streams · redes · comunidad",
+        body: "Streams, videos y redes: construimos una comunidad que te siga de lanzamiento en lanzamiento.",
       },
       {
         name: "Escenario",
@@ -152,7 +155,7 @@ const es = {
   agenda: {
     title: "Agenda",
     intro:
-      "Conciertos, streams en Kick, showcases y lanzamientos. Entre más caliente, más cerca está.",
+      "Conciertos, streams, showcases y lanzamientos. Entre más caliente, más cerca está.",
     sample: "Ejemplo",
     featured: "Evento principal",
     filters: {
@@ -728,6 +731,7 @@ const es = {
   },
   footer: {
     tag: "Forjado en Medellín, Colombia",
+    socials: "Redes de Forest Media Récords",
     rights: "Todos los derechos reservados.",
     credit: "Diseño y desarrollo",
     creditLine: "Desarrollador de software oficial de Forest Media Récords",
@@ -741,6 +745,7 @@ export type Dict = typeof es;
 
 const en: Dict = {
   skip: "Skip to content",
+  actions: { label: "Main actions", music: "Send your music", studio: "Book the studio" },
   nav: {
     agenda: "Agenda",
     tiraderas: "Tiraderas",
@@ -753,6 +758,7 @@ const en: Dict = {
     support: "Support",
     team: "Team",
     joya: "Hidden gem",
+    more: "More",
     menu: "Menu",
     close: "Close",
     language: "Language",
@@ -760,7 +766,7 @@ const en: Dict = {
   },
   hero: {
     lines: ["Forest", "Media", "Récords"],
-    lede: "Forest Media Récords is a music company from Medellín devoted to developing artists: production, content, streams and live shows, supported by Kick.",
+    lede: "Forest Media Récords is a music company from Medellín devoted to developing artists: production, content and live shows.",
     ctaJoin: "Become part of Forest Media Récords",
     ctaYouTube: "Watch on YouTube",
     songPoll: "Rate it from 1 to 10",
@@ -875,8 +881,8 @@ const en: Dict = {
       },
       {
         name: "Audience",
-        tag: "Kick · socials · community",
-        body: "Kick streams, videos and socials: we build a community that follows you from release to release.",
+        tag: "Streams · socials · community",
+        body: "Streams, videos and socials: we build a community that follows you from release to release.",
       },
       {
         name: "Stage",
@@ -888,7 +894,7 @@ const en: Dict = {
   agenda: {
     title: "Agenda",
     intro:
-      "Concerts, Kick streams, showcases and releases. The hotter it glows, the closer it is.",
+      "Concerts, streams, showcases and releases. The hotter it glows, the closer it is.",
     sample: "Example",
     featured: "Main event",
     filters: {
@@ -1457,6 +1463,7 @@ const en: Dict = {
   },
   footer: {
     tag: "Forged in Medellín, Colombia",
+    socials: "Forest Media Récords on social media",
     rights: "All rights reserved.",
     credit: "Design & development",
     creditLine: "Official software developer at Forest Media Récords",

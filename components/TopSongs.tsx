@@ -253,8 +253,8 @@ function Row({ song, artist, rank, id, player }: { song?: TopSong; artist: strin
         {rank + 1}
       </span>
       <Thumb song={song} artist={artist} />
-      <div className="min-w-0 flex-1">
-        <h4 className={`stencil truncate text-[clamp(1.35rem,2vw,1.75rem)] leading-[0.95] [--wdth:72] ${song ? "text-iron" : "text-steel"}`}>
+      <div className="min-w-0 flex-[1_1_7rem]">
+        <h4 className={`stencil text-balance text-[clamp(1.35rem,2vw,1.75rem)] leading-[0.95] [--wdth:72] ${song ? "text-iron" : "text-steel"}`}>
           {song?.title ?? t.top.tbd}
         </h4>
         {song && (
@@ -317,6 +317,27 @@ function Chart({ side, index, player }: { side: TopSide; index: number; player: 
       <ol className="mt-6" start={2}>
         {Array.from({ length: SLOTS - 1 }, (_, i) => (
           <Row key={i} song={side.songs[i + 1]} artist={name} rank={i + 1} id={`${index}-${i + 1}`} player={player} />
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+/** The artist's most played songs, in rank order, under their stage in the roster. Nothing for artists without songs. */
+export function SongStrip({ artist }: { artist: string }) {
+  const { t } = useLang();
+  const { playing, toggle, bar } = usePreviewPlayer();
+  const songs = topSongs.find((s) => s.artist === artist)?.songs ?? [];
+  if (songs.length === 0) return null;
+  const name = artists.find((a) => a.slug === artist)?.name ?? artist;
+  const player: Player = { playing, toggle: (key, song) => song.preview && toggle(key, song.preview), bar };
+
+  return (
+    <div className="mt-8">
+      <h4 className="stencil text-[1.5rem] leading-none text-iron [--wdth:78]">{t.top.title}</h4>
+      <ol className="mt-4 grid grid-cols-1 border-b border-iron/15 lg:grid-cols-3 lg:gap-x-8">
+        {songs.slice(0, SLOTS).map((song, i) => (
+          <Row key={song.title} song={song} artist={name} rank={i} id={`${artist}-${i}`} player={player} />
         ))}
       </ol>
     </div>

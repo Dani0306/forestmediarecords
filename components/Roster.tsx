@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { artists, type Artist, type SocialPlatform } from "@/data/artists";
 import { heatOf, upcoming } from "@/data/events";
 import { formatDateParts, useLang, useNow } from "@/lib/i18n";
+import { SongStrip } from "./TopSongs";
 import { AppleMusic, ArrowDown, ArrowUpRight, Facebook, Instagram, Play, SoundCloud, Spotify, Threads, TikTok, XMark, YouTube } from "./icons";
 
 /** Platform names stay as brands in both languages; marks come from the icon set. */
@@ -267,7 +268,7 @@ function Stage({ a, index }: { a: Artist; index: number }) {
                       {nextDate.day} {nextDate.month}
                     </span>{" "}
                     <span className="text-iron">· {t.types[next.type]}</span>
-                    {/* a live show says where; streams are all on Kick */}
+                    {/* a live show says where */}
                     {next.type === "concert" && <span className="mt-1 block text-iron/80">{next.place[lang]}</span>}
                   </a>
                 ) : (
@@ -429,6 +430,7 @@ export default function Roster() {
           className="forge-in mt-6"
         >
           <Stage key={artists[active].slug} a={artists[active]} index={active} />
+          <SongStrip artist={artists[active].slug} />
         </div>
       </div>
     </section>

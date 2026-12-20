@@ -54,7 +54,7 @@ export default function CookieBanner() {
     <div
       role="region"
       aria-label={t.cookies.label}
-      className="cookie-in fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-[56rem] sm:inset-x-6 sm:bottom-6"
+      className="cookie-in fixed inset-x-3 bottom-[calc(0.75rem+var(--bar))] z-[60] mx-auto max-w-[56rem] sm:inset-x-6 lg:bottom-6"
     >
       <div className="plate flex flex-col gap-5 rounded-[3px] border border-anvil p-5 shadow-[0_24px_60px_-30px_rgb(0_0_0/0.9)] sm:p-6 md:flex-row md:items-center md:gap-8">
         <p className="text-[0.95rem] leading-relaxed text-iron/85 md:flex-1">

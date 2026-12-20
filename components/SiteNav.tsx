@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { hasSupport } from "@/data/support";
 import { useLang } from "@/lib/i18n";
+import { useHomeSections } from "@/lib/homeSections";
 import type { Lang } from "@/lib/dictionary";
-import { Broadcast, Close, Menu } from "./icons";
+import { ArrowDown, Close, Menu } from "./icons";
+import ActionBar, { HeaderActions } from "./QuickActions";
 
 export function LangSwitch({ className = "" }: { className?: string }) {
   const { lang, setLang, t } = useLang();
@@ -31,20 +33,86 @@ export function LangSwitch({ className = "" }: { className?: string }) {
   );
 }
 
+const LINK =
+  "stencil relative flex h-11 items-center gap-2 whitespace-nowrap px-2.5 text-[1.05rem] tracking-[0.06em] text-iron/80 transition-colors [--wdth:84] after:absolute after:inset-x-2.5 after:bottom-2 after:h-px after:origin-left after:scale-x-0 after:bg-ember after:transition-transform after:duration-300 hover:text-white-heat hover:after:scale-x-100 xl:px-3 xl:after:inset-x-3";
+
+/** "Más": the folded rows at the end of the home. Closes on Escape, a click outside, a choice, or tabbing away. */
+function More({ links }: { links: { href: string; label: string }[] }) {
+  const { t } = useLang();
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLLIElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const id = useId();
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => !root.current?.contains(e.target as Node) && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      button.current?.focus();
+    };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <li
+      ref={root}
+      className="relative"
+      onBlur={(e) => {
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+      }}
+    >
+      <button ref={button} type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen((v) => !v)} className={LINK}>
+        {t.nav.more}
+        <ArrowDown className={`size-3.5 text-ember transition-transform duration-300 motion-reduce:transition-none ${open ? "rotate-180" : ""}`} />
+      </button>
+      <ul
+        id={id}
+        hidden={!open}
+        className="absolute right-0 top-full mt-2 w-52 overflow-hidden rounded-[3px] border border-anvil bg-forge-2 shadow-[0_24px_60px_-30px_rgb(0_0_0/0.9)]"
+      >
+        {links.map((l) => (
+          <li key={l.href} className="border-b border-anvil last:border-b-0">
+            <Link
+              href={l.href}
+              onClick={() => setOpen(false)}
+              className="stencil flex min-h-12 items-center px-4 text-[1.2rem] text-iron [--wdth:80] hover:bg-forge-3 hover:text-white-heat"
+            >
+              {l.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </li>
+  );
+}
+
+/** The header, plus the phone's fixed bar with the two actions (components/QuickActions.tsx). */
 export default function SiteNav() {
   const { t } = useLang();
   const [open, setOpen] = useState(false);
+  const on = useHomeSections();
 
   const links = [
-    // the tournament's grand final is the second-biggest thing on: it sits right after the song
-    { href: "/#agenda", label: t.nav.agenda },
     { href: "/#artistas", label: t.nav.artists },
-    { href: "/#tendencia", label: t.nav.trending },
-    { href: "/#estudio", label: t.nav.studio },
-    { href: "/#kick", label: t.nav.kick },
-    { href: "/#streamers", label: t.nav.streamers },
-    { href: "/#demos", label: t.nav.demos },
+    ...(on.agenda ? [{ href: "/#agenda", label: t.nav.agenda }] : []),
+    ...(on.joya ? [{ href: "/#joya", label: t.nav.joya }] : []),
+  ];
+  const more = [
+    { href: "/#equipo", label: t.nav.team },
     ...(hasSupport ? [{ href: "/#apoyar", label: t.nav.support }] : []),
+  ];
+  // the phone menu: the two actions first, then everything else with nothing tucked away
+  const menu = [
+    { href: "/#demos", label: t.actions.music, hot: true },
+    { href: "/#estudio", label: t.actions.studio, hot: true },
+    ...[...links, ...more].map((l) => ({ ...l, hot: false })),
   ];
 
   useEffect(() => {
@@ -59,6 +127,7 @@ export default function SiteNav() {
   }, [open]);
 
   return (
+    <>
     <header className="fixed inset-x-0 top-0 z-50 border-b border-anvil bg-forge">
       <a
         href="#main"
@@ -66,7 +135,7 @@ export default function SiteNav() {
       >
         {t.skip}
       </a>
-      <nav className="mx-auto flex h-16 max-w-[1440px] items-center gap-6 px-4 sm:px-6 lg:px-10">
+      <nav className="mx-auto flex h-16 max-w-[1440px] items-center gap-6 px-4 lg:max-xl:gap-4 sm:px-6 lg:px-10">
         <Link
           href="/"
           aria-label={t.nav.home}
@@ -85,48 +154,26 @@ export default function SiteNav() {
             <span className="readout sm:hidden text-[0.625rem] text-steel inline">
               MD
             </span>
-            <span className="readout hidden text-[0.625rem] text-steel sm:inline">
+            <span className="readout hidden text-[0.625rem] text-steel sm:inline lg:max-xl:hidden">
               Media Récords
             </span>
           </span>
         </Link>
 
-        <ul className="ml-auto hidden items-center gap-1 lg:flex">
+        <ul className="ml-auto hidden items-center lg:flex">
           {links.map((l) => (
-            // the bar is full at 1024px: Tiraderas is always there (the grand final), Lanzamientos joins from 1280px, Estudio and Kick from 1440px (Kick also has its button), Tendencia, Streamers and Apoyar from 1600px (always in the menu)
-            <li
-              key={l.href}
-              className={
-                l.href === "/#tendencia" || l.href === "/#streamers" || l.href === "/#apoyar"
-                  ? "hidden min-[1600px]:block"
-                  : l.href === "/#estudio" || l.href === "/#kick"
-                    ? "hidden min-[1440px]:block"
-                    : undefined
-              }
-            >
-              <Link
-                href={l.href}
-                className="stencil relative flex h-11 items-center gap-2 px-3 text-[1.05rem] tracking-[0.06em] text-iron/80 transition-colors [--wdth:84] after:absolute after:inset-x-3 after:bottom-2 after:h-px after:origin-left after:scale-x-0 after:bg-ember after:transition-transform after:duration-300 hover:text-white-heat hover:after:scale-x-100"
-              >
-                {/* the grand final is coming: a small ember light on its link */}
-                {l.href === "/#tiraderas" && (
-                  <span aria-hidden="true" className="live-dot size-1.5 rounded-full bg-ember shadow-[0_0_8px_var(--color-ember)]" />
-                )}
+            <li key={l.href}>
+              <Link href={l.href} className={LINK}>
                 {l.label}
               </Link>
             </li>
           ))}
+          <More links={more} />
         </ul>
 
-        <div className="ml-auto flex items-center gap-3 lg:ml-4">
+        <div className="ml-auto flex items-center gap-3 lg:ml-0">
           <LangSwitch className="hidden sm:flex" />
-          <Link
-            href="/#kick"
-            className="btn btn-steel hidden min-h-11 px-4 text-[0.95rem] md:inline-flex"
-          >
-            <Broadcast className="size-4 text-ember" />
-            Kick
-          </Link>
+          <HeaderActions className="hidden lg:flex" />
           <button
             type="button"
             className="btn btn-steel min-h-11 px-3 lg:hidden"
@@ -160,26 +207,28 @@ export default function SiteNav() {
               <span className="sr-only">{t.nav.close}</span>
             </button>
           </div>
-          <ul className="mt-10 flex flex-col">
-            {links.map((l) => (
+          <ul className="mt-6 flex flex-col overflow-y-auto overscroll-contain">
+            {menu.map((l) => (
               <li key={l.href} className="border-b border-anvil">
                 <Link
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className="flex items-baseline py-4 text-iron hover:text-white-heat"
+                  className={`flex items-baseline py-3.5 hover:text-white-heat ${l.hot ? "text-ember" : "text-iron"}`}
                 >
-                  <span className="stencil text-[3rem] [--wdth:80]">
+                  <span className="stencil text-[clamp(1.9rem,9vw,2.5rem)] leading-none [--wdth:76]">
                     {l.label}
                   </span>
                 </Link>
               </li>
             ))}
           </ul>
-          <p className="readout mt-auto text-xs text-steel">
+          <p className="readout mt-auto pt-6 text-xs text-steel">
             Medellín · Colombia
           </p>
         </div>
       )}
     </header>
+    <ActionBar />
+    </>
   );
 }

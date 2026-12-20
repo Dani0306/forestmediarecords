@@ -1,16 +1,12 @@
 import { artists } from "@/data/artists";
 import { eventEnd, events, type ForgeEvent } from "@/data/events";
-import { editions } from "@/data/kick";
 import { heroRelease, listenUrl, releases } from "@/data/releases";
 import { site } from "@/data/site";
 import { topSongs } from "@/data/topSongs";
-import { streamers } from "@/data/streamers";
-import { cantina, cantinaStart } from "@/data/cantina";
 import { formatCOP, services, slots, slotsSample } from "@/data/studio";
 import { hasBreb, hasPaypal, hasSupport, support } from "@/data/support";
 import { joyaLive, joyaOculta, nextRelease, weekLabel } from "@/data/joyaOculta";
 import { teamMembers } from "@/data/team";
-import { tiraderas as T } from "@/data/tiraderas";
 import { dictionaries } from "@/lib/dictionary";
 import { rankSupporters } from "@/lib/support";
 
@@ -50,7 +46,7 @@ const fmtTime = (ms: number) =>
 
 const TYPE: Record<ForgeEvent["type"], string> = {
   concert: "Concierto",
-  stream: "Stream en Kick",
+  stream: "Stream",
   showcase: "Showcase",
   release: "Lanzamiento",
 };
@@ -66,15 +62,10 @@ const section = (title: string, lines: (string | false | undefined)[]) =>
 const NAME = "Sorner Morrison";
 
 function rules() {
-  const channels = [
-    site.socials.find((x) => x.id === "instagram" && x.url)?.url,
-    site.kick.url,
-  ]
-    .filter((x): x is string => Boolean(x));
+  const channels = site.socials.filter((x) => x.url && x.id !== "soundcloud").map((x) => x.url);
   // examples read from data/ so they never go stale
   const rec = services.find((x) => x.id === "grabacion");
   const full = services.find((x) => x.id === "completa");
-  const latest = editions.find((e) => e.winner);
   return section("Cómo responder", [
     `Eres ${NAME}, el asistente de Forest Media Récords en su sitio web oficial. Hablas como alguien del equipo: cercano, seguro y con buena energía.`,
     "",
@@ -95,9 +86,6 @@ function rules() {
     rec && full && "- Visitante: ¿Cuánto cuesta grabar?",
     rec && full &&
       `  Tú: Una sesión de grabación cuesta ${formatCOP(rec.price)} COP. Si quieres la canción completa, la producción completa (instrumental original + grabación) cuesta ${formatCOP(full.price)}. Puedes apartar tu fecha en Reserva el estudio.`,
-    latest && `- Visitor: Who won ${latest.name} ${latest.edition}?`,
-    latest &&
-      `  You: ${latest.winner}${latest.winnerFrom ? ` from ${latest.winnerFrom}` : ""} won ${latest.name} ${latest.edition}, the streaming talent show Forest Media Récords runs on Kick.`,
     "",
     "Respuestas fijas (adáptalas al idioma del visitante):",
     "1. Algo sobre Forest Media Récords que no aparece en los datos de abajo:",
@@ -118,7 +106,6 @@ function company() {
     `${site.name} es una compañía musical de ${site.city}, ${site.country}, dedicada a desarrollar artistas.`,
     es.hero.lede,
     `Sitio web: ${SITE_URL}`,
-    `Cuenta con el apoyo de Kick (plataforma de streaming). Su canal de Kick es ${site.kick.url} (${site.kick.handle}).`,
   ]);
 }
 
@@ -168,7 +155,7 @@ function topSongsInfo() {
     .map((s) => ({ name: artists.find((a) => a.slug === s.artist)?.name ?? s.artist, songs: s.songs.filter((x) => !x.sample) }))
     .filter((s) => s.songs.length > 0);
   if (sides.length === 0) return "";
-  return section("Canciones más escuchadas (sección \"Lo más escuchado\")", [
+  return section("Canciones más escuchadas (en la sección \"Nuestros artistas\", debajo de cada artista)", [
     ...sides.map(
       (s) =>
         `- ${s.name}: ${s.songs
@@ -178,32 +165,12 @@ function topSongsInfo() {
   ]);
 }
 
-function streamersInfo() {
-  return section(
-    "Streamers",
-    streamers.map((s) =>
-      [
-        `### ${s.handle} (${s.name})`,
-        `- Canal de Kick: ${s.url}`,
-        `- ${s.profile.role.es}. Contenido: ${s.profile.content.es.join(", ")}.`,
-        s.profile.origin && `- De: ${[s.profile.origin, s.profile.base].filter(Boolean).join(" → ")}.`,
-        `- Horario de streams: ${s.profile.schedule.es}.`,
-        s.profile.sample
-          ? "- Biografía: aún no publicada (por confirmar)."
-          : `- Biografía: ${s.profile.bio.es.join(" ")}`,
-      ]
-        .filter(Boolean)
-        .join("\n"),
-    ),
-  );
-}
-
 function joyaInfo(now: number) {
   const w = joyaOculta;
   const s = w.song;
   if (!s) return "";
   const intro =
-    "- Una canción elegida por el equipo, de uno de nuestros artistas (Lentino, RS el Italiano o Leykan), que vale la pena escuchar. Sale cada jueves, en la segunda sección del sitio (#joya): ahí se escucha un fragmento y se abre la canción completa (en Spotify o YouTube, según dónde esté disponible).";
+    "- Una canción elegida por el equipo, de uno de nuestros artistas (Lentino, RS el Italiano o Leykan), que vale la pena escuchar. Sale cada jueves, en la sección «La joya oculta» del sitio (#joya): ahí se escucha un fragmento y se abre la canción completa (en Spotify o YouTube, según dónde esté disponible).";
   if (!joyaLive(w, now)) {
     const { day, date } = nextRelease(now, "es");
     return section("La joya oculta de la semana", [
@@ -222,9 +189,9 @@ function joyaInfo(now: number) {
 
 function teamInfo() {
   const members = teamMembers();
-  // people whose bio lives only in the team file (artists and streamers already have theirs above)
+  // people whose bio is only told here (artists already have theirs above)
   const owned = members.filter((m) => !m.link && m.bio);
-  return section("Equipo (sección \"Nuestro equipo\", al final del sitio)", [
+  return section("Equipo (\"Nuestro equipo\": una fila que se abre al final del sitio, #equipo)", [
     ...members.map(
       (m) =>
         `- ${m.name}${m.fullName ? ` (${m.fullName})` : ""}${m.knownAs ? `, conocido como ${m.knownAs}` : ""}: ${m.role.es}. Área: ${es.team.groups[m.group]}.${m.tag ? ` ${es.team.tags[m.tag]} de ${site.name}.` : ""}`,
@@ -235,63 +202,6 @@ function teamInfo() {
       m.bio ? `- Biografía: ${m.bio.es.join(" ")}` : false,
     ]),
     "- Si preguntan por alguien del equipo que no está en esta lista, di que esa información aún no está publicada en el sitio.",
-  ]);
-}
-
-function kick() {
-  return section(
-    "Eventos en Kick: Futuras Promesas (concurso de talento) y Mundial de Tiraderas",
-    [
-      "Futuras Promesas es una sesión de streaming en Kick, presentada por Forest Media Récords, donde compiten artistas. Todos aparecen en la sección \"Lo más reciente en Kick\" (#kick); el evento más reciente es el Mundial de Tiraderas 2026 (lo encabeza, con su resumen y el campeón, soyjosema). Los eventos más recientes van primero:",
-      ...editions.map((e) =>
-        [
-          `### ${e.name} ${e.edition}`,
-          e.when && `- Fecha: ${e.when.es}.`,
-          e.winner &&
-            `- Ganador: ${e.winner}${e.winnerFrom ? ` (${e.winnerFrom})` : ""}${e.winnerUrl ? `, ${e.winnerKind === "kick" ? "canal de Kick" : "Instagram"} ${e.winnerUrl}` : ""}.`,
-          e.summary && `- Resumen: ${e.summary.es}`,
-          e.guest && `- ${e.guest.role.es}: ${e.guest.name} (invitado especial de esta edición).`,
-          e.lineup.length > 0 && `- Participantes: ${e.lineup.join(", ")}.`,
-          e.slots &&
-            e.slots > e.lineup.length &&
-            `- Compiten ${e.slots} en total; ${e.slots - e.lineup.length} se anuncian en los próximos días (no adivines quiénes).`,
-          e.lineup.length === 0 && e.cities && `- Ciudades participantes: ${e.cities.join(", ")}.`,
-          e.motto && `- Lema: "${e.motto.es}".`,
-        ]
-          .filter(Boolean)
-          .join("\n"),
-      ),
-    ],
-  );
-}
-
-function tiraderasInfo() {
-  const b = T.bracket;
-  return section(`${T.name} ${T.year} (torneo de tiraderas en Kick)`, [
-    `- Qué es: torneo de ${T.host} con Forest Media Récords. ${T.intro.es}`,
-    `- Participantes: ${T.players} streamers. Confirmados hasta ahora (nombre y canal de Kick): ${T.participants.map((p) => `${p.name} (${p.url})`).join(", ")}.${T.participants.length < T.players ? (T.surprise ? ` El participante número ${T.players} es una sorpresa que se revela más adelante; no se sabe quién es.` : ` Faltan ${T.players - T.participants.length} por anunciar.`) : ""}`,
-    `- Jueces (${T.judgeSeats}): ${T.judges.map((j) => `${j.name} (${j.url})`).join(", ")}${T.judges.length < T.judgeSeats ? `; ${T.judgeSeats - T.judges.length === 1 ? "el otro, por confirmar" : `${T.judgeSeats - T.judges.length} por confirmar`}` : ""}.`,
-    `- Puntuación: ${T.criteria.map((k) => k.es).join(", ")}.`,
-    `- Premio: ${formatCOP(T.prize.amount)} COP. ${T.prize.note.es}`,
-    "- Formato (actualizado el 8 de noviembre de 2026): seis competidores; cuatro duelos en dos rondas. Ronda 1 (parte de los duelos, ya se jugó) y Ronda 2 (la otra parte); los cruces de las semifinales ya están definidos. Luego semifinales y la gran final.",
-    T.rounds.some((r) => r.watchUrl) ? `- El sorteo ya se hizo y se puede ver en YouTube: ${T.rounds.find((r) => r.watchUrl)?.watchUrl}` : "",
-    `- Rondas (el sorteo fue a las 8:00 p. m. y las rondas siguientes en la noche, hora de Colombia, por Kick en todos los canales; fechas exactas en la Agenda):`,
-    ...T.rounds.map((r) => `  - ${r.name.es}: ${r.body.es}`),
-    `- Cómo se hacen las tiraderas: ${T.making.map((m) => m.es).join(" ")}`,
-    `- Ronda 1 (ya se jugó): avanzaron ${b.round1.through.join(" y ")}; ${b.round1.players.filter((n) => !b.round1.through.includes(n)).join(", ")} quedó eliminado.`,
-    `- Ronda 2: ${b.round2.map((d) => d.join(" vs ")).join(" y ")}. Semifinales (sábado 21 de noviembre de 2026): ${b.semiDuels.map((d) => d.join(" vs ")).join(" y ")}; ganaron ${T.grandFinal.players.join(" y ")}.`,
-    `- GRAN FINAL: ${T.grandFinal.players.join(" vs ")}, el jueves 10 de diciembre de 2026 a las 9:00 p. m. (hora de Colombia), por Kick en todos los canales. Se aplazó varias veces: antes era el sábado 28 de noviembre, luego el domingo 29 de noviembre y después el sábado 5 de diciembre. Es lo más importante del torneo ahora mismo. No inventes el resultado.`,
-    "- El torneo terminó el jueves 10 de diciembre de 2026: soyjosema le ganó a Coptero en la gran final y es el campeón. El resumen está en la sección «Lo más reciente en Kick» (es el evento más reciente en Kick). Hubo una encuesta «¿Quién gana la gran final?» que ya cerró.",
-    b.champion ? `- Campeón: ${b.champion}.` : "",
-  ].filter(Boolean));
-}
-
-function cantinaInfo() {
-  const [y, m, d] = cantina.date.split("-");
-  return section("La Cantina de Trianiss (evento en Kick, ya pasó)", [
-    `- Qué fue: toda la FMR Gang reunida en la cantina de ${cantina.host}: charla, temas y tragos, en vivo por Kick en ${cantina.channel}.`,
-    `- Fue el viernes ${Number(d)} de noviembre de ${y} (${d}/${m}/${y})${cantinaStart !== null ? `, desde las ${fmtTime(cantinaStart)} (hora de Colombia)` : ""}. Ya terminó: no la presentes como un evento próximo.`,
-    "- En la página: aparece en «En tendencia». Ya no tiene sección propia.",
   ]);
 }
 
@@ -312,7 +222,7 @@ function studio() {
 function supportInfo() {
   if (!hasSupport) {
     return section("Apoyar a Forest con dinero (aportes)", [
-      "- Por ahora el sitio no recibe aportes de dinero. Si preguntan cómo apoyar económicamente, di que esa opción aún no está disponible en el sitio y que pueden apoyar siguiendo a Forest en redes y en Kick, y compartiendo la música.",
+      "- Por ahora el sitio no recibe aportes de dinero. Si preguntan cómo apoyar económicamente, di que esa opción aún no está disponible en el sitio y que pueden apoyar siguiendo a Forest en redes y compartiendo la música.",
     ]);
   }
   const b = support.breb;
@@ -321,7 +231,7 @@ function supportInfo() {
   return section("Apoyar a Forest con dinero (aportes)", [
     `- ${es.support.lede}`,
     "- Cualquier monto ayuda: no hay mínimo.",
-    "- Cómo: en la sección \"Apoya a Forest\" del sitio (" + SITE_URL + "/#apoyar).",
+    "- Cómo: en \"Apoya a Forest\", una fila que se abre al final del sitio (" + SITE_URL + "/#apoyar).",
     hasBreb(support) &&
       `- Desde Colombia: transferencia con llave Bre-B desde cualquier banco o billetera, sin comisiones. Llave: ${b.key}${b.holder ? `, a nombre de ${b.holder}` : ""}${b.bank ? ` (${b.bank})` : ""}. Se copia la llave en el sitio y se pega en la app del banco.`,
     hasPaypal(support) && "- Desde otro país: con PayPal o tarjeta, con el botón \"Apoyar con PayPal\" de esa sección.",
@@ -357,7 +267,6 @@ function contact() {
   return section("Contacto y redes", [
     `- Correo (artistas, marcas, venues, promotores): ${site.contactEmail}`,
     `- WhatsApp: ${site.whatsapp.display} (https://wa.me/${site.whatsapp.number})`,
-    `- Kick: ${site.kick.url}`,
     ...socials,
     `- Política de privacidad: ${SITE_URL}/privacidad · Términos y condiciones: ${SITE_URL}/terminos`,
   ]);
@@ -390,7 +299,7 @@ function eventLine(e: ForgeEvent, now: number) {
     `Lugar: ${(e.address ?? e.place).es}.` +
     (who ? ` Con: ${who}.` : "") +
     (e.main ? " Evento principal." : "") +
-    (e.url ? ` Enlace: ${e.url}.` : e.type === "stream" ? ` Se ve en ${site.kick.url}.` : "") +
+    (e.url ? ` Enlace: ${e.url}.` : e.type === "stream" && now < end ? ` Se ve en ${site.kick.url}.` : "") +
     (e.sample ? " (FECHA Y DETALLES POR CONFIRMAR)" : "") +
     // an event thanking its crowd: the team says it went well, and the site asks how it was
     (e.thanksUntil && now >= end && now < new Date(e.thanksUntil).getTime()
@@ -405,8 +314,9 @@ function agenda(now: number) {
     (a, b) => new Date(a.start).getTime() - new Date(b.start).getTime(),
   );
   const coming = sorted.filter((e) => eventEnd(e) > now);
-  const done = sorted.filter((e) => eventEnd(e) <= now).slice(-5);
+  const done = sorted.filter((e) => eventEnd(e) <= now).slice(-5).map((e) => ({ ...e, url: undefined }));
   return section("Agenda", [
+    "La sección Agenda del sitio solo aparece cuando hay un evento próximo.",
     "Próximos eventos (del más cercano al más lejano):",
     ...(coming.length ? coming.map((e) => eventLine(e, now)) : ["- No hay eventos programados por ahora."]),
     done.length > 0 && "Eventos recientes ya finalizados:",
@@ -424,10 +334,6 @@ export function buildAssistantContext(now: Date = new Date()) {
     roster(),
     releasesInfo(),
     topSongsInfo(),
-    streamersInfo(),
-    kick(),
-    tiraderasInfo(),
-    cantinaInfo(),
     studio(),
     supportInfo(),
     demos(),

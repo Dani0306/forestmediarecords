@@ -30,8 +30,16 @@
 
 :root {
   color-scheme: dark;
+  /* the phone action bar's height (components/QuickActions.tsx); nothing on desktop */
+  --bar: 0px;
   --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.4 -0.35'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   --scale-flecks: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='s'><feTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -40 9.4'/></filter><rect width='100%' height='100%' filter='url(%23s)'/></svg>");
+}
+
+@media (max-width: 1023.98px) {
+  :root {
+    --bar: calc(3.8125rem + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 html {
@@ -329,8 +337,55 @@ a {
   opacity: 0;
 }
 
+/* every hero mode: the side gutter, and room at the bottom for the phone action bar */
 .hero-gutter {
   --g: 1rem;
+  padding-bottom: var(--bar);
+}
+
+/* phone action bar: drops out of the way while a form or the footer is on screen */
+.action-bar {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  transition:
+    translate 0.35s var(--ease-hammer),
+    visibility 0.35s;
+}
+.action-bar[data-away] {
+  translate: 0 100%;
+  visibility: hidden;
+}
+@media (max-width: 1023.98px) {
+  [data-form-on] .chat-launcher {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* folded rows: they unfold once where the browser can animate to `auto`; a link opens them at once */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) and selector(::details-content) {
+    .fold {
+      interpolate-size: allow-keywords;
+    }
+    .fold::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size 0.45s var(--ease-hammer),
+        content-visibility 0.45s allow-discrete;
+    }
+    .fold[open]::details-content {
+      block-size: auto;
+    }
+    .fold[data-instant]::details-content {
+      transition: none;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .action-bar {
+    transition: none;
+  }
 }
 
 /* black glass under a picture: agenda cards, feathered at the top */
@@ -1206,6 +1261,7 @@ a {
 .chat-launcher {
   transition:
     opacity 0.35s var(--ease-hammer),
+    visibility 0.35s,
     translate 0.35s var(--ease-hammer);
 }
 .chat-launcher[data-hidden] {

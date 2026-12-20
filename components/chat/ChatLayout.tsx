@@ -59,7 +59,7 @@ const ChatLayout = () => {
           aria-haspopup="dialog"
           data-hidden={shown ? undefined : ""}
           tabIndex={shown ? undefined : -1}
-          className="chat-launcher btn btn-hot fixed bottom-4 right-4 z-50 h-14 gap-3 pl-2 pr-5 sm:bottom-6 sm:right-6"
+          className="chat-launcher btn btn-hot fixed bottom-[calc(1rem+var(--bar))] right-4 z-50 h-14 gap-3 pl-2 pr-5 sm:right-6 lg:bottom-6"
         >
           <span className="grid size-10 place-items-center rounded-[2px] bg-scale text-ember">
             <Chat className="size-5" />

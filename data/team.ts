@@ -3,8 +3,8 @@ import { site } from "./site";
 import { streamers } from "./streamers";
 
 /**
- * "Nuestro equipo": everyone on the Forest Media Récords team, the last section
- * of the page. Each person is a tab (monogram and name); the chosen one's role,
+ * "Nuestro equipo": everyone on the Forest Media Récords team, a folded row at
+ * the end of the page. Each person is a tab (monogram and name); the chosen one's role,
  * facts and bio fill the plate below. No photos.
  *
  * How to edit:
@@ -215,8 +215,8 @@ export type TeamMember = {
   bio: Paragraphs | null;
   /** Facts in display order; only the ones on file. */
   facts: { key: TeamFactKey; value: Text }[];
-  /** Where to see more: the roster section or their channel. */
-  link?: { kind: "roster" | "channel"; href: string };
+  /** Where to see more: an artist's place in the roster. */
+  link?: { href: string };
 };
 
 const ORDER: TeamFactKey[] = ["born", "origin", "raised", "base", "city", "genres", "joined", "areas"];
@@ -249,7 +249,7 @@ function resolve(e: Entry): TeamMember | null {
       role: e.role ?? p.role,
       bio: hidden ? null : p.bio,
       facts: hidden ? [] : factList({ city: same(p.city), genres: same(p.genres.join(" · ")) }),
-      link: { kind: "roster", href: "#artistas" },
+      link: { href: "#artistas" },
     };
   }
   if (e.from === "streamer") {
@@ -264,7 +264,6 @@ function resolve(e: Entry): TeamMember | null {
       role: e.role ?? p.role,
       bio: p.sample ? null : p.bio,
       facts: p.sample ? [] : factList({ origin: same(p.origin ?? ""), base: same(p.base ?? "") }),
-      link: { kind: "channel", href: s.url },
     };
   }
   if (e.from !== "developer") return null;
