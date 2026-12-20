@@ -1,4 +1,7 @@
 /**
+ * PICTURES: the files named here left `public/` on 2026-12-19 because the page shows none of them.
+ * Restore them from git (before that date) before putting any of this back on the page.
+ *
  * NOT ON THE SITE since 2026-12-19. Kept as the record of the event.
  *
  * La Cantina de Trianiss: the FMR Gang's night in Trianiss's cantina, live on Kick

@@ -73,7 +73,8 @@ RS el Italiano's "Feliz Navidad" (Freestyle) leads the first screen (`heroReleas
 - **Poll**: `Poll` with `line`: "Califícala del 1 al 10", ten keys in a row, then the average, the count and your vote. Route `app/api/release-vote/route.ts`, open while the song is `heroRelease`. It and the FMR Club poll share `lib/scorePoll.ts`.
 - **YouTube link** without the radio-mix parameters the team pasted. No Spotify link given.
 - **FMR Club's thank-you hero ended early** (`thanksUntil` 2026-12-19 noon instead of 25 Dec), and its vote with it; the votes stay in the store.
-- **To go back to F.M.R**: `heroRelease = "fmr"`. Preview: `/preview/feliz-navidad?poll=open|sending|voted|already|error|limit`.
+- **To go back to F.M.R**: restore its cover and loop from git (before 2026-12-19) and set `heroRelease = "fmr"`. Preview: `/preview/feliz-navidad?poll=open|sending|voted|already|error|limit`.
 
 - 2026-12-19 ([[Home led by two actions, no permanent Kick content]]): the video hero's "Nuevo en Spotify" pill and the links to removed sections are gone; "Ver toda la agenda" shows only with an upcoming event. Every mode leaves room for the phone bar (`.hero-gutter`).
 - 2026-12-19: the "Feliz Navidad" hero is the **default design** for every song and event (Daniel). The reusable brief, with reference screenshots, is `prompts/hero-design.md`. Events still use their older heroes in the code until the next one is built.
+- 2026-12-19: unused media left the repo. With no lead release, the video hero plays the newest release's loop instead of "Por Deporte", whose files are gone with the F.M.R ones.

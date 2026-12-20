@@ -14,6 +14,8 @@
  *   main: false → a regular event: it shows in the agenda only.
  * Keep `main: true` for the one event that matters most.
  *
+ * Finished events keep their facts, not their pictures (removed 2026-12-19, in git before that).
+ *
  * PROMOTING A STREAM (or any event) ON THE FIRST SCREEN. The site carries no permanent Kick
  * content (team, 2026-12-19): a stream is promoted here, while it lasts.
  *   1. Add the event with `type: "stream"`, `main: true` and its real `start`.
@@ -102,9 +104,6 @@ export const events: ForgeEvent[] = [
     url: "https://kick.com/leolugolive",
     replay: "https://youtu.be/p_ai7crPUf0",
     // the guest judge's poster leads; the competitors' fan out behind it
-    image: "/futuras-promesas/ft4-lowkey-jurado.webp",
-    poster: { width: 1024, height: 1536 },
-    gallery: ["/futuras-promesas/ft4-colmaill.webp", "/futuras-promesas/ft4-leykan.webp", "/futuras-promesas/ft4-tyan4.webp", "/futuras-promesas/ft4-dobleb.webp", "/futuras-promesas/ft4-septu-rg.webp"],
   },
   {
     id: "futuras-promesas-3",
@@ -118,8 +117,6 @@ export const events: ForgeEvent[] = [
       es: "Estudio Forest Media · Sabaneta",
       en: "Forest Media headquarters · Medellín",
     },
-    image: "/futuras-promesas/ft3-poster.avif",
-    poster: { width: 1254, height: 1254 },
     sample: false,
   },
   // Mundial de Tiraderas 2026 (data/tiraderas.ts): the draw is at 8 PM and every later round at 7:30 PM (Colombia time), on Kick, all channels.
@@ -135,7 +132,6 @@ export const events: ForgeEvent[] = [
     artists: [],
     start: "2026-10-16T20:00:00-05:00",
     place: { es: "Kick · todos los canales", en: "Kick · all channels" },
-    image: "/streamers/leolugo/leolugo-portrait.avif",
   },
   {
     id: "tiraderas-face-off",
@@ -148,7 +144,6 @@ export const events: ForgeEvent[] = [
     artists: [],
     start: "2026-10-23T19:30:00-05:00",
     place: { es: "Kick · todos los canales", en: "Kick · all channels" },
-    image: "/streamers/trianiss/trianiss-4.avif",
   },
   {
     id: "tiraderas-ronda-1",
@@ -162,7 +157,6 @@ export const events: ForgeEvent[] = [
     start: "2026-11-06T19:30:00-05:00",
     place: { es: "Kick · todos los canales", en: "Kick · all channels" },
     // the team asked for Jaycol (judge) on this round, watched from his channel.
-    image: "/tiraderas/juries/jaycol.jpg",
     url: "https://kick.com/jaycol",
     replay: "https://youtu.be/o6RwpctHIVE",
   },
@@ -177,7 +171,6 @@ export const events: ForgeEvent[] = [
     artists: [],
     start: "2026-11-13T19:30:00-05:00",
     place: { es: "Kick · todos los canales", en: "Kick · all channels" },
-    image: "/streamers/trianiss/trianiss-2.avif",
   },
   {
     id: "tiraderas-semifinal",
@@ -190,7 +183,6 @@ export const events: ForgeEvent[] = [
     artists: [],
     start: "2026-11-21T19:00:00-05:00",
     place: { es: "Kick · todos los canales", en: "Kick · all channels" },
-    image: "/streamers/trianiss/trianiss-2.avif",
   },
   {
     id: "tiraderas-final",
@@ -210,9 +202,6 @@ export const events: ForgeEvent[] = [
     place: { es: "Kick · todos los canales", en: "Kick · all channels" },
     // the official 9:16 story for the final (2026-11-29; source in marketing/tiraderas-gran-final/),
     // led large in the takeover at the team's request. v4 (2026-12-05) prints Thursday 10 Dec, 9 PM.
-    image: "/tiraderas/final-story-v4.webp",
-    poster: { width: 1080, height: 1920 },
-    posterLead: true,
     // section: "#tiraderas" (the section is off the page since 2026-12-10)
   },
   // FMR Club, the label's first official event (team, 2026-12-13; poster 2026-12-15). Title, line-up
@@ -231,12 +220,6 @@ export const events: ForgeEvent[] = [
       es: "KHORA PERREO, Provenza, Cra 35 # 7-83, segundo piso de Perro Negro, Medellín",
       en: "KHORA PERREO, Provenza, Cra 35 # 7-83, second floor of Perro Negro, Medellín",
     },
-    image: "/main-event/final-flayer.jpeg",
-    imageAlt: {
-      es: "Afiche de FMR Club en KHORA PERREO: Lentino, Leykan, Falo KLK, RS el Italiano, Cheese Wiz y Kameron Gray entre luces rojas. Jueves 17 de diciembre, 9:00 PM, Provenza, Cra 35 # 7-83, segundo piso de Perro Negro",
-      en: "FMR Club poster at KHORA PERREO: Lentino, Leykan, Falo KLK, RS el Italiano, Cheese Wiz and Kameron Gray under red lights. Thursday, December 17, 9:00 PM, Provenza, Cra 35 # 7-83, second floor of Perro Negro",
-    },
-    poster: { width: 756, height: 1344 },
     customHero: "fmr-club",
     // the team (2026-12-18): it was a success; the hero thanked everyone who came and asked how it
     // went. Closed on 2026-12-19, when "Feliz Navidad" took the first screen (it was to run to 25 Dec).

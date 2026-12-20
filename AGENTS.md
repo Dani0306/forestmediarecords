@@ -118,7 +118,6 @@ components/             one file per page section; chat/ for the assistant; icon
 data/                   all content, typed (events, artists, releases, site, kick, legal…)
 lib/                    dictionary.ts (ES/EN copy), i18n.tsx, helpers (sendForm, ics, winners…)
 public/                 media the site serves, by folder (see CLAUDE.md → Brand assets)
-source/                 originals kept in git but not served
 marketing/              campaign assets (stories, QR cards, ads): not part of the site
 docs/                   Obsidian vault: project memory
 prompts/                implementation prompts, one per task
@@ -166,7 +165,7 @@ Build to these unless the user changes them. Each has a note in `docs/Decisions/
 - **Forms send through Resend**; the visitor's email is the reply-to. **Studio booking is a request**, not a confirmed reservation.
 - **Analytics only after consent.** `components/SiteAnalytics.tsx` loads after the visitor accepts all cookies (`fmr-consent`). Any new tracking, pixel or third-party embed follows the same rule.
 - **Videos ship as two files**: H.264 MP4 listed first (iPhones), then WebM/AV1. Posters are `.webp`.
-- **Media layout**: only media the site uses goes in `public/`, by folder; originals go in `source/` or out of the repo (Public folder layout).
+- **Media layout**: only media the site uses goes in `public/`, by folder; originals stay out of the repo, and media leaves `public/` when the page stops showing it (Public folder layout).
 
 ---
 
