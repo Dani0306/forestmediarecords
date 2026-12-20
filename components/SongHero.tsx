@@ -37,15 +37,17 @@ export default function SongHero({ r, pollForced }: { r: Release; pollForced?: P
       <div className="hero-exit px-[var(--g)] pb-6 pt-24 lg:pb-12">
         <div className="w-full max-w-[40rem]">
           <div className="club-in flex items-end gap-4 sm:gap-6">
-            <Image
-              src={r.cover.src}
-              alt={r.cover.alt[lang]}
-              width={r.cover.width}
-              height={r.cover.height}
-              preload
-              sizes="(max-width: 639px) 128px, 240px"
-              className="w-[clamp(7rem,33vw,8rem)] shrink-0 rounded-[3px] sm:w-[min(15rem,30svh)]"
-            />
+            {r.cover && (
+              <Image
+                src={r.cover.src}
+                alt={r.cover.alt[lang]}
+                width={r.cover.width}
+                height={r.cover.height}
+                preload
+                sizes="(max-width: 639px) 128px, 240px"
+                className="w-[clamp(7rem,33vw,8rem)] shrink-0 rounded-[3px] sm:w-[min(15rem,30svh)]"
+              />
+            )}
             <div className="min-w-0">
               <h1
                 id="hero-title"

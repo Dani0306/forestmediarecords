@@ -36,7 +36,7 @@ The label's next Kick showcase, announced in its own section right after the [[H
 - [[Kick section]]: Futuras Promesas #4 leads with his poster first, a "Ganador" row and his name in ember in the line-up.
 
 ## Assets
-- `public/futuras-promesas/ft4-lowkey-jurado.webp` (1024×1536), `ft4-colmaill.webp` and `ft4-leykan.webp` (738×1107, cropped out of phone screenshots), `ft4-tyan4.webp`, `ft4-dobleb.webp` and `ft4-septu-rg.webp` (1024×1536, as sent; the last one arrived as "septu rg.webp" and was renamed without the space). Originals in `source/futuras-promesas-4/`.
+- public/futuras-promesas/ft4-lowkey-jurado.webp (removed) (1024×1536), `ft4-colmaill.webp` and `ft4-leykan.webp` (738×1107, cropped out of phone screenshots), `ft4-tyan4.webp`, `ft4-dobleb.webp` and `ft4-septu-rg.webp` (1024×1536, as sent; the last one arrived as "septu rg.webp" and was renamed without the space). Originals in `source/futuras-promesas-4/`.
 
 ## Open
 - [ ] 2BLE B also won Futuras Promesas #3 (Barranquilla): is this the same artist coming back? If so, the site could say it (the poster doesn't)

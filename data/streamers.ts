@@ -1,6 +1,9 @@
 import { site } from "./site";
 
 /**
+ * PICTURES: the files named here left `public/` on 2026-12-19 because the page shows none of them.
+ * Restore them from git (before that date) before putting any of this back on the page.
+ *
  * "Nuestros streamers": the people who put Forest Media Récords live on Kick.
  *
  * Names, handles and channel URLs are real. Everything flagged `sample`

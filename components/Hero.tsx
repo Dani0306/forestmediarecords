@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { artists } from "@/data/artists";
 import {
   events,
@@ -745,6 +745,9 @@ const winnerOn = (now: number) =>
   now >= eventEnd(fpEvent!) &&
   now < new Date(FP.winnerHeroUntil).getTime();
 
+/** The video hero's background (when nothing else leads). */
+const loop = releases.find((r) => r.heroVideo)?.heroVideo;
+
 /** The release that leads the first screen (`heroRelease` in `data/releases.ts`), if any. */
 const spotlight = releases.find((r) => r.slug === heroRelease);
 
@@ -775,7 +778,7 @@ function ReleaseTakeover() {
             className="hero-zoom absolute inset-0 size-full object-cover brightness-[0.85]"
           />
         ) : (
-          <Image src={r.cover.src} alt="" fill sizes="100vw" preload className="hero-zoom object-cover brightness-[0.6]" />
+          r.cover && <Image src={r.cover.src} alt="" fill sizes="100vw" preload className="hero-zoom object-cover brightness-[0.6]" />
         )}
       </div>
       {/* scrim: dark only where the copy sits (bottom on phones, bottom-left on desktop) */}
@@ -1161,7 +1164,6 @@ export default function Hero() {
   const quick = QUICK.filter((q) => q.id !== "agenda" || agenda);
   // which events lead only changes when one starts or ends; a slow clock is enough
   const now = useNow(30_000);
-  const video = useRef<HTMLVideoElement>(null);
   // before the clock mounts, use the build time so server and client agree
   const main = nextMain(now ?? Number(process.env.BUILD_TIME));
   // the winner of the last Futuras Promesas leads while no main event is coming
@@ -1172,26 +1174,7 @@ export default function Hero() {
   const releasing = !main && !crowned && Boolean(spotlight);
   const welcoming = !main && !crowned && !releasing && welcomeOn(clock);
   const winner = !main && !crowned && !releasing && !welcoming && winnerOn(clock);
-  const takeover = Boolean(main) || Boolean(thanks) || crowned || releasing || welcoming || winner;
   const secondary = nextSecondary(now ?? Number(process.env.BUILD_TIME));
-
-  useEffect(() => {
-    const v = video.current;
-    if (!v) return;
-    // reduced motion: the loop has no controls, so it stays on its poster frame
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    // only decode (and re-blur under the glass) while the hero is on screen
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) v.play().catch(() => {});
-        else if (!entry.isIntersecting) v.pause();
-      },
-      { threshold: 0.05 },
-    );
-    io.observe(v);
-    return () => io.disconnect();
-    // re-run when the takeover hands the hero back to the video
-  }, [takeover]);
 
   // a main event takes over the whole first screen; otherwise the artist video leads
   if (main) {
@@ -1223,27 +1206,10 @@ export default function Hero() {
       aria-labelledby="hero-title"
       className="hero-gutter hero-scope relative flex min-h-[100svh] flex-col overflow-hidden"
     >
-      {/* background: artist loop (Leykan x Por Deporte since 2026-11-19; the previous FMR loop is in `source/hero-fmr/`) */}
-      <video
-        ref={video}
-        className="hero-zoom absolute inset-0 size-full object-cover object-[48%_30%] lg:object-[50%_40%]"
-        poster="/hero/hero-deporte-poster.webp"
-        muted
-        loop
-        playsInline
-        autoPlay
-        preload="auto"
-        aria-hidden="true"
-        tabIndex={-1}
-      >
-        {/* AV1 WebM first (smallest, same look); browsers without AV1 skip it and take
-            the H.264 MP4, which older iPhones and Safari need */}
-        <source
-          src="/hero/hero-deporte.webm"
-          type='video/webm; codecs="av01.0.05M.08"'
-        />
-        <source src="/hero/hero-deporte.mp4" type="video/mp4" />
-      </video>
+      {/* background: the newest release's loop; with none, plain forge black */}
+      <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
+        {loop && <LoopVideo {...loop} className="hero-zoom absolute inset-0 size-full object-cover lg:object-[0%_50%]" />}
+      </div>
       {/* scrims keep the type legible without hiding the artist */}
       <div
         aria-hidden="true"

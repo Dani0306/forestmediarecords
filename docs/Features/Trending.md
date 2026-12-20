@@ -14,7 +14,7 @@ related:
 
 > [!warning] Removed from the site on 2026-12-19 ([[Home led by two actions, no permanent Kick content]]). The code is in git history before that date.
 
-**Code:** components/Trending.tsx (removed), data/trending.ts (removed), clips in `public/trending/`
+**Code:** components/Trending.tsx (removed), data/trending.ts (removed), clips in public/trending/ (removed)
 
 ## What it does
 "En tendencia" / "Trending", caption "En Forest Media Récords". Sits between the [[Agenda]] and [[Artists]], anchor `#tendencia` (nav from 1280px wide, always in the mobile menu and footer).

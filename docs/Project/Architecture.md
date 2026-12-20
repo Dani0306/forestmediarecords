@@ -25,7 +25,7 @@ graph TD
 - `components/`: one file per section, in page order: [[Hero]], [[Demo form]], [[Studio]], [[Agenda]], [[Joya oculta]], [[Artists]] (`Roster.tsx`, with `SongStrip` from `TopSongs.tsx`), `MoreSections.tsx` ([[Team]] and [[Support]], folded). `QuickActions.tsx` holds the two actions; `lib/homeSections.ts` says which timed sections are on the page.
 - `data/`: content. `events.ts` (agenda + heat helpers), `artists.ts`, `streamers.ts` (team bios), `studio.ts` (prices, slots), `legal.ts` (privacy and terms text), `site.ts` (contact email, Kick, socials).
 - `lib/`: `dictionary.ts` (all ES/EN copy), `i18n.tsx` (`LangProvider`, `useLang`, `useNow`, date/countdown formatting in `America/Bogota`), `ics.ts` (add-to-calendar files), `eventPhoto.ts` (picture lookup for an event), `demo.ts` (`sendDemo`, mailto for now), `booking.ts` (`requestBooking`, a stub).
-- `public/`: logo, photos by folder (`artists/<name>/`, `streamers/<name>/`, `tiraderas/{participants,juries}/`, `futuras-promesas/` posters, `brand/` logo), hero video and poster (`hero/`). Unused originals, video sources and duplicate files live in `source/` at the repo root (not served).
+- `public/`: logo, photos by folder (`artists/<name>/`, `top/<name>/`, `releases/`, `joya/`, `support/`, `brand/` logo), hero video and poster (`hero/`). Only media the page shows; the rest left on 2026-12-19.
 
 ## Key mechanisms
 - **Heat as state**: `heatOf(event, now)` → `live | white | hot | warm | embers | cold` and `heatLevel()` 0–1. Drives colours (`[data-heat]` CSS variables `--h`/`--h2`) across the agenda, hero and artist stage. See [[Design system]].

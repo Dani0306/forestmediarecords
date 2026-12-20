@@ -6,7 +6,7 @@ import { joyaOculta, type JoyaWeek } from "@/data/joyaOculta";
  * Dev-only preview of "La joya oculta de esta semana", shown whatever the date.
  * - `?real=1`: the real week from data/joyaOculta.ts, to check it before its Thursday.
  * - Otherwise a SAMPLE song (tagged "Ejemplo"): invented title, an existing song cover and
- *   a test tone (public/joya/_sample/, not in git).
+ *   the current week's clip.
  * States: ?joya=playing (the record turns, rail at 42%), ?joya=error,
  * ?cover=none (the printed sleeve), ?clip=none (links only).
  * Instagram share panel: ?share=open (preparing), ready, unsupported (the fallback), error.
@@ -32,7 +32,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Sea
       artist: "lentino",
       title: "Canción de ejemplo",
       cover: q.cover === "none" ? undefined : { src: "/top/lentino/dragon.webp", width: 748, height: 724 },
-      clip: q.clip === "none" ? undefined : "/joya/_sample/tone.mp3",
+      clip: q.clip === "none" ? undefined : joyaOculta.song?.clip,
       spotify: "https://open.spotify.com/",
       youtube: "https://www.youtube.com/",
       year: "2024",

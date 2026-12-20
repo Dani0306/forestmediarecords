@@ -23,3 +23,6 @@ related:
 ## Consequences
 - New files go in the matching folder. Re-encoded images should get a new name (browser and `next/image` caches are keyed by URL).
 - Paths are case-sensitive on Vercel: keep everything lowercase.
+
+> [!note] 2026-12-19
+> Media leaves `public/` when the page stops showing it, and the `source/` folder for originals is gone. Old files are in git history.

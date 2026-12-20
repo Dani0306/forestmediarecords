@@ -1,4 +1,7 @@
 /**
+ * PICTURES: the files named here left `public/` on 2026-12-19 because the page shows none of them.
+ * Restore them from git (before that date) before putting any of this back on the page.
+ *
  * NOT ON THE SITE since 2026-12-19 (no permanent Kick content). Kept as the record of past editions.
  *
  * Kick showcase content. Everything here is taken from the official
