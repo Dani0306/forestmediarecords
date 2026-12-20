@@ -55,7 +55,7 @@ Build it with `components/SongHero.tsx`. **Don't create a new hero component** a
 | Buttons | stacked, full width | side by side |
 | Poll | ten keys in one row, 44px tall | same, as wide as the column |
 
-- **Title:** Saira Stencil, width axis 70, line height 0.86, iron. Two lines at most. With three words or more, split them into two balanced lines. A long word steps the size down for the whole title; it never overflows, and it never gets a third line.
+- **Title:** Saira Stencil, width axis 70, line height 0.86, iron. Two lines at most. With three words or more, split them into two balanced lines. A long word steps the size down for the whole title; it never overflows, and it never gets a third line. The code now puts every word on its own line, which only works up to two words: fix that in `SongHero` the first time a longer title arrives.
 - **Text colours:** iron on forge black. Orange belongs to the hot button and the poll's heat only. Don't take colours from the cover, whatever the season or the theme.
 - **Darkness:** gradients only where the copy and the header sit. Upright: solid black at the bottom, clear by the middle. Sideways: solid black at the left edge, clear by two thirds across. The artist's side stays in its own colours, with no tint.
 - **Phone and upright tablet:** the loop takes the top 72% of the screen and fades into the black.
