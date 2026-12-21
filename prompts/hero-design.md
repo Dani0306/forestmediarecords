@@ -90,19 +90,19 @@ This is what makes or breaks the hero, so take the time here.
 
 ## When it's an event
 
-Same picture, same places. Only what fills each place changes:
+Same picture, same places. `EventHero` in `components/SongHero.tsx` does it (first used for the "Clase Sport" listening party, 2026-12-21):
 
 | Place | Event |
 | --- | --- |
-| Loop | a clip of the artists or the last event, framed the same way |
-| Cover | the poster, whole, as tall as the cover |
-| Title | the event's name |
-| Artist line | date, time and place, in one line |
-| Hot button | "Ver en Kick" or the ticket link; without a link, "Agregar al calendario" |
+| Background | `heroVideo` (a loop, as above) or `heroPhoto` (a still photo of the artist in the same two cuts) on the event |
+| Cover | the poster (`image` + `poster`), whole, as tall as the cover; it opens full size when tapped |
+| Title | the event's name, or the record's when the event is about one |
+| Lines under it | `tagline` (what it is and who), then "Mañana · 8:00 PM · place" (today: "Hoy") |
+| Hot button | the event's `url` ("Ver en Kick" for streams); without one, "Agregar al calendario" |
 | Steel button | "Forma parte de Forest Media Récords", as always |
-| Poll line | before: the countdown, in one row as tall as the poll. During: "En vivo". After: the 1 to 10 poll |
+| Answer line | before: the RSVP (`rsvp: true`: "¿Vas a estar con nosotros?", "Ahí estaré" / "Esta vez no", and how long is left). During: "Ya empezó". It leaves the hero at its `end` (start + 2 h without one) |
 
-**The code doesn't do this yet.** Today events use `EventTakeover` in `components/Hero.tsx`, or a hero of their own like FMR Club's. For the next event, teach `SongHero` to take an event, keep one layout for both, and leave the old heroes alone. Kick appears only while the event lasts, and everything leaves when it ends (`end` in `data/events.ts`).
+Add it in `data/events.ts` with `main: true` and the fields above. The older takeovers stay for events without a background.
 
 ## Check before showing it
 
@@ -114,7 +114,7 @@ Compare your screenshots side by side with the three in `prompts/hero-design/`.
 - [ ] The title reads clearly over the brightest shot, not only the first frame.
 - [ ] The loop plays on phones, and its restart doesn't show.
 - [ ] The phone bar, the cookie notice and the header don't cover the poll.
-- [ ] Spanish and English, reduced motion, and the poll's states (`open`, `sending`, `voted`, `already`, `error`, `limit`).
+- [ ] Spanish and English, reduced motion, and the answer line's states: the poll (`open`, `sending`, `voted`, `already`, `error`, `limit`) or the RSVP (`/preview/clase-sport?rsvp=open|sending|yes|no|already|error|limit` for the first one).
 - [ ] The main link opens the right video or channel.
 - [ ] `npx tsc --noEmit`, `npx eslint app components data lib` and `npm run build` pass.
 

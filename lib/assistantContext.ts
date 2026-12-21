@@ -298,7 +298,9 @@ function eventLine(e: ForgeEvent, now: number) {
     `- ${fmtDate(start)}, ${fmtTime(start)}: ${e.title.es} (${TYPE[e.type]}). ` +
     `Lugar: ${(e.address ?? e.place).es}.` +
     (who ? ` Con: ${who}.` : "") +
+    (e.tagline ? ` ${e.tagline.es}.` : "") +
     (e.main ? " Evento principal." : "") +
+    (e.rsvp && now < start ? " En la portada del sitio se puede confirmar si vas a ir (Ahí estaré / Esta vez no)." : "") +
     (e.url ? ` Enlace: ${e.url}.` : e.type === "stream" && now < end ? ` Se ve en ${site.kick.url}.` : "") +
     (e.sample ? " (FECHA Y DETALLES POR CONFIRMAR)" : "") +
     // an event thanking its crowd: the team says it went well, and the site asks how it was

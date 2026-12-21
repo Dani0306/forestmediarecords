@@ -36,3 +36,4 @@ Redesigned 2026-10-27 as the **heat rod** ([[Agenda as a heat rod timeline]]): t
 - 2026-12-15: `khora-perreo` is now "FMR Club", as on the poster, and the main event. Lowkey came off the line-up (team: follow the poster). New optional event fields: `guests` (performers off the roster: Falo KLK, Cheese Wiz, Kameron Gray), `address` (calendar file and chat assistant), `imageAlt`, `heroVideo`.
 
 - 2026-12-19 ([[Home led by two actions, no permanent Kick content]]): lists upcoming events only, and the section (with every link to it) leaves the page when there are none. How to promote a stream on the hero is written in `data/events.ts`.
+- 2026-12-21 ([[Hero]], `prompts/018-clase-sport-listening-party.md`): the "Clase Sport" listening party is on, so the agenda and its links are back until it ends.

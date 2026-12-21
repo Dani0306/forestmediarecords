@@ -40,7 +40,7 @@ import {
 } from "./icons";
 import ClubHero from "./ClubHero";
 import LoopVideo from "./LoopVideo";
-import SongHero from "./SongHero";
+import SongHero, { EventHero } from "./SongHero";
 
 /** The label's YouTube channel: the video hero's second button. */
 const youtube = site.socials.find((s) => s.id === "youtube")?.url;
@@ -1186,6 +1186,8 @@ export default function Hero() {
       return <FinalTakeover e={main} players={[pair[0], pair[1]]} />;
     }
     if (main.customHero === "fmr-club") return <ClubHero e={main} now={now} />;
+    // the default hero (prompts/hero-design.md): any event with its own background
+    if (main.heroPhoto || main.heroVideo) return <EventHero e={main} />;
     return <EventTakeover e={main} now={now} secondary={secondary} />;
   }
   if (thanks) return <ClubHero e={thanks} now={now} thanks />;
