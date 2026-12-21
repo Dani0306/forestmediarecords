@@ -63,6 +63,17 @@ export type ForgeEvent = {
   posterLead?: boolean;
   /** Alt text for `image` when it is the event's own artwork (defaults to the title). */
   imageAlt?: { es: string; en: string };
+  /** One line under the title in the default hero (components/SongHero.tsx): what the event is and who. */
+  tagline?: { es: string; en: string };
+  /**
+   * The background of the default hero (`prompts/hero-design.md`): a loop, or a still photo, each in a
+   * wide cut (the artist at the right) and a tall 2:3 cut for phones. With one of them, a main event
+   * leads in the default hero instead of the older takeover.
+   */
+  heroVideo?: { mp4: string; webm?: string; poster: string; tall?: { mp4: string; webm?: string; poster: string } };
+  heroPhoto?: { src: string; tall: string };
+  /** Visitors confirm whether they'll come, on the hero, until it starts (app/api/event-rsvp/route.ts). */
+  rsvp?: boolean;
   /** A first screen designed for this event alone (components/ClubHero.tsx), in place of the standard takeover. */
   customHero?: "fmr-club";
   /**
@@ -224,6 +235,28 @@ export const events: ForgeEvent[] = [
     // the team (2026-12-18): it was a success; the hero thanked everyone who came and asked how it
     // went. Closed on 2026-12-19, when "Feliz Navidad" took the first screen (it was to run to 25 Dec).
     thanksUntil: "2026-12-19T12:00:00-05:00",
+  },
+  // Leykan × Proxxent's "Clase Sport" listening party (team, 2026-12-21), as the flyer prints it.
+  // No address, end time or ticket link given: it leads the hero until start + 2 h (10 PM).
+  {
+    id: "clase-sport-listening-party",
+    type: "release",
+    main: true,
+    title: { es: "Clase Sport", en: "Clase Sport" },
+    tagline: { es: "Listening party de Leykan × Proxxent", en: "Leykan × Proxxent listening party" },
+    artists: ["leykan"],
+    guests: ["Proxxent"],
+    start: "2026-12-22T20:00:00-05:00",
+    place: { es: "Caudillo Bar · Sabaneta", en: "Caudillo Bar · Sabaneta" },
+    image: "/main-event/clase-sport-flyer.webp",
+    imageAlt: {
+      es: "Afiche de la listening party de «Clase Sport», de Leykan y Proxxent: Leykan sentado sobre un carro negro con las puertas abiertas, bajo el título en letras rojas. Martes 22 de diciembre, 8 PM, Caudillo Bar, Sabaneta",
+      en: "Flyer for the “Clase Sport” listening party by Leykan and Proxxent: Leykan sitting on a black car with its doors open, under the title in red letters. Tuesday, December 22, 8 PM, Caudillo Bar, Sabaneta",
+    },
+    poster: { width: 756, height: 1344 },
+    // Leykan on the black car (public/artists/leykan/leykan-2.avif), cut for the hero by Claude
+    heroPhoto: { src: "/hero/hero-clase-sport.webp", tall: "/hero/hero-clase-sport-tall.webp" },
+    rsvp: true,
   },
 ];
 

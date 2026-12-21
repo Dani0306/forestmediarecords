@@ -32,10 +32,12 @@ export type VoteResult =
   | { status: "limit" | "error" };
 
 /** Where a poll lives: its route and the name of the field that says which poll (week, event or release). */
-export type PollApi = { url: string; field: "week" | "event" | "release" };
+export type PollApi = { url: string; field: "week" | "event" | "release" | "rsvp" };
 export const JOYA_API: PollApi = { url: "/api/joya-vote", field: "week" };
 export const EVENT_API: PollApi = { url: "/api/event-vote", field: "event" };
 export const RELEASE_API: PollApi = { url: "/api/release-vote", field: "release" };
+/** An event's RSVP: answer 1 = "I'll be there", 2 = "not this time" (the tally holds two counts). */
+export const RSVP_API: PollApi = { url: "/api/event-rsvp", field: "rsvp" };
 
 export async function loadPoll(week: string, api: PollApi = JOYA_API): Promise<PollState | null> {
   try {

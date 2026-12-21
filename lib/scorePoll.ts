@@ -2,9 +2,10 @@ import { createHash, randomUUID } from "node:crypto";
 import { cookies } from "next/headers";
 
 /**
- * Server side of a 1-to-10 poll (bands 1–3, 4–7, 8–10), one vote per browser per poll. Used by
- * app/api/event-vote/route.ts (an event's thank-you poll) and app/api/release-vote/route.ts (the
- * hero's song); the song of the week keeps its own route.
+ * Server side of a poll where each browser picks one of `choices` numbered answers (1 to 10 by
+ * default), one vote per browser per poll. Used by app/api/event-vote/route.ts (an event's thank-you
+ * poll), app/api/release-vote/route.ts (the hero's song) and app/api/event-rsvp/route.ts (2: "I'll be
+ * there" / "not this time"); the song of the week keeps its own route.
  *
  * Environment (Vercel → Settings → Environment Variables), the same store as the other routes:
  *   KV_REST_API_URL, KV_REST_API_TOKEN   (UPSTASH_REDIS_REST_URL / _TOKEN also work)
@@ -21,10 +22,10 @@ const TOKEN = process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TO
 
 const COOKIE = "fmr_voter";
 const ID = /^[0-9a-f-]{36}$/;
-/** A whole score from 1 to 10, or null. */
-const scoreOf = (v: unknown) => {
+/** A whole answer from 1 to `max`, or null. */
+const scoreOf = (v: unknown, max = 10) => {
   const n = typeof v === "string" ? Number(v) : v;
-  return typeof n === "number" && Number.isInteger(n) && n >= 1 && n <= 10 ? n : null;
+  return typeof n === "number" && Number.isInteger(n) && n >= 1 && n <= max ? n : null;
 };
 const VOTES_PER_NETWORK = 30;
 const DAY = 24 * 3600;
@@ -54,18 +55,20 @@ async function pipeline(commands: (string | number)[][]): Promise<unknown[]> {
 }
 
 /** HGETALL answers a flat [field, value, …] list; turn it into ten counts (index 0 = score 1). */
-function tallyOf(flat: unknown) {
-  const tally = Array.from({ length: 10 }, () => 0);
+function tallyOf(flat: unknown, max = 10) {
+  const tally = Array.from({ length: max }, () => 0);
   if (Array.isArray(flat)) {
     for (let i = 0; i + 1 < flat.length; i += 2) {
-      const score = scoreOf(flat[i]);
+      const score = scoreOf(flat[i], max);
       if (score) tally[score - 1] = Math.max(0, Number(flat[i + 1]) || 0);
     }
   }
   return { tally, total: tally.reduce((a, b) => a + b, 0) };
 }
 
-export function scorePoll(name: "event" | "release", isOpen: (id: string | null) => boolean) {
+export function scorePoll(name: "event" | "release" | "rsvp", isOpen: (id: string | null) => boolean, choices = 10) {
+  const answer = (v: unknown) => scoreOf(v, choices);
+  const totals = (flat: unknown) => tallyOf(flat, choices);
   const keys = (poll: string, voter?: string) => ({
     voter: `${name}:v1:${poll}:voter:${voter}`,
     tally: `${name}:v1:${poll}:tally`,
@@ -86,9 +89,9 @@ export function scorePoll(name: "event" | "release", isOpen: (id: string | null)
         ["GET", k.voter],
         ["HGETALL", k.tally],
       ]);
-      const score = scoreOf(voted);
+      const score = answer(voted);
       if (!score) return json({ configured: true, open: true, voted: null });
-      return json({ configured: true, open: true, voted: score, ...tallyOf(flat) });
+      return json({ configured: true, open: true, voted: score, ...totals(flat) });
     } catch (err) {
       console.error(`[${name}-vote] reading the poll failed`, err instanceof Error ? err.message : err);
       return json({ configured: true, open: true, voted: null });
@@ -110,7 +113,7 @@ export function scorePoll(name: "event" | "release", isOpen: (id: string | null)
     if (typeof body.website === "string" && body.website.trim()) return json({ ok: true });
 
     const poll = typeof body[name] === "string" ? (body[name] as string) : null;
-    const score = scoreOf(body.choice);
+    const score = answer(body.choice);
     if (!isOpen(poll) || !score) return json({ ok: false }, 400);
 
     const jar = await cookies();
@@ -130,8 +133,8 @@ export function scorePoll(name: "event" | "release", isOpen: (id: string | null)
         ["GET", k.voter],
         ["HGETALL", k.tally],
       ]);
-      if (scoreOf(previous)) {
-        return json({ ok: false, already: true, voted: scoreOf(previous), ...tallyOf(flatBefore) }, 409);
+      if (answer(previous)) {
+        return json({ ok: false, already: true, voted: answer(previous), ...totals(flatBefore) }, 409);
       }
 
       // 2. the per-network backstop against scripts
@@ -148,13 +151,13 @@ export function scorePoll(name: "event" | "release", isOpen: (id: string | null)
           ["GET", k.voter],
           ["HGETALL", k.tally],
         ]);
-        return json({ ok: false, already: true, voted: scoreOf(voted), ...tallyOf(flat) }, 409);
+        return json({ ok: false, already: true, voted: answer(voted), ...totals(flat) }, 409);
       }
       const [, flat] = await pipeline([
         ["HINCRBY", k.tally, score, 1],
         ["HGETALL", k.tally],
       ]);
-      return json({ ok: true, voted: score, ...tallyOf(flat) });
+      return json({ ok: true, voted: score, ...totals(flat) });
     } catch (err) {
       console.error(`[${name}-vote] saving a vote failed`, err instanceof Error ? err.message : err);
       return json({ ok: false }, 503);
