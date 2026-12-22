@@ -58,7 +58,8 @@ export type ForgeEvent = {
   poster?: { width: number; height: number };
   /**
    * The poster is the priority of the takeover: it's shown large (most of the first screen on
-   * phones), even if that pushes the countdown below the fold. Needs `poster`.
+   * phones), even if that pushes the countdown below the fold. Needs `poster`. In the default hero
+   * (components/SongHero.tsx) the whole flyer takes the artist's place, over a glow made from itself.
    */
   posterLead?: boolean;
   /** Alt text for `image` when it is the event's own artwork (defaults to the title). */
@@ -254,8 +255,8 @@ export const events: ForgeEvent[] = [
       en: "Flyer for the “Clase Sport” listening party by Leykan and Proxxent: Leykan sitting on a black car with its doors open, under the title in red letters. Tuesday, December 22, 8 PM, Caudillo Bar, Sabaneta",
     },
     poster: { width: 756, height: 1344 },
-    // Leykan on the black car (public/artists/leykan/leykan-2.avif), cut for the hero by Claude
-    heroPhoto: { src: "/hero/hero-clase-sport.webp", tall: "/hero/hero-clase-sport-tall.webp" },
+    // the flyer leads the hero, whole (team, 2026-12-21): no photo of Leykan behind it
+    posterLead: true,
     rsvp: true,
   },
 ];

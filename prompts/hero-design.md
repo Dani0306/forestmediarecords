@@ -94,9 +94,9 @@ Same picture, same places. `EventHero` in `components/SongHero.tsx` does it (fir
 
 | Place | Event |
 | --- | --- |
-| Background | `heroVideo` (a loop, as above) or `heroPhoto` (a still photo of the artist in the same two cuts) on the event |
-| Cover | the poster (`image` + `poster`), whole, as tall as the cover; it opens full size when tapped |
-| Title | the event's name, or the record's when the event is about one |
+| Background | `heroVideo` (a loop, as above) or `heroPhoto` (a still photo of the artist in the same two cuts) on the event. **Flyer first** (`posterLead: true`, used for "Clase Sport"): no photo; the whole flyer takes the artist's place and a glow made from the flyer sits behind it |
+| Cover | the poster (`image` + `poster`), whole, as tall as the cover; it opens full size when tapped. With `posterLead` there is no small cover: the flyer is the picture, as tall as the screen allows (on phones, all the room above the buttons; from 1024px, at the right under the header) |
+| Title | the event's name, or the record's when the event is about one. With `posterLead` it is read aloud but hidden below 1024px, and the tagline too: the flyer already prints them |
 | Lines under it | `tagline` (what it is and who), then "Mañana · 8:00 PM · place" (today: "Hoy") |
 | Hot button | the event's `url` ("Ver en Kick" for streams); without one, "Agregar al calendario" |
 | Steel button | "Forma parte de Forest Media Récords", as always |
