@@ -71,3 +71,6 @@ None beyond a few Upstash commands per answer.
 
 ## Manual test steps
 1. `npm run dev`, open `/` and `/preview/clase-sport?rsvp=yes`.
+
+## Change, 2026-12-21 (Daniel, after it was built)
+The flyer takes priority, not Leykan's photo: the background decision above is replaced. With `posterLead: true` the whole flyer takes the artist's place over a glow made from itself, and the two photo crops were deleted. Built on `feat/flyer-first`, merged and pushed without a review step, at Daniel's request.

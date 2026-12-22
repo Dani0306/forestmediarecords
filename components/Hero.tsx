@@ -1187,7 +1187,7 @@ export default function Hero() {
     }
     if (main.customHero === "fmr-club") return <ClubHero e={main} now={now} />;
     // the default hero (prompts/hero-design.md): any event with its own background
-    if (main.heroPhoto || main.heroVideo) return <EventHero e={main} />;
+    if (main.heroPhoto || main.heroVideo || (main.posterLead && main.image)) return <EventHero e={main} />;
     return <EventTakeover e={main} now={now} secondary={secondary} />;
   }
   if (thanks) return <ClubHero e={thanks} now={now} thanks />;
