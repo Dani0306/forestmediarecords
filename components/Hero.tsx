@@ -41,7 +41,8 @@ import {
 } from "./icons";
 import ClubHero from "./ClubHero";
 import LoopVideo from "./LoopVideo";
-import SongHero, { EventHero, GreetingHero } from "./SongHero";
+import ChristmasHero from "./ChristmasHero";
+import SongHero, { EventHero } from "./SongHero";
 
 /** The label's YouTube channel: the video hero's second button. */
 const youtube = site.socials.find((s) => s.id === "youtube")?.url;
@@ -1193,7 +1194,7 @@ export default function Hero() {
   }
   if (thanks) return <ClubHero e={thanks} now={now} thanks />;
   // the label's dated greeting, above the release until it ends (data/greeting.ts)
-  if (greetingOn(clock)) return <GreetingHero />;
+  if (greetingOn(clock)) return <ChristmasHero />;
   if (crowned && tiraderasFinal) {
     const [x, y] = T.grandFinal.players.map(participantByName);
     const champ = [x, y].find((z) => z && z.name.toLowerCase() === T.bracket.champion.toLowerCase());
