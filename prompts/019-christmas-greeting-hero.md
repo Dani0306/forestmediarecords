@@ -50,3 +50,6 @@ None. No new data, services or env vars.
 
 ## Manual test steps
 1. `npm run dev`, open `http://localhost:3000` at phone and desktop width, in both languages.
+
+## Change, 2026-12-24 (Daniel, after it was published)
+Daniel lifted the hero rules for this occasion and asked for a new design with `/design-taste-frontend` and a Christmas hat above the heading. `components/ChristmasHero.tsx` replaces `GreetingHero`: the greeting as one block of type from edge to edge, a drawn Santa hat on its first letter, Leykan on the car cut from the visualizer with no frame, and the EP's five titles in their own lettering. The skill's design principles were used; its page kit, dealt palettes and finish gate were not, because they build whole new pages. Branch: `feat/christmas-type-hero`.
