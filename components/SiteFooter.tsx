@@ -162,7 +162,8 @@ export default function SiteFooter() {
 
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <div className="readout flex flex-wrap justify-between gap-4 border-t border-anvil py-6 text-[0.62rem] text-steel">
-          <span>
+          {/* the page is built once: when the year changes, the browser's date is ahead of it until the next deploy */}
+          <span suppressHydrationWarning>
             © {new Date().getFullYear()} {site.name}. {t.footer.rights}
           </span>
           <span className="flex flex-wrap gap-x-5 gap-y-2">

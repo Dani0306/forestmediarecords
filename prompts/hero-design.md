@@ -104,6 +104,10 @@ Same picture, same places. `EventHero` in `components/SongHero.tsx` does it (fir
 
 Add it in `data/events.ts` with `main: true` and the fields above. The older takeovers stay for events without a background.
 
+## When it's a greeting from the label
+
+`GreetingHero` in `components/SongHero.tsx`, with its texts, picture, link and end date in `data/greeting.ts` (first used for Christmas 2026). It is the flyer-first version with a sentence as the title: smaller than a song title, wrapped in balanced lines and visible at every size, one short message under it, one link, and no answer line. It sits below a main event and above the release, which returns by itself after `until`.
+
 ## Check before showing it
 
 Compare your screenshots side by side with the three in `prompts/hero-design/`.

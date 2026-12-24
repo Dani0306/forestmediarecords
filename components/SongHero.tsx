@@ -2,11 +2,12 @@
 
 import Image from "next/image";
 import { eventEnd, type ForgeEvent } from "@/data/events";
+import { greeting } from "@/data/greeting";
 import type { Release } from "@/data/releases";
 import { icsHref } from "@/lib/ics";
 import { useLang, useNow } from "@/lib/i18n";
 import { RELEASE_API } from "@/lib/joyaVote";
-import { ArrowUpRight, Broadcast, CalendarPlus, YouTube } from "./icons";
+import { ArrowUpRight, Broadcast, CalendarPlus, Spotify, YouTube } from "./icons";
 import Poll, { type PollForced } from "./joya/Poll";
 import LoopVideo from "./LoopVideo";
 import RsvpLine, { type RsvpForced } from "./RsvpLine";
@@ -32,12 +33,14 @@ const TALL = "(max-width: 1023px) and (orientation: portrait)";
  * the whole flyer takes the artist's place, as tall as the screen allows (on phones it takes all the
  * room above the buttons), over a glow made from itself, and it opens full size when tapped. The
  * title stays for screen readers and, from 1024px, on screen; the flyer already prints it.
+ * `sentence`: the title is a sentence (a greeting), so it wraps and stays on screen at every size.
  */
 function Layout({
   media,
   cover,
   poster,
   title,
+  sentence = false,
   lines,
   primary,
   answer,
@@ -46,6 +49,7 @@ function Layout({
   cover?: Cover;
   poster?: Cover;
   title: string;
+  sentence?: boolean;
   lines: Line[];
   primary?: React.ReactNode;
   answer?: React.ReactNode;
@@ -144,18 +148,24 @@ function Layout({
             <div className="min-w-0">
               <h1
                 id="hero-title"
-                className={`stencil text-[clamp(2.75rem,13.5vw,3.5rem)] leading-[0.86] text-iron [--wdth:70] sm:text-[clamp(4rem,min(7.5vw,13svh),6.5rem)] ${poster ? "sr-only lg:not-sr-only" : ""}`}
+                className={
+                  sentence
+                    ? "stencil text-balance text-[clamp(1.6rem,7.6vw,2.25rem)] leading-[0.92] text-iron [--wdth:74] sm:text-[2.75rem] lg:text-[clamp(2.5rem,min(4.4vw,8svh),4.5rem)]"
+                    : `stencil text-[clamp(2.75rem,13.5vw,3.5rem)] leading-[0.86] text-iron [--wdth:70] sm:text-[clamp(4rem,min(7.5vw,13svh),6.5rem)] ${poster ? "sr-only lg:not-sr-only" : ""}`
+                }
               >
-                {title.split(" ").map((w) => (
-                  <span key={w} className="block">
-                    {w}{" "}
-                  </span>
-                ))}
+                {sentence
+                  ? title
+                  : title.split(" ").map((w) => (
+                      <span key={w} className="block">
+                        {w}{" "}
+                      </span>
+                    ))}
               </h1>
               {lines.map((l, i) => (
                 <p
                   key={l.text}
-                  className={`leading-snug ${l.lg ? "hidden lg:block" : ""} ${
+                  className={`leading-snug ${sentence ? "text-balance" : ""} ${l.lg ? "hidden lg:block" : ""} ${
                     i === 0
                       ? "mt-2 text-[1.0625rem] text-iron/90 sm:mt-3 sm:text-[1.25rem]"
                       : "mt-1 text-[1rem] text-iron/90 sm:text-[1.0625rem]"
@@ -167,7 +177,7 @@ function Layout({
             </div>
           </div>
 
-          <div className="club-in mt-5 flex flex-col gap-2.5 sm:mt-6 sm:flex-row">
+          <div className={`club-in mt-5 flex flex-col gap-2.5 sm:mt-6 sm:flex-row ${sentence ? "lg:max-xl:flex-col" : ""}`}>
             {primary}
             <a
               href="#demos"
@@ -216,6 +226,28 @@ export default function SongHero({ r, pollForced }: { r: Release; pollForced?: P
             className="mt-4 sm:mt-5"
           />
         )
+      }
+    />
+  );
+}
+
+/** The label's dated greeting (data/greeting.ts): its picture whole, the greeting, a short message and one link. */
+export function GreetingHero() {
+  const { t, lang } = useLang();
+  const { image } = greeting;
+  return (
+    <Layout
+      media={{}}
+      poster={{ ...image, alt: image.alt[lang] }}
+      title={greeting.title[lang]}
+      sentence
+      lines={[{ text: greeting.message[lang] }]}
+      primary={
+        <a href={greeting.spotify} target="_blank" rel="noreferrer" className={HOT}>
+          <Spotify className="size-5" />
+          {t.hero.releaseListen}
+          <ArrowUpRight className="size-4" />
+        </a>
       }
     />
   );

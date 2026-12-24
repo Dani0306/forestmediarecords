@@ -14,6 +14,7 @@ import {
   type Heat,
 } from "@/data/events";
 import { futurasPromesas as FP } from "@/data/futurasPromesas";
+import { greetingOn } from "@/data/greeting";
 import { heroRelease, listenUrl, releases } from "@/data/releases";
 import { welcome } from "@/data/welcome";
 import {
@@ -40,7 +41,7 @@ import {
 } from "./icons";
 import ClubHero from "./ClubHero";
 import LoopVideo from "./LoopVideo";
-import SongHero, { EventHero } from "./SongHero";
+import SongHero, { EventHero, GreetingHero } from "./SongHero";
 
 /** The label's YouTube channel: the video hero's second button. */
 const youtube = site.socials.find((s) => s.id === "youtube")?.url;
@@ -1191,6 +1192,8 @@ export default function Hero() {
     return <EventTakeover e={main} now={now} secondary={secondary} />;
   }
   if (thanks) return <ClubHero e={thanks} now={now} thanks />;
+  // the label's dated greeting, above the release until it ends (data/greeting.ts)
+  if (greetingOn(clock)) return <GreetingHero />;
   if (crowned && tiraderasFinal) {
     const [x, y] = T.grandFinal.players.map(participantByName);
     const champ = [x, y].find((z) => z && z.name.toLowerCase() === T.bracket.champion.toLowerCase());
