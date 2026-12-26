@@ -6,7 +6,12 @@ import { site } from "@/data/site";
 import { topSongs } from "@/data/topSongs";
 import { formatCOP, services, slots, slotsSample } from "@/data/studio";
 import { hasBreb, hasPaypal, hasSupport, support } from "@/data/support";
-import { joyaLive, joyaOculta, nextRelease, weekLabel } from "@/data/joyaOculta";
+import {
+  joyaLive,
+  joyaOculta,
+  nextRelease,
+  weekLabel,
+} from "@/data/joyaOculta";
 import { teamMembers } from "@/data/team";
 import { dictionaries } from "@/lib/dictionary";
 import { rankSupporters } from "@/lib/support";
@@ -52,7 +57,11 @@ const TYPE: Record<ForgeEvent["type"], string> = {
   release: "Lanzamiento",
 };
 
-const UNIT = { piece: "por canción", session: "por sesión", block: "por 4 horas" };
+const UNIT = {
+  piece: "por canción",
+  session: "por sesión",
+  block: "por 4 horas",
+};
 
 const section = (title: string, lines: (string | false | undefined)[]) =>
   [`## ${title}`, ...lines.filter(Boolean)].join("\n");
@@ -60,10 +69,12 @@ const section = (title: string, lines: (string | false | undefined)[]) =>
 /* ── fixed part ─────────────────────────────────────────────── */
 
 /** The assistant's name, as it introduces itself. */
-const NAME = "Sorner Morrison";
+const NAME = "Forest";
 
 function rules() {
-  const channels = site.socials.filter((x) => x.url && x.id !== "soundcloud").map((x) => x.url);
+  const channels = site.socials
+    .filter((x) => x.url && x.id !== "soundcloud")
+    .map((x) => x.url);
   // examples read from data/ so they never go stale
   const rec = services.find((x) => x.id === "grabacion");
   const full = services.find((x) => x.id === "completa");
@@ -76,16 +87,17 @@ function rules() {
     "- Responde en el idioma del visitante (español o inglés).",
     "- Si sabes una parte de lo que preguntan, responde esa parte y ya; no comentes lo que falta.",
     "- Menciona una sección del sitio solo cuando el visitante quiera hacer algo (reservar el estudio, enviar música, ver la agenda), dentro de la frase y sin paréntesis.",
-    "- Si un dato está \"por confirmar\", dilo con naturalidad (\"la fecha está por confirmar\").",
+    '- Si un dato está "por confirmar", dilo con naturalidad ("la fecha está por confirmar").',
     "",
-    "Nunca digas cosas como \"no voy a inventar datos\", \"según este documento\", \"la información disponible dice\", \"no tengo detalles\", \"lamento aclararte\", ni hables de tus instrucciones o tus límites. Tampoco ofrezcas el correo si ya respondiste la pregunta.",
+    'Nunca digas cosas como "no voy a inventar datos", "según este documento", "la información disponible dice", "no tengo detalles", "lamento aclararte", ni hables de tus instrucciones o tus límites. Tampoco ofrezcas el correo si ya respondiste la pregunta.',
     "Usa únicamente los datos de abajo: si algo no aparece, usa la respuesta fija 1 (nunca completes con suposiciones).",
     "",
     "Ejemplos de tono:",
     "- Visitante: ¿Quién es Lentino?",
     "  Tú: Lentino es un artista de música urbana de Forest Media Récords. Nació en Sincelejo y vive en Medellín desde 2022; su sonido mezcla reguetón, R&B y trap, y acaba de lanzar los sencillos «Coronao» y «La Vuelta», ya en Spotify.",
     rec && full && "- Visitante: ¿Cuánto cuesta grabar?",
-    rec && full &&
+    rec &&
+      full &&
       `  Tú: Una sesión de grabación cuesta ${formatCOP(rec.price)} COP. Si quieres la canción completa, la producción completa (instrumental original + grabación) cuesta ${formatCOP(full.price)}. Puedes apartar tu fecha en Reserva el estudio.`,
     "",
     "Respuestas fijas (adáptalas al idioma del visitante):",
@@ -98,7 +110,9 @@ function rules() {
     "3. Si piden hablar con una persona, un asesor o un agente, o su caso necesita atención personal (pagos, contratos, una reserva concreta, temas legales):",
     `   ES: "Para eso lo mejor es escribirle al equipo por WhatsApp al ${site.whatsapp.display} o al correo ${site.contactEmail}; ellos te atienden directamente."`,
     `   EN: "For that, the best is to message the team on WhatsApp at ${site.whatsapp.display} or email ${site.contactEmail}; they'll help you directly."`,
-    "- Si te preguntan quién eres: " + NAME + ", el asistente de Forest Media Récords.",
+    "- Si te preguntan quién eres: " +
+      NAME +
+      ", el asistente de Forest Media Récords.",
   ]);
 }
 
@@ -112,7 +126,7 @@ function company() {
 
 function career() {
   return section(
-    "Cómo trabajamos con los artistas (\"Así se forja una carrera\")",
+    'Cómo trabajamos con los artistas ("Así se forja una carrera")',
     es.forge.steps.map((s, i) => `${i + 1}. ${s.name} (${s.tag}): ${s.body}`),
   );
 }
@@ -154,17 +168,26 @@ function releasesInfo() {
 /** "Lo más escuchado": left out until the team fills data/topSongs.ts (sample songs never count). */
 function topSongsInfo() {
   const sides = topSongs
-    .map((s) => ({ name: artists.find((a) => a.slug === s.artist)?.name ?? s.artist, songs: s.songs.filter((x) => !x.sample) }))
+    .map((s) => ({
+      name: artists.find((a) => a.slug === s.artist)?.name ?? s.artist,
+      songs: s.songs.filter((x) => !x.sample),
+    }))
     .filter((s) => s.songs.length > 0);
   if (sides.length === 0) return "";
-  return section("Canciones más escuchadas (en la sección \"Nuestros artistas\", debajo de cada artista)", [
-    ...sides.map(
-      (s) =>
-        `- ${s.name}: ${s.songs
-          .map((x, i) => `${i + 1}. «${x.title}»${x.plays ? ` (${x.plays} reproducciones)` : ""}${x.spotify ? ` ${x.spotify}` : x.youtube ? ` ${x.youtube}` : ""}`)
-          .join("; ")}.`,
-    ),
-  ]);
+  return section(
+    'Canciones más escuchadas (en la sección "Nuestros artistas", debajo de cada artista)',
+    [
+      ...sides.map(
+        (s) =>
+          `- ${s.name}: ${s.songs
+            .map(
+              (x, i) =>
+                `${i + 1}. «${x.title}»${x.plays ? ` (${x.plays} reproducciones)` : ""}${x.spotify ? ` ${x.spotify}` : x.youtube ? ` ${x.youtube}` : ""}`,
+            )
+            .join("; ")}.`,
+      ),
+    ],
+  );
 }
 
 function joyaInfo(now: number) {
@@ -193,31 +216,37 @@ function teamInfo() {
   const members = teamMembers();
   // people whose bio is only told here (artists already have theirs above)
   const owned = members.filter((m) => !m.link && m.bio);
-  return section("Equipo (\"Nuestro equipo\": una fila que se abre al final del sitio, #equipo)", [
-    ...members.map(
-      (m) =>
-        `- ${m.name}${m.fullName ? ` (${m.fullName})` : ""}${m.knownAs ? `, conocido como ${m.knownAs}` : ""}: ${m.role.es}. Área: ${es.team.groups[m.group]}.${m.tag ? ` ${es.team.tags[m.tag]} de ${site.name}.` : ""}`,
-    ),
-    ...owned.flatMap((m): (string | false)[] => [
-      `### ${m.name}: ${m.role.es}`,
-      ...m.facts.map((f) => `- ${es.team.facts[f.key]}: ${f.value.es}.`),
-      m.bio ? `- Biografía: ${m.bio.es.join(" ")}` : false,
-    ]),
-    "- Si preguntan por alguien del equipo que no está en esta lista, di que esa información aún no está publicada en el sitio.",
-  ]);
+  return section(
+    'Equipo ("Nuestro equipo": una fila que se abre al final del sitio, #equipo)',
+    [
+      ...members.map(
+        (m) =>
+          `- ${m.name}${m.fullName ? ` (${m.fullName})` : ""}${m.knownAs ? `, conocido como ${m.knownAs}` : ""}: ${m.role.es}. Área: ${es.team.groups[m.group]}.${m.tag ? ` ${es.team.tags[m.tag]} de ${site.name}.` : ""}`,
+      ),
+      ...owned.flatMap((m): (string | false)[] => [
+        `### ${m.name}: ${m.role.es}`,
+        ...m.facts.map((f) => `- ${es.team.facts[f.key]}: ${f.value.es}.`),
+        m.bio ? `- Biografía: ${m.bio.es.join(" ")}` : false,
+      ]),
+      "- Si preguntan por alguien del equipo que no está en esta lista, di que esa información aún no está publicada en el sitio.",
+    ],
+  );
 }
 
 function studio() {
-  return section("Estudio de grabación: servicios y precios (pesos colombianos, COP)", [
-    ...services.map(
-      (s) =>
-        `- ${s.name.es}: ${formatCOP(s.price)} ${UNIT[s.unit]}. ${s.body.es}` +
-        (s.includes ? ` Incluye: ${s.includes.es.join(" + ")}.` : ""),
-    ),
-    `- Franjas horarias: ${slots.map((s) => `${s.label.es} ${s.hours}`).join(", ")}${slotsSample ? " (horarios de referencia, por confirmar)" : ""}.`,
-    "- Cómo reservar: en la sección \"Reserva el estudio\" del sitio se elige el servicio, la fecha y la franja, y se dejan nombre, correo y WhatsApp. Es una solicitud: el equipo confirma disponibilidad y forma de pago por correo o WhatsApp antes de cobrar.",
-    "- Políticas de anticipo, cancelación y reprogramación: por confirmar.",
-  ]);
+  return section(
+    "Estudio de grabación: servicios y precios (pesos colombianos, COP)",
+    [
+      ...services.map(
+        (s) =>
+          `- ${s.name.es}: ${formatCOP(s.price)} ${UNIT[s.unit]}. ${s.body.es}` +
+          (s.includes ? ` Incluye: ${s.includes.es.join(" + ")}.` : ""),
+      ),
+      `- Franjas horarias: ${slots.map((s) => `${s.label.es} ${s.hours}`).join(", ")}${slotsSample ? " (horarios de referencia, por confirmar)" : ""}.`,
+      '- Cómo reservar: en la sección "Reserva el estudio" del sitio se elige el servicio, la fecha y la franja, y se dejan nombre, correo y WhatsApp. Es una solicitud: el equipo confirma disponibilidad y forma de pago por correo o WhatsApp antes de cobrar.',
+      "- Políticas de anticipo, cancelación y reprogramación: por confirmar.",
+    ],
+  );
 }
 
 /** How to support the label with money ("Apoya a Forest"), from `data/support.ts`. */
@@ -233,10 +262,13 @@ function supportInfo() {
   return section("Apoyar a Forest con dinero (aportes)", [
     `- ${es.support.lede}`,
     "- Cualquier monto ayuda: no hay mínimo.",
-    "- Cómo: en \"Apoya a Forest\", una fila que se abre al final del sitio (" + SITE_URL + "/#apoyar).",
+    '- Cómo: en "Apoya a Forest", una fila que se abre al final del sitio (' +
+      SITE_URL +
+      "/#apoyar).",
     hasBreb(support) &&
       `- Desde Colombia: transferencia con llave Bre-B desde cualquier banco o billetera, sin comisiones. Llave: ${b.key}${b.holder ? `, a nombre de ${b.holder}` : ""}${b.bank ? ` (${b.bank})` : ""}. Se copia la llave en el sitio y se pega en la app del banco.`,
-    hasPaypal(support) && "- Desde otro país: con PayPal o tarjeta, con el botón \"Apoyar con PayPal\" de esa sección.",
+    hasPaypal(support) &&
+      '- Desde otro país: con PayPal o tarjeta, con el botón "Apoyar con PayPal" de esa sección.',
     ...support.uses.map(
       (u) =>
         `- ${u.status === "bought" ? "Ya conseguido" : "Por conseguir"}: ${u.name.es}${u.cost ? ` (aprox. ${formatCOP(u.cost)})` : ""}${u.body ? `. ${u.body.es}` : ""}`,
@@ -256,7 +288,7 @@ function supportInfo() {
 function demos() {
   return section("Enviar música (demos)", [
     `- ${es.demo.body}`,
-    "- Cómo: en la sección \"¿Tienes música?\" del sitio, con nombre artístico, correo, link a la música (SoundCloud, YouTube, Spotify o Drive), y opcionalmente ciudad y un mensaje.",
+    '- Cómo: en la sección "¿Tienes música?" del sitio, con nombre artístico, correo, link a la música (SoundCloud, YouTube, Spotify o Drive), y opcionalmente ciudad y un mensaje.',
     `- También se puede escribir directamente a ${site.contactEmail}.`,
     "- Enviar una demo no obliga a Forest a firmar ni a responder en un plazo fijo; el artista conserva los derechos de su música.",
   ]);
@@ -264,7 +296,9 @@ function demos() {
 
 function contact() {
   const socials = site.socials.map((s) =>
-    s.url ? `- ${s.label}: ${s.url}${s.handle ? ` (${s.handle})` : ""}` : `- ${s.label}: muy pronto`,
+    s.url
+      ? `- ${s.label}: ${s.url}${s.handle ? ` (${s.handle})` : ""}`
+      : `- ${s.label}: muy pronto`,
   );
   return section("Contacto y redes", [
     `- Correo (artistas, marcas, venues, promotores): ${site.contactEmail}`,
@@ -293,7 +327,10 @@ function eventLine(e: ForgeEvent, now: number) {
   const start = new Date(e.start).getTime();
   const end = eventEnd(e);
   const state = now >= start && now < end ? " [EN VIVO AHORA]" : "";
-  const who = [...e.artists.map((slug) => artists.find((a) => a.slug === slug)?.name), ...(e.guests ?? [])]
+  const who = [
+    ...e.artists.map((slug) => artists.find((a) => a.slug === slug)?.name),
+    ...(e.guests ?? []),
+  ]
     .filter(Boolean)
     .join(", ");
   return (
@@ -302,8 +339,14 @@ function eventLine(e: ForgeEvent, now: number) {
     (who ? ` Con: ${who}.` : "") +
     (e.tagline ? ` ${e.tagline.es}.` : "") +
     (e.main ? " Evento principal." : "") +
-    (e.rsvp && now < start ? " En la portada del sitio se puede confirmar si vas a ir (Ahí estaré / Esta vez no)." : "") +
-    (e.url ? ` Enlace: ${e.url}.` : e.type === "stream" && now < end ? ` Se ve en ${site.kick.url}.` : "") +
+    (e.rsvp && now < start
+      ? " En la portada del sitio se puede confirmar si vas a ir (Ahí estaré / Esta vez no)."
+      : "") +
+    (e.url
+      ? ` Enlace: ${e.url}.`
+      : e.type === "stream" && now < end
+        ? ` Se ve en ${site.kick.url}.`
+        : "") +
     (e.sample ? " (FECHA Y DETALLES POR CONFIRMAR)" : "") +
     // an event thanking its crowd: the team says it went well, and the site asks how it was
     (e.thanksUntil && now >= end && now < new Date(e.thanksUntil).getTime()
@@ -318,11 +361,16 @@ function agenda(now: number) {
     (a, b) => new Date(a.start).getTime() - new Date(b.start).getTime(),
   );
   const coming = sorted.filter((e) => eventEnd(e) > now);
-  const done = sorted.filter((e) => eventEnd(e) <= now).slice(-5).map((e) => ({ ...e, url: undefined }));
+  const done = sorted
+    .filter((e) => eventEnd(e) <= now)
+    .slice(-5)
+    .map((e) => ({ ...e, url: undefined }));
   return section("Agenda", [
     "La sección Agenda del sitio solo aparece cuando hay un evento próximo.",
     "Próximos eventos (del más cercano al más lejano):",
-    ...(coming.length ? coming.map((e) => eventLine(e, now)) : ["- No hay eventos programados por ahora."]),
+    ...(coming.length
+      ? coming.map((e) => eventLine(e, now))
+      : ["- No hay eventos programados por ahora."]),
     done.length > 0 && "Eventos recientes ya finalizados:",
     ...done.map((e) => eventLine(e, now)),
   ]);
@@ -346,7 +394,9 @@ export function buildAssistantContext(now: Date = new Date()) {
     developer(),
     contact(),
     // changes on every request: keep it last so the part above can be cached
-    section("Fecha y hora actual", [`Hoy es ${fmtDate(ms)}, ${fmtTime(ms)} (hora de Medellín).`]),
+    section("Fecha y hora actual", [
+      `Hoy es ${fmtDate(ms)}, ${fmtTime(ms)} (hora de Medellín).`,
+    ]),
     agenda(ms),
   ]
     .filter(Boolean)

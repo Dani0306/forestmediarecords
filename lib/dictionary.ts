@@ -5,7 +5,11 @@ export type Lang = "es" | "en";
 const es = {
   skip: "Saltar al contenido",
   // the home's two actions: header buttons, the phone bar, the menu and the footer
-  actions: { label: "Acciones principales", music: "Envía tu música", studio: "Reserva el estudio" },
+  actions: {
+    label: "Acciones principales",
+    music: "Envía tu música",
+    studio: "Reserva el estudio",
+  },
   nav: {
     agenda: "Agenda",
     artists: "Artistas",
@@ -51,9 +55,11 @@ const es = {
     clubLive: "Ya empezó",
     clubLineup: "Artistas",
     clubMap: "Abrir en Google Maps",
-    clubThanksLead: "El primer evento oficial de Forest Media Récords fue todo un éxito.",
+    clubThanksLead:
+      "El primer evento oficial de Forest Media Récords fue todo un éxito.",
     clubThanks: "Gracias a todos por venir",
-    clubThanksNote: "Gracias por llenar KHORA PERREO, por cantar y por hacer de FMR Club una noche grande. Esto apenas empieza.",
+    clubThanksNote:
+      "Gracias por llenar KHORA PERREO, por cantar y por hacer de FMR Club una noche grande. Esto apenas empieza.",
     clubPoll: {
       question: "¿Qué tal estuvo {title}?",
       bands: { low: "No me llegó", mid: "Buena", high: "Palo" },
@@ -620,9 +626,9 @@ const es = {
     clear: "Nueva conversación",
     log: "Conversación con el asistente",
     you: "Tú",
-    bot: "Sorner Morrison",
+    bot: "Forest",
     greeting:
-      "Hola, soy Sorner Morrison, el asistente de Forest Media Records. ¡Pregúntame lo que quieras saber sobre nuestra empresa, nuestros productos y servicios, o cualquier otra información general sobre Forest Media Records!",
+      "Hola, soy Forest, el asistente de Forest Media Records. ¡Pregúntame lo que quieras saber sobre nuestra empresa, nuestros productos y servicios, o cualquier otra información general sobre Forest Media Records!",
     suggestions: [
       "¿Cuál es el próximo evento?",
       "¿Cómo envío mi demo?",
@@ -654,7 +660,11 @@ export type Dict = typeof es;
 
 const en: Dict = {
   skip: "Skip to content",
-  actions: { label: "Main actions", music: "Send your music", studio: "Book the studio" },
+  actions: {
+    label: "Main actions",
+    music: "Send your music",
+    studio: "Book the studio",
+  },
   nav: {
     agenda: "Agenda",
     artists: "Artists",
@@ -700,9 +710,11 @@ const en: Dict = {
     clubLive: "It has started",
     clubLineup: "Line-up",
     clubMap: "Open in Google Maps",
-    clubThanksLead: "Forest Media Récords’ first official event was a big success.",
+    clubThanksLead:
+      "Forest Media Récords’ first official event was a big success.",
     clubThanks: "Thank you all for coming",
-    clubThanksNote: "Thank you for filling KHORA PERREO, for singing along and for making FMR Club a big night. This is only the beginning.",
+    clubThanksNote:
+      "Thank you for filling KHORA PERREO, for singing along and for making FMR Club a big night. This is only the beginning.",
     clubPoll: {
       question: "How was {title}?",
       bands: { low: "Not for me", mid: "Good", high: "Fire" },
@@ -1261,9 +1273,9 @@ const en: Dict = {
     clear: "New conversation",
     log: "Conversation with the assistant",
     you: "You",
-    bot: "Sorner Morrison",
+    bot: "Forest",
     greeting:
-      "Hi, I'm Sorner Morrison, the assistant at Forest Media Records. Feel free to ask me anything about our company, our products and services, or any general information about Forest Media Records!",
+      "Hi, I'm Forest, the assistant at Forest Media Records. Feel free to ask me anything about our company, our products and services, or any general information about Forest Media Records!",
     suggestions: [
       "What's the next event?",
       "How do I send my demo?",
