@@ -42,7 +42,6 @@ Things the code can't answer. Move answers into the relevant note, then tick the
 - [ ] Trianiss's bio still says he streams mainly on Kick: a new text from the team, if it should change ([[Team]])
 - [ ] Legal pages name Kick as an external site; suggested wording "plataformas de streaming" ([[Legal pages]])
 - [ ] Hero: how long "Feliz Navidad" leads the first screen, and its release date and Spotify link, if any ([[Hero]])
-- [ ] Joya oculta: Spotify and YouTube links for Leykan's "Clase Sport" (week of 17 December); until then the section has no listen button ([[Joya oculta]])
 
 ## Answered (2026-10-06)
 - [x] Artist Kick channels: the artists have none (2026-10-10); the field was removed from the stage

@@ -54,20 +54,24 @@ export type JoyaWeek = {
 };
 
 export const joyaOculta: JoyaWeek = {
-  // third gem, Thursday 17 December (shipped on Friday 18): a week runs Thursday to Wednesday; the next is Thursday 24
-  from: "2026-12-17",
-  to: "2026-12-23",
+  // fourth gem, Thursday 24 December (shipped on Friday 25): a week runs Thursday to Wednesday; the next is Thursday 31
+  from: "2026-12-24",
+  to: "2026-12-30",
   song: {
-    artist: "leykan",
-    // as the team sent it and the cover prints it (the file credits Leykan, Proxxent and RT)
-    title: "Clase Sport",
-    // the 640 px artwork inside the team's MP3 (sharper than the 300 px WebP they sent)
-    cover: { src: "/joya/2026-12-17/clase-sport-cover.webp", width: 640, height: 640 },
-    // 1:27.7 → 1:57.7: the chorus ("Clase Sport, moñas indoor…", at the team's request, 2026-12-18) through the drop; cut by Claude
-    clip: "/joya/2026-12-17/clase-sport-fragmento.mp3",
-    // the cover carries a Parental Advisory label
+    artist: "renzo",
+    // as Spotify lists it
+    title: "Feliz Navidad (Freestyle)",
+    cover: { src: "/joya/2026-12-24/feliz-navidad-cover.webp", width: 640, height: 640 },
+    // 0:20.7 → 0:50.9: the chorus with the full beat, then the first verse; cut by Claude
+    clip: "/joya/2026-12-24/feliz-navidad-fragmento.mp3",
+    spotify: "https://open.spotify.com/track/7xcjZJ4YK60VYtfuKcHgvu",
+    youtube: "https://www.youtube.com/watch?v=KU_zD5aoj6o",
     explicit: true,
-    // no Spotify or YouTube link yet: add them when the team sends them (until then the section shows no buttons)
+    // from the team's reason, 2026-12-25
+    note: {
+      es: "La elegimos porque va con la época del año que estamos viviendo: la Navidad.",
+      en: "We picked it because it suits the time of year we're going through: Christmas.",
+    },
   },
 };
 
